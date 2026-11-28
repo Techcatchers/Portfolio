@@ -1,10 +1,20 @@
 import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Inventory } from '@/components/career/Inventory';
-import { achievements, archive, experience, projects, writing } from '@/content';
+import legacyBlogsJson from '../../legacy/data/blogs.json';
+import { achievements, archive, experience, profile, projects, writing } from '@/content';
 import HomePage from './page';
 
 const region = (name: string | RegExp) => within(screen.getByRole('region', { name }));
+
+/** The old site's article list, matched by a distinctive word from each title. */
+const legacyBlogs = legacyBlogsJson.map((blog) => ({
+  link: blog.link,
+  match:
+    ['7x', 'Slackbot', 'Chingu', 'Bitly', 'Mean', 'Keyboard'].find((word) =>
+      blog.title.toLowerCase().includes(word.toLowerCase()),
+    ) ?? blog.title,
+}));
 
 describe('Career Mode home page', () => {
   beforeEach(() => {
@@ -14,11 +24,13 @@ describe('Career Mode home page', () => {
   it('runs top to bottom in the approved order, ending with old saves', () => {
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual([
-      'AchievementsHighlights',
-      'Quest logExperience',
-      'InventoryProjects',
-      'Old savesEarlier work',
-      'Party upContact',
+      'Achievements',
+      'Quest log',
+      'Skill tree',
+      'Inventory',
+      'Writing',
+      'Old saves',
+      'Party up',
     ]);
   });
 
@@ -34,13 +46,13 @@ describe('Career Mode home page', () => {
   });
 
   it('shows every achievement, two of them legendary', () => {
-    const items = region('AchievementsHighlights').getAllByRole('listitem');
+    const items = region('Achievements').getAllByRole('listitem');
     expect(items).toHaveLength(achievements.length);
     expect(screen.getAllByText('Legendary')).toHaveLength(2);
   });
 
   it('features Vaultie Trades with its player, its story and the official Play badge', () => {
-    const inventory = region('InventoryProjects');
+    const inventory = region('Inventory');
     expect(
       inventory.getByRole('link', {
         name: 'Play the trailer: Vaultie Trades: Card Tycoon trailer',
@@ -65,10 +77,9 @@ describe('Career Mode home page', () => {
     );
   });
 
-  it('links the Dietpixels SDKs and the writing, and never renders a placeholder as a link', () => {
-    const inventory = region('InventoryProjects');
+  it('links the Dietpixels SDKs, and never renders a placeholder as a link', () => {
+    const inventory = region('Inventory');
     expect(inventory.getByRole('link', { name: '@mobimedia/core' })).toBeInTheDocument();
-    expect(inventory.getByRole('link', { name: 'EBS guide' })).toBeInTheDocument();
     const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href') ?? '');
     expect(hrefs.filter((href) => /\[[A-Z0-9_]+\]/.test(href))).toEqual([]);
   });
@@ -78,10 +89,39 @@ describe('Career Mode home page', () => {
     expect(screen.queryByText(/venue/i)).not.toBeInTheDocument();
   });
 
+  it('lists every article from the old site, each linked, with what it covers', () => {
+    const list = region('Writing');
+    for (const old of legacyBlogs) {
+      expect(list.getByRole('link', { name: new RegExp(old.match, 'i') })).toHaveAttribute(
+        'href',
+        old.link,
+      );
+    }
+    expect(list.getAllByRole('article')).toHaveLength(writing.articles.length);
+  });
+
+  it('shows every skill branch, including the domains from the old About text', () => {
+    const tree = region('Skill tree');
+    for (const branch of profile.skills) {
+      expect(tree.getByText(branch.group)).toBeInTheDocument();
+    }
+    expect(tree.getByText('Digital asset management')).toBeInTheDocument();
+  });
+
+  it('keeps the old trophies and the sites that are offline, without dead links', () => {
+    const saves = region('Old saves');
+    expect(
+      within(saves.getByRole('list', { name: 'Trophies' })).getAllByRole('listitem'),
+    ).toHaveLength(profile.trophies.length);
+    const tales = saves.getByText('Tales For Life').closest('li');
+    expect(within(tales as HTMLElement).queryByRole('link')).not.toBeInTheDocument();
+    expect(within(tales as HTMLElement).getByText('No longer online')).toBeInTheDocument();
+  });
+
   it('ends with the old saves, newest first', () => {
-    const items = region('Old savesEarlier work').getAllByRole('listitem', { name: '' });
+    const items = region('Old saves').getAllByRole('listitem', { name: '' });
     expect(items.length).toBeGreaterThanOrEqual(archive.length);
-    const years = [...document.querySelectorAll('#old-saves .font-mono.text-xs')].map(
+    const years = [...document.querySelectorAll('#old-saves .old-save-year')].map(
       (node) => node.textContent,
     );
     expect(years).toEqual([...years].sort().reverse());
@@ -121,7 +161,7 @@ describe('Inventory', () => {
     const filled = projects.map((project) =>
       project.venue ? { ...project, venue: 'Sample Venue 2027' } : project,
     );
-    render(<Inventory projects={filled} writing={writing} />);
+    render(<Inventory projects={filled} />);
     expect(screen.getByText('Paper, under review, 2026 · Sample Venue 2027')).toBeInTheDocument();
   });
 });

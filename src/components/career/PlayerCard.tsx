@@ -2,7 +2,6 @@ import Image from 'next/image';
 import type { Profile } from '@/content';
 import { asset } from '@/lib/paths';
 import { CareerLevelBadge, CareerMeter } from './CareerClock';
-import { GameLabel } from './GameLabel';
 
 interface PlayerCardProps {
   profile: Profile;
@@ -24,15 +23,12 @@ export function PlayerCard({ profile, buildMonth }: PlayerCardProps) {
             className="block size-29 object-cover cut-16"
             unoptimized
           />
-          <span className="game-only">
-            <CareerLevelBadge {...clock} />
-          </span>
+          <CareerLevelBadge {...clock} />
         </div>
         <div className="flex min-w-0 flex-col gap-1">
           <p className="font-display text-[28px] leading-tight font-bold">{profile.name}</p>
           <p className="text-[15px] text-soft">
-            <span className="game-only">Class: </span>Backend &amp; Applied AI,{' '}
-            {profile.titleSuffix.toLowerCase()}
+            Class: Backend &amp; Applied AI, {profile.titleSuffix.toLowerCase()}
           </p>
           <p className="text-[15px] text-muted">
             {profile.location} · {profile.availability.toLowerCase()}
@@ -40,9 +36,7 @@ export function PlayerCard({ profile, buildMonth }: PlayerCardProps) {
         </div>
       </div>
 
-      <div className="game-only">
-        <CareerMeter {...clock} />
-      </div>
+      <CareerMeter {...clock} />
 
       <dl className="grid grid-cols-3 gap-4">
         {profile.stats.map((stat) => (
@@ -54,9 +48,7 @@ export function PlayerCard({ profile, buildMonth }: PlayerCardProps) {
       </dl>
 
       <div className="flex flex-col gap-2.5">
-        <p className="text-[13px] text-muted">
-          <GameLabel game="Equipped" plain="Main tools" />
-        </p>
+        <p className="text-[13px] text-muted">Equipped</p>
         <ul className="flex flex-wrap gap-2">
           {profile.equipped.map((tool) => (
             <li key={tool} className="bg-raised px-3 py-1.5 text-sm cut-8">

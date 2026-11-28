@@ -1,6 +1,5 @@
 import { Achievements } from '@/components/career/Achievements';
 import { CareerYears } from '@/components/career/CareerClock';
-import { GameLabel } from '@/components/career/GameLabel';
 import { HudBar } from '@/components/career/HudBar';
 import { Inventory } from '@/components/career/Inventory';
 import { OldSaves } from '@/components/career/OldSaves';
@@ -8,6 +7,8 @@ import { PlayerCard } from '@/components/career/PlayerCard';
 import { QuestLog } from '@/components/career/QuestLog';
 import type { QuestView } from '@/components/career/QuestLog';
 import { SiteFooter } from '@/components/career/SiteFooter';
+import { SkillTree } from '@/components/career/SkillTree';
+import { WritingList } from '@/components/career/WritingList';
 import { achievements, archive, experience, profile, projects, writing } from '@/content';
 import { monthKey } from '@/lib/career';
 import { formatRange, shortRange } from '@/lib/dates';
@@ -29,7 +30,7 @@ const quests: QuestView[] = experience.map((role) => ({
   links: role.links,
 }));
 
-/** Career Mode: the portfolio as a game HUD, with a Plain view one switch away. */
+/** Career Mode: the portfolio as a game HUD that still reads like a résumé. */
 export default function HomePage() {
   // The static HTML carries the build month; the browser moves it to today.
   const buildMonth = monthKey(new Date());
@@ -76,7 +77,7 @@ export default function HomePage() {
                 href="#quests"
                 className="press inline-flex min-h-12 items-center bg-accent px-5.5 font-display text-[17px] font-bold text-on-accent no-underline cut-8"
               >
-                <GameLabel game="Open quest log" plain="See experience" />
+                Open quest log
               </a>
               <a
                 href={profile.cvUrl}
@@ -91,8 +92,10 @@ export default function HomePage() {
 
         <Achievements items={achievements} />
         <QuestLog quests={quests} />
-        <Inventory projects={projects} writing={writing} />
-        <OldSaves items={archive} />
+        <SkillTree skills={profile.skills} />
+        <Inventory projects={projects} />
+        <WritingList writing={writing} />
+        <OldSaves items={archive} trophies={profile.trophies} />
       </main>
 
       <SiteFooter profile={profile} />

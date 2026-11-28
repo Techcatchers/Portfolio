@@ -50,8 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html
       lang="en"
-      data-mode="game"
-      // The boot script sets the mode, the skin and `js` before React hydrates.
+      // The boot script adds `js` to <html> before React hydrates.
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >

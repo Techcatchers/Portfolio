@@ -64,7 +64,7 @@ The build will get a launch gate: `npm run check:launch` fails while any placeho
 - [x] `npm run lighthouse` (after `npm run build`) serves `out/` the way GitHub Pages does, audits every page with both presets, saves HTML and JSON reports to `reports/lighthouse/`, and fails below 100 (`scripts/lighthouse.mjs`).
 - [x] CI (`.github/workflows/ci.yml`) runs it on every pull request and push. Deploy (`deploy.yml`) runs only after CI passes on `master`.
 
-### The new plain view today (2026-11-28, Lighthouse 13.6.0, local)
+### Career Mode today (2026-11-28, Lighthouse 13.6.0, median of 3 runs)
 
 | Page       | Preset  | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
 | ---------- | ------- | ----------- | ------------- | -------------- | --- | ---------------- |
@@ -98,13 +98,13 @@ Failing audits today, all of which the rebuild must clear:
 - [ ] Images: a build script makes AVIF and WebP at the needed widths with `sharp`; every `<img>` has width, height and `sizes`; the hero image is preloaded with `fetchpriority="high"`; everything below the fold loads lazily.
 - [x] Fonts: `next/font` only (self-hosted, subset, `display: swap`); no Google Fonts `<link>`. Geist for now; the chosen theme sets its own.
 - [ ] CSS: Tailwind v4 with only the classes used; no Bootstrap, no Font Awesome CDN (done). Icons as inline SVG components from one library (with the theme).
-- [x] JavaScript: the page is static HTML; the game layer (visitor XP, skins, the quest rail, the live career level, the trailer) runs as small client islands. Every quest stays in the HTML, so the page reads fully with JavaScript off (e2e-tested).
+- [x] JavaScript: the page is static HTML; the game layer (visitor XP, the quest rail, the live career level, the trailer) runs as small client islands. Every quest stays in the HTML, so the page reads fully with JavaScript off (e2e-tested).
 - [x] Content is server-rendered, so crawlers, screen readers and AI agents read everything without running the game. An e2e test checks every section with JavaScript off.
 - [x] Video: no YouTube iframe on load. The Vaultie trailer is a facade (our poster and a play button, as on the Vaultie invite page); a click loads `youtube-nocookie.com`, and without JavaScript the link opens YouTube. An e2e test checks that no YouTube request happens before play. Other demos are links.
 - [ ] Metadata API: title template, description, canonical, `metadataBase`, Open Graph and Twitter, theme colour (done). Still to do: `[OG_IMAGE]` and `manifest`.
 - [x] `robots.ts` and `sitemap.ts`, both written into the static export.
 - [ ] JSON-LD: `Person` (done, tested). Still to do: `VideoGame` for Vaultie Trades, and `ScholarlyArticle` for the paper once `[ARXIV_URL]` exists.
-- [ ] Accessibility: the plain view passes axe (WCAG 2.2 AA) on desktop and mobile with one `h1`, ordered headings, a skip link and visible focus (done). Still to do: AA contrast in every theme and skin, keyboard play for the whole game layer, and a list alternative for any map.
+- [x] Accessibility: axe (WCAG 2.2 AA) passes on desktop and mobile; one `h1`, ordered headings, a skip link, visible focus, keyboard tabs for the quest rail, and every text colour at AA or better on its surface (lowest 4.5:1, disabled buttons only).
 - [x] Best practices: HTTPS-only assets, no console errors, no inline event handlers. The CV link moved to `https://bit.ly/...` (same link, over HTTPS).
 - [ ] Hosting check: GitHub Pages sets a 10-minute cache and you can't change its headers. Lighthouse reports this as an insight. If it ever blocks a 100, Cloudflare Pages (free) lets us set long-lived cache headers.
 

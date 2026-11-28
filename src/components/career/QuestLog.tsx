@@ -4,8 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { Link } from '@/content';
 import { SmartLink } from '@/components/SmartLink';
-import { EXPLORER_AT, nextLockedSkin, SKINS } from '@/lib/game';
-import { GameLabel } from './GameLabel';
+import { EXPLORER_AT } from '@/lib/game';
 import { useProgress } from './useProgress';
 
 export interface QuestView {
@@ -35,12 +34,13 @@ function reducedMotion(): boolean {
 
 /**
  * One quest at a time: a rail of tabs above a single card. Previous and Next swap the
- * card in place, so reading in order never means scrolling back to a list. With
- * JavaScript off, every quest shows as a plain list instead.
+ * card in place, so reading in order never means scrolling back to a list. On phones
+ * and tablets the rail shows half of the next tab, so it reads as something to swipe.
+ * With JavaScript off, every quest shows as a plain list instead.
  */
 export function QuestLog({ quests }: { quests: readonly QuestView[] }) {
   const [active, setActive] = useState(0);
-  const { readIds, questsRead, markRead, skin, setSkin } = useProgress(quests[0]?.id);
+  const { readIds, questsRead, markRead } = useProgress(quests[0]?.id);
   const railRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -95,78 +95,29 @@ export function QuestLog({ quests }: { quests: readonly QuestView[] }) {
     select(target, true);
   };
 
-  const nextSkin = nextLockedSkin(questsRead);
-
   return (
     <section
       id="quests"
       aria-labelledby="quests-title"
       className="mx-auto max-w-310 px-[max(1rem,3vw)] py-14"
     >
-      <div
-        ref={topRef}
-        className="mb-4 flex scroll-mt-21 flex-wrap items-end justify-between gap-x-6 gap-y-3"
-      >
-        <div className="flex min-w-0 flex-col gap-1">
-          <h2 id="quests-title" className="font-display text-[clamp(28px,4vw,34px)] font-bold">
-            <GameLabel game="Quest log" plain="Experience" />
-          </h2>
-          <p className="game-only js-only font-mono text-[13px] text-muted tabular-nums">
-            {questsRead} of {quests.length} quests read
-          </p>
-        </div>
-
-        <div
-          role="group"
-          aria-label="Skins"
-          className="game-only js-only flex flex-wrap items-center gap-1.5"
-        >
-          <span className="mr-1 text-[13px] text-muted">Skins</span>
-          {SKINS.map((option) => {
-            const locked = questsRead < option.need;
-            const chosen = (skin ?? 'amber') === option.id;
-            const label = locked
-              ? `${option.name} skin, unlocks after ${String(option.need)} quests`
-              : `Use the ${option.name} skin`;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                disabled={locked}
-                aria-pressed={chosen}
-                aria-label={label}
-                title={label}
-                onClick={() => {
-                  setSkin(option.id);
-                }}
-                className={`press grid size-11 cursor-pointer place-items-center bg-panel cut-8 disabled:cursor-default ${
-                  chosen ? 'shadow-[inset_0_0_0_2px_var(--color-ink)]' : ''
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`size-4.5 rounded-full ${locked ? 'opacity-35' : ''}`}
-                  style={{ background: option.color }}
-                />
-              </button>
-            );
-          })}
-          <span className="ml-1 text-[13px] text-muted">
-            {nextSkin
-              ? `${nextSkin.name} at ${String(nextSkin.need)} quests`
-              : 'All skins unlocked'}
-          </span>
-        </div>
+      <div ref={topRef} className="mb-4 flex scroll-mt-21 flex-col gap-1">
+        <h2 id="quests-title" className="font-display text-[clamp(28px,4vw,34px)] font-bold">
+          Quest log
+        </h2>
+        <p className="js-only font-mono text-[13px] text-muted tabular-nums">
+          {questsRead} of {quests.length} quests read
+        </p>
       </div>
 
       {questsRead >= EXPLORER_AT && (
         <p
           role="status"
-          className="game-only toast-in mb-3 inline-flex items-center gap-2.5 bg-legend px-4 py-2.5 text-sm cut-8"
+          className="toast-in mb-3 inline-flex items-center gap-2.5 bg-legend px-4 py-2.5 text-sm cut-8"
         >
           <TrophyIcon />
           <span>
-            Achievement unlocked: <strong>Explorer</strong> · +50 XP and the Mint skin
+            Achievement unlocked: <strong>Explorer</strong> · +50 XP
           </span>
         </p>
       )}
@@ -206,7 +157,7 @@ export function QuestLog({ quests }: { quests: readonly QuestView[] }) {
               >
                 <span>{quest.years}</span>
                 {readIds.has(quest.id) && !selected && (
-                  <span className="game-only">
+                  <span>
                     <CheckIcon className="stroke-muted" size={14} />
                     <span className="sr-only">, read</span>
                   </span>
@@ -263,12 +214,9 @@ function QuestCard({ quest, index, total, active, previous, next, onSelect }: Qu
     >
       <div className="flex flex-wrap justify-between gap-x-4 gap-y-1.5 font-mono text-[13px]">
         <span className="text-accent">
-          <GameLabel
-            game={`Quest ${String(index + 1)} of ${String(total)} · ${status}`}
-            plain={quest.period}
-          />
+          Quest {index + 1} of {total} · {status}
         </span>
-        <span className="game-only text-muted">Reward +{quest.xp} XP</span>
+        <span className="text-muted">Reward +{quest.xp} XP</span>
       </div>
 
       <div className="flex flex-wrap gap-x-12 gap-y-6">
@@ -278,15 +226,12 @@ function QuestCard({ quest, index, total, active, previous, next, onSelect }: Qu
               {quest.role}
             </h3>
             <p className="text-muted">
-              {quest.org} · <span className="game-only">{quest.period}</span>
-              <span className="plain-only">{quest.years}</span>
+              {quest.org} · {quest.period}
             </p>
           </div>
           <p className="max-w-[62ch] text-[17px] text-body">{quest.summary}</p>
           <div className="flex flex-col gap-2.5">
-            <h4 className="text-[13px] font-normal text-muted">
-              <GameLabel game="Objectives cleared" plain="Results" />
-            </h4>
+            <h4 className="text-[13px] font-normal text-muted">Objectives cleared</h4>
             <ul className="flex max-w-[66ch] flex-col gap-2.5">
               {quest.highlights.map((highlight) => (
                 <li key={highlight} className="flex items-start gap-3">
@@ -301,9 +246,7 @@ function QuestCard({ quest, index, total, active, previous, next, onSelect }: Qu
         <div className="flex min-w-0 flex-[1_1_14rem] flex-col gap-4.5">
           {quest.stack.length > 0 && (
             <div className="flex flex-col gap-2.5">
-              <h4 className="text-[13px] font-normal text-muted">
-                <GameLabel game="Gear" plain="Tools" />
-              </h4>
+              <h4 className="text-[13px] font-normal text-muted">Gear</h4>
               <ul aria-label="Tools" className="flex flex-wrap gap-2">
                 {quest.stack.map((tool) => (
                   <li key={tool} className="bg-raised px-2.5 py-1 text-[13px] text-body cut-8">
@@ -398,7 +341,7 @@ function TrophyIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="stroke-accent"
+      className="flex-none stroke-accent"
     >
       <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
       <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />

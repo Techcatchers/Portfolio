@@ -25,6 +25,10 @@
     {
       "label": "HackerRank",
       "href": "https://www.hackerrank.com/profile/rishabha_1999"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCJSRPpG5M3CJ3_vCioXUzLg"
     }
   ],
   "skills": [
@@ -63,6 +67,10 @@
     {
       "group": "Testing",
       "items": ["Pytest", "Playwright", "Cypress", "Chrome DevTools Protocol", "Vitest"]
+    },
+    {
+      "group": "Domains",
+      "items": ["E-commerce", "Digital asset management", "Healthcare", "AI pipelines"]
     }
   ],
   "stats": [
@@ -79,5 +87,10 @@
       "label": "reads on my articles"
     }
   ],
-  "equipped": ["Python", "TypeScript", "Google ADK", "Django", "Next.js", "AWS"]
+  "equipped": ["Python", "TypeScript", "Google ADK", "Django", "Next.js", "AWS"],
+  "trophies": [
+    "Second-best project of a global Chingu voyage",
+    "Warner Bros award for web design and graphics",
+    "HackerRank Gold, 5 stars in Python"
+  ]
 }

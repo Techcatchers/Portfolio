@@ -53,7 +53,8 @@ Code:
 - Animate only `transform` and `opacity`, and honour `prefers-reduced-motion`.
 - The portfolio has its own design system: theme A, **Career Mode** (the owner's pick, design canvas `https://claude.ai/artifact/NXT93UAEqtDWNU8HtmzsYR`). Don't reuse Vaultie Trades' look, with one exception: inside the Vaultie Trades card, the trailer player and the Google Play button are copies of the Vaultie invite page's own (`relay/src/index.js` in the game repo). That means the poster with the gold raised play button and nothing else, YouTube's IFrame API on `youtube-nocookie.com` playing on the page, the poster returning on pause or end, and Google's official badge, unchanged, at least 28px tall with a quarter of its height clear around it.
 - The quest log never makes people scroll back and forth: a rail of tabs (arrow keys, Home and End), one card at a time, and Previous and Next buttons that swap the card in place.
-- Game-only and plain-only copy are both in the HTML (`.game-only`, `.plain-only`); `data-mode` on `<html>` picks one. Every quest stays in the HTML, so the page reads fully with JavaScript off.
+- One wording, no Plain view or skins (the owner removed both, 2026-11-28). Every quest stays in the HTML, so the page reads fully with JavaScript off.
+- The quest rail always shows half of the next tab below 1024px (2.5 tabs on phones, 4.5 on tablets), so it reads as something to swipe; from 1024px all seven fit. An e2e test checks this at six widths.
 
 Git:
 

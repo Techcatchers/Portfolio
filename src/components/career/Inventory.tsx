@@ -1,23 +1,21 @@
 import type { CSSProperties } from 'react';
-import type { Project, Writing } from '@/content';
+import type { Project } from '@/content';
 import { PlayBadge } from '@/components/PlayBadge';
 import { SmartLink } from '@/components/SmartLink';
 import { TrailerFacade } from '@/components/TrailerFacade';
 import { isPlaceholder } from '@/lib/placeholders';
-import { GameLabel } from './GameLabel';
 
 interface InventoryProps {
   projects: readonly Project[];
-  writing: Writing;
 }
 
 const isPlayStore = (href: string) => href.startsWith('https://play.google.com/');
 
 /** Projects: the featured game on the left, the rest stacked beside it. */
-export function Inventory({ projects, writing }: InventoryProps) {
+export function Inventory({ projects }: InventoryProps) {
   const featured = projects.find((project) => project.featured);
   const others = projects.filter((project) => !project.featured);
-  const rows = { '--rows': others.length + 1 } as CSSProperties;
+  const rows = { '--rows': others.length } as CSSProperties;
 
   return (
     <section
@@ -26,7 +24,7 @@ export function Inventory({ projects, writing }: InventoryProps) {
       className="mx-auto max-w-310 px-[max(1rem,3vw)] pt-10 pb-16"
     >
       <h2 id="inventory-title" className="mb-6 font-display text-[clamp(28px,4vw,34px)] font-bold">
-        <GameLabel game="Inventory" plain="Projects" />
+        Inventory
       </h2>
       <ul className="grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         {featured && (
@@ -45,19 +43,6 @@ export function Inventory({ projects, writing }: InventoryProps) {
             />
           </li>
         ))}
-        <li>
-          <SmallCard
-            kind={writing.kind}
-            name={writing.title}
-            summary={writing.summary}
-            links={[
-              ...writing.articles.flatMap((article) =>
-                article.short ? [{ label: article.short, href: article.href }] : [],
-              ),
-              writing.proof,
-            ]}
-          />
-        </li>
       </ul>
     </section>
   );
@@ -75,7 +60,7 @@ function FeaturedCard({ project }: { project: Project }) {
       )}
       <div className="flex flex-col gap-4 p-[clamp(20px,3vw,28px)]">
         <p className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-          <span className="game-only bg-accent px-2.5 py-0.5 text-xs font-semibold tracking-wider text-on-accent uppercase cut-8">
+          <span className="bg-accent px-2.5 py-0.5 text-xs font-semibold tracking-wider text-on-accent uppercase cut-8">
             Legendary item
           </span>
           <span className="text-sm text-muted">{project.kind}</span>

@@ -1,5 +1,4 @@
 import type { Achievement } from '@/content';
-import { GameLabel } from './GameLabel';
 
 const RARITY = {
   legendary: {
@@ -21,9 +20,9 @@ export function Achievements({ items }: { items: readonly Achievement[] }) {
     >
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h2 id="achievements-title" className="font-display text-[clamp(28px,4vw,34px)] font-bold">
-          <GameLabel game="Achievements" plain="Highlights" />
+          Achievements
         </h2>
-        <p className="game-only font-mono text-sm text-muted">
+        <p className="font-mono text-sm text-muted">
           {items.length} of {items.length} unlocked
         </p>
       </div>
@@ -37,7 +36,7 @@ export function Achievements({ items }: { items: readonly Achievement[] }) {
               className={`flex min-w-0 flex-col gap-3 cut-16 ${legendary ? 'p-7' : 'p-6'} ${rarity.card}`}
             >
               <span
-                className={`game-only self-start px-2.5 py-0.5 text-xs font-semibold tracking-wider uppercase cut-8 ${rarity.tag}`}
+                className={`self-start px-2.5 py-0.5 text-xs font-semibold tracking-wider uppercase cut-8 ${rarity.tag}`}
               >
                 {rarity.label}
               </span>

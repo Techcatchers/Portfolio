@@ -71,6 +71,13 @@ describe('editorial rules', () => {
     expect(vaultie?.links.some((l) => l.href.includes('youtu'))).toBe(false);
   });
 
+  it('carry over every article and freelance project from the old site', () => {
+    expect(content.writing.articles).toHaveLength(7);
+    expect(content.archive.map((item) => item.id)).toEqual(
+      expect.arrayContaining(['dr-assist', 'tales-for-life', 'doodle-live', 'buddies']),
+    );
+  });
+
   it('credit co-written work honestly', () => {
     const sdks = content.projects.find((p) => p.id === 'dietpixels-sdks');
     expect(sdks?.credit).toBe('team');

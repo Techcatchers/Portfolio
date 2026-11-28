@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  applyToDocument,
   bootScript,
   createProgressStore,
   DEFAULT_PROGRESS,
@@ -9,23 +8,20 @@ import {
 } from './game-store';
 
 describe('parseProgress', () => {
-  it('reads saved progress', () => {
-    expect(parseProgress('{"plain":true,"read":["a","b"],"skin":"mint"}')).toEqual({
-      plain: true,
-      read: ['a', 'b'],
-      skin: 'mint',
-    });
+  it('reads the quests saved as read', () => {
+    expect(parseProgress('{"read":["a","b"]}')).toEqual({ read: ['a', 'b'] });
   });
 
-  it.each([null, '', 'not json', '42', 'null', '[]'])('falls back to defaults for %j', (raw) => {
-    expect(parseProgress(raw)).toEqual(DEFAULT_PROGRESS);
-  });
+  it.each([null, '', 'not json', '42', 'null', '[]', '{"read":"a"}'])(
+    'falls back to defaults for %j',
+    (raw) => {
+      expect(parseProgress(raw)).toEqual(DEFAULT_PROGRESS);
+    },
+  );
 
-  it('drops anything it does not expect, field by field', () => {
-    expect(parseProgress('{"plain":"yes","read":["a",3,null],"skin":"gold"}')).toEqual({
-      plain: false,
+  it('drops anything that is not a quest id, and old fields such as skins', () => {
+    expect(parseProgress('{"plain":true,"skin":"mint","read":["a",3,null]}')).toEqual({
       read: ['a'],
-      skin: null,
     });
   });
 });
@@ -39,9 +35,9 @@ describe('createProgressStore', () => {
     const store = createProgressStore(() => localStorage);
     const listener = vi.fn();
     store.subscribe(listener);
-    store.update((p) => ({ ...p, plain: true }));
-    expect(store.getSnapshot().plain).toBe(true);
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')).toMatchObject({ plain: true });
+    store.update(() => ({ read: ['auxoai'] }));
+    expect(store.getSnapshot().read).toEqual(['auxoai']);
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')).toEqual({ read: ['auxoai'] });
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -64,7 +60,7 @@ describe('createProgressStore', () => {
     } as unknown as Storage;
     const store = createProgressStore(() => blocked);
     expect(store.getSnapshot()).toEqual(DEFAULT_PROGRESS);
-    store.update((p) => ({ ...p, read: ['auxoai'] }));
+    store.update(() => ({ read: ['auxoai'] }));
     expect(store.getSnapshot().read).toEqual(['auxoai']);
   });
 
@@ -72,29 +68,16 @@ describe('createProgressStore', () => {
     const store = createProgressStore(() => localStorage);
     const listener = vi.fn();
     store.subscribe(listener)();
-    store.update((p) => ({ ...p, plain: true }));
+    store.update(() => ({ read: ['x'] }));
     expect(listener).not.toHaveBeenCalled();
     expect(store.getServerSnapshot()).toBe(DEFAULT_PROGRESS);
   });
 });
 
-describe('the document', () => {
-  it('mirrors the mode and the skin onto <html>', () => {
-    const root = document.createElement('html');
-    applyToDocument({ plain: true, read: [], skin: 'ice' }, root);
-    expect(root.dataset.mode).toBe('plain');
-    expect(root.style.getPropertyValue('--skin')).toBe('#8fb4ff');
-    applyToDocument(DEFAULT_PROGRESS, root);
-    expect(root.dataset.mode).toBe('game');
-    expect(root.style.getPropertyValue('--skin')).toBe('');
-  });
-
-  it('boot script restores the mode and skin before the first paint', () => {
-    const root = document.documentElement;
-    localStorage.setItem(STORAGE_KEY, '{"plain":true,"skin":"coral"}');
+describe('bootScript', () => {
+  it('marks the page as running JavaScript before the first paint', () => {
+    document.documentElement.classList.remove('js');
     new Function(bootScript())();
-    expect(root.classList.contains('js')).toBe(true);
-    expect(root.dataset.mode).toBe('plain');
-    expect(root.style.getPropertyValue('--skin')).toBe('#ff8a5b');
+    expect(document.documentElement.classList.contains('js')).toBe(true);
   });
 });

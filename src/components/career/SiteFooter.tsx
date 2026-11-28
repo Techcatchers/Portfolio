@@ -1,15 +1,12 @@
 import type { Profile } from '@/content';
 import { SmartLink } from '@/components/SmartLink';
-import { GameLabel } from './GameLabel';
 
 export function SiteFooter({ profile }: { profile: Profile }) {
   return (
     <footer id="contact" className="border-t border-line">
       <div className="mx-auto flex max-w-310 flex-wrap items-center justify-between gap-5 px-[max(1rem,3vw)] pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
         <div className="flex flex-col gap-1.5">
-          <h2 className="font-display text-[28px] font-bold">
-            <GameLabel game="Party up" plain="Contact" />
-          </h2>
+          <h2 className="font-display text-[28px] font-bold">Party up</h2>
           <a
             href={`mailto:${profile.email}`}
             className="inline-flex min-h-11 items-center font-mono text-[15px] [overflow-wrap:anywhere]"

@@ -26,7 +26,7 @@ const quests: QuestView[] = experience.map((role) => ({
 function resetProgress() {
   localStorage.removeItem(STORAGE_KEY);
   act(() => {
-    progressStore.update(() => ({ plain: false, read: [], skin: null }));
+    progressStore.update(() => ({ read: [] }));
   });
 }
 
@@ -92,7 +92,8 @@ describe('QuestLog', () => {
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
     render(<QuestLog quests={quests} />);
-    const top = screen.getByRole('heading', { level: 2 }).closest('div')?.parentElement;
+    // The block holding the heading is where the log scrolls back to.
+    const top = screen.getByRole('heading', { level: 2 }).closest('div');
     const rect = vi.spyOn(top as HTMLElement, 'getBoundingClientRect');
 
     rect.mockReturnValue({ top: 240 } as DOMRect);
@@ -104,10 +105,9 @@ describe('QuestLog', () => {
     expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start', behavior: 'smooth' });
   });
 
-  it('counts quests read, unlocks skins and the Explorer achievement', () => {
+  it('counts quests read and unlocks the Explorer achievement at three', () => {
     render(<QuestLog quests={quests} />);
     expect(screen.getByText('1 of 7 quests read')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Mint skin, unlocks after 3/ })).toBeDisabled();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
 
     const tabs = screen.getAllByRole('tab');
@@ -115,27 +115,29 @@ describe('QuestLog', () => {
     fireEvent.click(tabs[2] as HTMLElement);
 
     expect(screen.getByText('3 of 7 quests read')).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Explorer');
-    const mint = screen.getByRole('button', { name: 'Use the Mint skin' });
-    fireEvent.click(mint);
-    expect(mint).toHaveAttribute('aria-pressed', 'true');
-    expect(document.documentElement.style.getPropertyValue('--skin')).toBe('#5ee0c1');
+    expect(screen.getByRole('status')).toHaveTextContent('Achievement unlocked: Explorer · +50 XP');
+    expect(within(tabs[1] as HTMLElement).getByText(', read')).toBeInTheDocument();
   });
 });
 
 describe('HudBar', () => {
   beforeEach(resetProgress);
 
-  it('shows the visitor XP and switches to Plain view, remembering it', () => {
+  it('shows the name, the visitor XP and the CV, with no other controls', () => {
     render(<HudBar name={profile.name} cvUrl={profile.cvUrl} firstQuestId="auxoai" />);
+    expect(screen.getByText('Rishabh Agrawal')).toBeInTheDocument();
     expect(screen.getByText('You · Lv 1 · 70 XP')).toBeInTheDocument();
-    const plain = screen.getByRole('switch', { name: 'Plain view' });
-    expect(plain).toHaveAttribute('aria-checked', 'false');
-    fireEvent.click(plain);
-    expect(plain).toHaveAttribute('aria-checked', 'true');
-    expect(document.documentElement.dataset.mode).toBe('plain');
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')).toMatchObject({ plain: true });
     expect(screen.getByRole('link', { name: 'Get CV' })).toHaveAttribute('href', profile.cvUrl);
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('levels the visitor up as they read quests', () => {
+    act(() => {
+      progressStore.update(() => ({ read: ['mave-health', 'mobiux-ai-lead'] }));
+    });
+    render(<HudBar name={profile.name} cvUrl={profile.cvUrl} firstQuestId="auxoai" />);
+    expect(screen.getByText('You · Lv 2 · 180 XP')).toBeInTheDocument();
   });
 });
 

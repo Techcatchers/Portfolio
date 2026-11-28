@@ -26,16 +26,13 @@ test.describe('Career Mode', () => {
     );
   });
 
-  test('has no accessibility violations, in game mode or Plain view', async ({ page }) => {
-    await expectNoAxeViolations(page);
-    await page.getByRole('switch', { name: 'Plain view' }).click();
+  test('has no accessibility violations', async ({ page }) => {
     await expectNoAxeViolations(page);
   });
 
   test('keeps the top bar to one row on phones', async ({ page, isMobile }) => {
     const bar = await page.getByRole('banner').boundingBox();
     expect(bar?.height ?? 0).toBeLessThanOrEqual(isMobile ? 72 : 96);
-    await expect(page.getByRole('switch', { name: 'Plain view' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Get CV' }).first()).toBeVisible();
   });
 
@@ -117,23 +114,71 @@ test.describe('quest log', () => {
 });
 
 test.describe('the visitor', () => {
-  test('Plain view is remembered on the next visit, with no flash of game copy', async ({
-    page,
-  }) => {
-    await page.goto('./');
-    await page.getByRole('switch', { name: 'Plain view' }).click();
-    await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
-    await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-mode', 'plain');
-    await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
-    await expect(page.getByRole('switch', { name: 'Plain view' })).toBeChecked();
-  });
-
   test('sees an experience level worked out from their own date', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2028-01-10T12:00:00Z'));
     await page.goto('./');
     await expect(page.getByText('LV 8', { exact: true })).toBeVisible();
     await expect(page.getByText('8+ years shipping', { exact: false })).toBeVisible();
+  });
+
+  test('keeps the quests they read on the next visit', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('tab', { name: /Mave Health/ }).click();
+    await page.reload();
+    await expect(page.getByText('2 of 7 quests read')).toBeVisible();
+  });
+});
+
+/** Every screen, from a small phone to a wide desktop. */
+const SCREENS = [
+  { name: 'small phone', width: 320, height: 640 },
+  { name: 'phone', width: 375, height: 812 },
+  { name: 'tablet', width: 768, height: 1024 },
+  { name: 'laptop', width: 1024, height: 768 },
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'wide', width: 1920, height: 1080 },
+];
+
+test.describe('every screen size', () => {
+  test.skip(({ isMobile }) => isMobile, 'Sizes are set by hand; one browser covers them');
+
+  for (const screen of SCREENS) {
+    test(`${screen.name} (${String(screen.width)}px): no sideways scroll, a one-row top bar`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: screen.width, height: screen.height });
+      await page.goto('./');
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+      const bar = await page.getByRole('banner').boundingBox();
+      expect(bar?.height ?? 0).toBeLessThanOrEqual(screen.width < 1024 ? 72 : 84);
+    });
+  }
+
+  test('the quest rail shows half of the next tab until all seven fit', async ({ page }) => {
+    for (const screen of SCREENS) {
+      await page.setViewportSize({ width: screen.width, height: screen.height });
+      await page.goto('./');
+      const rail = page.getByRole('tablist');
+      const visible = await rail.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        return [...node.querySelectorAll('[role="tab"]')].map((tab) => {
+          const { left, right, width } = tab.getBoundingClientRect();
+          return (Math.min(right, box.right) - Math.max(left, box.left)) / width;
+        });
+      });
+      const shown = visible.filter((part) => part > 0.01);
+      if (screen.width >= 1024) {
+        expect(shown.length).toBe(7);
+        expect(Math.min(...shown)).toBeGreaterThan(0.99);
+      } else {
+        const partial = shown.at(-1) ?? 0;
+        expect(partial).toBeGreaterThan(0.35);
+        expect(partial).toBeLessThan(0.65);
+      }
+    }
   });
 });
 

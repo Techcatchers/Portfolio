@@ -1,42 +1,51 @@
 {
-  "title": "Top 30 most-read tech stories, Q1 2019",
-  "kind": "Writing · HackerNoon, Medium, GeeksforGeeks",
-  "summary": "50k+ reads across HackerNoon and Medium, including a guide to shrinking an EC2 root EBS volume.",
+  "summary": "Articles featured in HackerNoon's 30 most-read tech stories of Q1 2019 and its Weekly Recommended Stories, with 50k+ reads across HackerNoon and Medium.",
   "proof": {
-    "label": "HackerNoon list",
+    "label": "See the HackerNoon list",
     "href": "[HACKERNOON_TOP30_URL]"
   },
   "articles": [
     {
       "title": "How to reduce EBS volume size, the easiest way",
       "publisher": "Mobiux Labs on Medium",
-      "href": "https://mobiux-labs.medium.com/how-to-reduce-ebs-volume-size-the-easiest-way-working-2023-5ab803cb67eb",
-      "short": "EBS guide"
+      "summary": "Shrinking an EC2 root EBS volume, the easiest way.",
+      "href": "https://mobiux-labs.medium.com/how-to-reduce-ebs-volume-size-the-easiest-way-working-2023-5ab803cb67eb"
     },
     {
       "title": "Here's how you can make your slow Python programs 7x faster",
       "publisher": "HackerNoon",
+      "summary": "Why Python runs slower than statically typed languages, and how to make it 7x faster.",
       "href": "https://hackernoon.com/are-your-python-programs-running-slow-heres-how-you-can-make-them-7x-faster-3d6758cd3305"
     },
     {
       "title": "A guide to building a multi-featured Slackbot with Python",
       "publisher": "HackerNoon",
+      "summary": "Building a Slack bot with live scores, health tips and more, step by step.",
       "href": "https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc"
     },
     {
       "title": "Most productive keyboard shortcuts to master",
       "publisher": "HackerNoon",
+      "summary": "The keyboard shortcuts that keep your hands off the mouse.",
       "href": "https://hackernoon.com/most-productive-keyboard-shortcuts-to-master-in-2019-5d2c51df7e9b"
     },
     {
       "title": "My first remote team experience in Chingu Voyage 8",
       "publisher": "Chingu on Medium",
+      "summary": "What eight weeks of shipping an MVP with a remote volunteer team taught me.",
       "href": "https://medium.com/chingu/my-first-remote-team-experience-in-chingu-voyage-8-3d275a30c2cd"
     },
     {
       "title": "How to shorten long URLs using the Bitly API",
       "publisher": "GeeksforGeeks",
+      "summary": "Shortening, branding and retrieving links programmatically with the Bitly API.",
       "href": "https://www.geeksforgeeks.org/python-how-to-shorten-long-urls-using-bitly-api/"
+    },
+    {
+      "title": "Finding mean, median and mode in Python without libraries",
+      "publisher": "GeeksforGeeks",
+      "summary": "Computing the three averages by hand, without importing a library.",
+      "href": "https://www.geeksforgeeks.org/finding-mean-median-mode-in-python-without-libraries/"
     }
   ]
 }

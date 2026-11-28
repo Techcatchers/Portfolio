@@ -1,21 +1,4 @@
-/** Career Mode's game rules: visitor XP, levels and the skins that reading quests unlocks. */
-
-export const SKINS = [
-  { id: 'amber', name: 'Amber', color: '#f6b73c', need: 1 },
-  { id: 'mint', name: 'Mint', color: '#5ee0c1', need: 3 },
-  { id: 'coral', name: 'Coral', color: '#ff8a5b', need: 5 },
-  { id: 'ice', name: 'Ice', color: '#8fb4ff', need: 7 },
-] as const;
-
-export type SkinId = (typeof SKINS)[number]['id'];
-
-export function isSkinId(value: unknown): value is SkinId {
-  return SKINS.some((skin) => skin.id === value);
-}
-
-export function skinColor(id: SkinId): string {
-  return SKINS.find((skin) => skin.id === id)?.color ?? SKINS[0].color;
-}
+/** Career Mode's game rules: the visitor's XP and level, earned by reading quests. */
 
 /** Quests read to earn the Explorer achievement. */
 export const EXPLORER_AT = 3;
@@ -44,9 +27,4 @@ export function levelFor(xp: number): VisitorLevel {
   const ceiling = LEVELS[index + 1];
   if (ceiling === undefined) return { level: index + 1, percent: 100 };
   return { level: index + 1, percent: Math.round(((xp - floor) / (ceiling - floor)) * 100) };
-}
-
-/** The next skin still locked, for the "Mint at 3 quests" hint, or null when all are unlocked. */
-export function nextLockedSkin(questsRead: number) {
-  return SKINS.find((skin) => questsRead < skin.need) ?? null;
 }

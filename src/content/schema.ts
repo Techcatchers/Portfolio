@@ -30,6 +30,7 @@ export const profileSchema = z.object({
   socials: z.array(linkSchema).min(1),
   skills: z.array(z.object({ group: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
   stats: z.array(z.object({ value: nonEmpty, label: nonEmpty })).length(3),
+  trophies: z.array(nonEmpty).max(6),
   equipped: z.array(nonEmpty).min(3).max(8),
 });
 
@@ -129,8 +130,6 @@ export const projectsSchema = z
   });
 
 export const writingSchema = z.object({
-  title: nonEmpty,
-  kind: nonEmpty,
   summary: nonEmpty,
   proof: linkSchema,
   articles: z
@@ -138,9 +137,8 @@ export const writingSchema = z.object({
       z.object({
         title: nonEmpty,
         publisher: nonEmpty,
+        summary: nonEmpty.max(120),
         href: hrefSchema,
-        /** A short label shown as a link on the Writing card. */
-        short: nonEmpty.optional(),
       }),
     )
     .min(1),
@@ -151,6 +149,11 @@ export const archiveSchema = z.array(
     id: slug,
     name: nonEmpty,
     year: z.number().int().min(2010).max(2030),
+    /** Shown instead of the year when a project spans years, such as "2017-18". */
+    when: z
+      .string()
+      .regex(/^\d{4}(-\d{2})?$/)
+      .optional(),
     summary: nonEmpty,
     stack: z.array(nonEmpty),
     links: z.array(linkSchema),

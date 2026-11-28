@@ -2,7 +2,6 @@
 
 /*
  * Career Mode: a dark game HUD (board A on the design canvas). One look, dark by design.
- * The accent follows the visitor's skin through --skin; everything else is fixed.
  * Shapes: chamfered corners (cut-8, cut-16) for panels and controls, round only for the
  * trailer's play button, which is the Vaultie Trades player's own.
  */
@@ -24,7 +23,7 @@
   --color-soft: #b4becc;
   --color-muted: #9aa6b8;
   --color-faint: #7e8a9c;
-  --color-accent: var(--skin, #f6b73c);
+  --color-accent: #f6b73c;
   --color-on-accent: #1a1306;
 }
 
@@ -70,12 +69,6 @@
   .cut-16:focus-visible {
     outline: none;
     box-shadow: inset 0 0 0 2px var(--color-ink);
-  }
-
-  /* Game copy or plain copy, picked by data-mode on <html> (game until a visitor switches). */
-  [data-mode='plain'] .game-only,
-  :root:not([data-mode='plain']) .plain-only {
-    display: none !important;
   }
 
   /* The quest rail and its buttons need the script; without it, every quest is listed. */
@@ -124,10 +117,25 @@
     scrollbar-color: var(--color-track) transparent;
   }
 
+  /*
+   * Tabs are sized from the rail's width so the next tab always shows by half: 2.5 tabs on
+   * phones, 4.5 on tablets. From 1024px all seven fit, with no scrolling.
+   */
   .quest-tab {
     position: relative;
-    flex: 1 0 9.5rem;
+    flex: 0 0 calc((100% - 1rem) / 2.5);
     scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
+    .quest-tab {
+      flex-basis: calc((100% - 2rem) / 4.5);
+    }
+  }
+  @media (min-width: 1024px) {
+    .quest-tab {
+      flex: 1 1 0;
+      min-width: 0;
+    }
   }
   .quest-tab[aria-selected='true']::after {
     content: '';
