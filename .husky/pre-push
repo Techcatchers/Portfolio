@@ -1,0 +1,2 @@
+# Everything CI checks before the build, so a push rarely fails CI.
+npm run verify

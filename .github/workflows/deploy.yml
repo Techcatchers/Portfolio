@@ -1,0 +1,49 @@
+name: Deploy
+
+# Publishes the static export to GitHub Pages after CI passes on master.
+# Before the first run, set Settings > Pages > Source to "GitHub Actions".
+# The launch gate fails while any [PLACEHOLDER] remains in content/ (see LAUNCH-CHECKLIST.md).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [master]
+  # Monthly, so build-time text (the years in the meta description) moves on by itself.
+  schedule:
+    - cron: '0 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Launch gate
+        run: npm run check:launch
+      - run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+      - id: pages
+        uses: actions/deploy-pages@v5
