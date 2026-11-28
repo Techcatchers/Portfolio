@@ -1,0 +1,96 @@
+{
+  "name": "Rishabh Agrawal",
+  "title": "Senior Backend & Applied AI Engineer",
+  "titleSuffix": "Full-Stack",
+  "location": "Bengaluru, India",
+  "availability": "Open to remote",
+  "headline": "I build AI agents and the backends they run on.",
+  "summary": "Senior Backend & Applied AI Engineer. {years}+ years shipping Python and TypeScript systems on AWS and GCP.",
+  "careerStart": "2019-07",
+  "email": "rishabhBuilds@gmail.com",
+  "cvUrl": "https://bit.ly/rishabh-cv-may19",
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/techcatchers"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/rishabh-agrawal-48511967/"
+    },
+    {
+      "label": "Medium",
+      "href": "https://medium.com/@codedrishabh"
+    },
+    {
+      "label": "HackerRank",
+      "href": "https://www.hackerrank.com/profile/rishabha_1999"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCJSRPpG5M3CJ3_vCioXUzLg"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": ["Python", "TypeScript", "JavaScript", "SQL"]
+    },
+    {
+      "group": "AI and LLMs",
+      "items": [
+        "Multi-agent systems",
+        "Google ADK",
+        "LiteLLM",
+        "AWS Bedrock",
+        "RAG",
+        "LLM evaluation",
+        "Arize Phoenix"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": ["Django", "Flask", "Node.js", "Express", "Celery", "Socket.io"]
+    },
+    {
+      "group": "Data and messaging",
+      "items": ["PostgreSQL", "MySQL", "DynamoDB", "Redis", "QuestDB", "Kafka", "RabbitMQ"]
+    },
+    {
+      "group": "Frontend",
+      "items": ["React", "Next.js", "Tailwind CSS", "Web Components", "PWAs", "Nx"]
+    },
+    {
+      "group": "Cloud and DevOps",
+      "items": ["AWS", "GCP", "Docker", "Kubernetes", "GitHub Actions", "OpenTelemetry", "Grafana"]
+    },
+    {
+      "group": "Testing",
+      "items": ["Pytest", "Playwright", "Cypress", "Chrome DevTools Protocol", "Vitest"]
+    },
+    {
+      "group": "Domains",
+      "items": ["E-commerce", "Digital asset management", "Healthcare", "AI pipelines"]
+    }
+  ],
+  "stats": [
+    {
+      "value": "2M",
+      "label": "requests a day, after a 3× scale-up"
+    },
+    {
+      "value": "4-5",
+      "label": "engineers led per team"
+    },
+    {
+      "value": "50k+",
+      "label": "reads on my articles"
+    }
+  ],
+  "equipped": ["Python", "TypeScript", "Google ADK", "Django", "Next.js", "AWS"],
+  "trophies": [
+    "Second-best project of a global Chingu voyage",
+    "Warner Bros award for web design and graphics",
+    "HackerRank Gold, 5 stars in Python"
+  ]
+}

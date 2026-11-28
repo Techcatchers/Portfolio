@@ -1,0 +1,169 @@
+[
+  {
+    "id": "auxoai",
+    "role": "Senior Backend AI Engineer",
+    "org": "AuxoAI",
+    "orgNote": "Enterprise AI engineering company",
+    "start": "2025-11",
+    "end": null,
+    "summary": "A multi-agent suite that writes and runs UI, functional and data-validation tests through Playwright and the Chrome DevTools Protocol, with regression checks in CI.",
+    "highlights": [
+      "Agent verdicts matched QA-expected outcomes with over 90% accuracy across 10,000+ production test runs.",
+      "Built a deterministic replay engine that reruns LLM-generated web tests at the speed of conventional automated tests, with zero regressions. The paper is under review.",
+      "Traced every agent run with OpenTelemetry in Arize Phoenix to debug and evaluate agent behaviour."
+    ],
+    "stack": ["Google ADK", "LiteLLM", "Playwright", "CDP", "OpenTelemetry", "Arize Phoenix"],
+    "links": [],
+    "quest": {
+      "tab": "Senior AI Engineer",
+      "tabOrg": "AuxoAI",
+      "xp": 120
+    }
+  },
+  {
+    "id": "mave-health",
+    "role": "Senior Backend Engineer",
+    "org": "Mave Health",
+    "orgNote": "Neurotech wearables startup",
+    "start": "2025-07",
+    "end": "2025-09",
+    "summary": "The in-house scheduling platform for booking, rescheduling and cancellations.",
+    "highlights": [
+      "Atomic transactions and conflict resolution, so no slot is ever double-booked and the data stays consistent."
+    ],
+    "stack": [],
+    "links": [],
+    "quest": {
+      "tab": "Senior Backend",
+      "tabOrg": "Mave Health",
+      "xp": 40
+    }
+  },
+  {
+    "id": "mobiux-ai-lead",
+    "role": "Technical Lead (AI)",
+    "org": "Mobiux Labs",
+    "orgNote": "AI products for healthcare and B2B clients",
+    "start": "2025-01",
+    "end": "2025-06",
+    "summary": "Led AI prototypes for healthcare and B2B clients.",
+    "highlights": [
+      "Led an AI medical transcription prototype for leading Indian hospitals, reaching over 99% reported accuracy.",
+      "Built a customer-support agent prototype on AWS Bedrock, with an evaluation framework that combines AI and human review.",
+      "Tuned RAG pipeline parameters and tracked quality metrics in Grafana on QuestDB."
+    ],
+    "stack": ["AWS Bedrock", "RAG", "Grafana", "QuestDB"],
+    "links": [],
+    "quest": {
+      "tab": "Tech Lead, AI",
+      "tabOrg": "Mobiux Labs",
+      "xp": 80
+    }
+  },
+  {
+    "id": "mobiux-dietpixels",
+    "role": "Product Lead, Dietpixels",
+    "org": "Mobiux Labs",
+    "orgNote": "In-house digital asset management SaaS",
+    "start": "2023-12",
+    "end": "2024-12",
+    "summary": "Took Dietpixels from concept to launch with a team of 4-5.",
+    "highlights": [
+      "Scaled to 12M+ requests and 1.5M+ unique media transformations a month.",
+      "Designed video processing infrastructure at about 90× lower projected cost than AWS managed transcoders.",
+      "Built a real-time analytics pipeline on Kafka serving ~830 RPS at ~30 ms on a small instance.",
+      "Published open-source SDKs on npm: an image SDK and a React reels carousel, plus a web carousel I co-wrote."
+    ],
+    "stack": ["Kafka", "Node.js", "TypeScript", "Web Components", "Grafana"],
+    "links": [
+      {
+        "label": "@mobimedia/core",
+        "href": "https://www.npmjs.com/package/@mobimedia/core"
+      },
+      {
+        "label": "@mobimedia/carousel",
+        "href": "https://www.npmjs.com/package/@mobimedia/carousel"
+      },
+      {
+        "label": "@mobimedia/carousel-react",
+        "href": "https://www.npmjs.com/package/@mobimedia/carousel-react"
+      }
+    ],
+    "quest": {
+      "tab": "Product Lead",
+      "tabOrg": "Dietpixels",
+      "xp": 100
+    }
+  },
+  {
+    "id": "mobiux-tech-lead",
+    "role": "Technical Lead",
+    "org": "Mobiux Labs",
+    "orgNote": "Two print e-commerce platforms",
+    "start": "2021-04",
+    "end": "2023-11",
+    "summary": "Led a team of 4-5 across two print e-commerce platforms.",
+    "highlights": [
+      "Cut GCP and AWS spend by about 60%, roughly ₹40L a year.",
+      "Scaled infrastructure 3× to 2M requests a day by fixing async event handling, memory leaks and other bottlenecks.",
+      "Ran a major MySQL version upgrade on RDS as a blue-green deployment, with zero downtime.",
+      "Redesigned checkout to double conversion, then moved pages to server-side rendering with Next.js for another 35%."
+    ],
+    "stack": ["Django", "Next.js", "React", "MySQL", "Redis", "AWS", "GCP"],
+    "links": [],
+    "quest": {
+      "tab": "Tech Lead",
+      "tabOrg": "Mobiux Labs",
+      "xp": 100
+    }
+  },
+  {
+    "id": "mobiux-swe",
+    "role": "Software Engineer",
+    "org": "Mobiux Labs",
+    "orgNote": "Product studio, joined in its first year",
+    "start": "2019-07",
+    "end": "2021-03",
+    "summary": "Asset tracking systems and web apps.",
+    "highlights": [
+      "Built REST and GraphQL APIs in Django for asset tracking with QR, RFID and geo-tracking devices.",
+      "Developed and deployed web apps with custom WYSIWYG editing on AWS."
+    ],
+    "stack": ["Django", "GraphQL", "AWS"],
+    "links": [],
+    "quest": {
+      "tab": "Software Engineer",
+      "tabOrg": "Mobiux Labs",
+      "xp": 60
+    }
+  },
+  {
+    "id": "chingu",
+    "role": "Team Lead, open source",
+    "org": "Chingu",
+    "orgNote": "Voyage 8, a global remote programme",
+    "start": "2019-02",
+    "end": "2019-05",
+    "summary": "Led a remote team of four volunteers building Doodle Live, a real-time collaboration app.",
+    "highlights": [
+      "Second-best project of the global voyage.",
+      "Shared whiteboard, live code with syntax highlighting, chat and rich text."
+    ],
+    "stack": ["React", "Node.js", "Express", "Socket.io"],
+    "links": [
+      {
+        "label": "Showcase talk",
+        "href": "https://m.youtube.com/watch?v=mo9mFvHciMU&t=17m45s"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/chingu-voyages/v8-bears-team-05"
+      }
+    ],
+    "quest": {
+      "tab": "Team Lead",
+      "tabOrg": "Chingu",
+      "xp": 40
+    }
+  }
+]

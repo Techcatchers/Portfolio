@@ -1,0 +1,87 @@
+{
+  "name": "rishabh-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Rishabh Agrawal's portfolio: a gamified, statically exported Next.js site with a strict quality gate.",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint --max-warnings=0 .",
+    "lint:fix": "eslint --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "spell": "cspell --no-progress --no-must-find-files \"src/**\" \"content/**\" \"scripts/**\" \"e2e/**\" \"*.md\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check:content": "tsx scripts/check-content.ts",
+    "check:launch": "tsx scripts/check-content.ts --launch",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run format:check && npm run spell && npm run test:coverage && npm run check:content",
+    "verify:full": "npm run verify && npm run build && npm run test:e2e && npm run lighthouse",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored",
+      "prettier --write",
+      "vitest related --run"
+    ],
+    "*.{js,mjs,cjs}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml,yaml}": [
+      "prettier --write"
+    ],
+    "content/**/*.json": [
+      "tsx scripts/check-content.ts"
+    ]
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "chrome-launcher": "1.2.3",
+    "cspell": "10.6.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "husky": "9.1.7",
+    "jsdom": "31.0.1",
+    "lighthouse": "13.6.0",
+    "lint-staged": "17.6.3",
+    "postcss": "8.5.34",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

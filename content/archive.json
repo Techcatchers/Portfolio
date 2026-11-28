@@ -1,0 +1,89 @@
+[
+  {
+    "id": "doodle-live",
+    "name": "Doodle Live",
+    "year": 2019,
+    "summary": "Real-time meetings with a shared whiteboard, live code, chat and rich text. Second-best project of a global Chingu voyage.",
+    "stack": ["React", "Node.js", "Socket.io"],
+    "links": [
+      {
+        "label": "Demo video",
+        "href": "https://www.youtube.com/watch?v=1lMAnxmsgKw"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/chingu-voyages/v8-bears-team-05"
+      }
+    ]
+  },
+  {
+    "id": "buddies",
+    "name": "Buddies",
+    "year": 2019,
+    "summary": "A WhatsApp assistant with reminders, daily subscriptions, lyrics lookups, points and levels.",
+    "stack": ["Python", "Selenium", "SQLite"],
+    "links": [
+      {
+        "label": "Demo video",
+        "href": "https://www.youtube.com/watch?v=iy4ubzKB9iE"
+      }
+    ]
+  },
+  {
+    "id": "geeksters",
+    "name": "Geeksters Slack bot",
+    "year": 2018,
+    "summary": "Built for the TCS Inframind 2018 contest: a productivity Slack bot with live scores and health tips.",
+    "stack": ["Python", "Slack API"],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/Techcatchers/Geeksters-Slack-Chatbot"
+      },
+      {
+        "label": "Write-up",
+        "href": "https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc"
+      }
+    ]
+  },
+  {
+    "id": "github-finder",
+    "name": "GitHub Finder",
+    "year": 2019,
+    "summary": "Searches GitHub profiles as you type, with debounced API calls and each user's latest repos.",
+    "stack": ["JavaScript", "GitHub API"],
+    "links": [
+      {
+        "label": "Live demo",
+        "href": "https://techcatchers.github.io/GitHub-Finder/"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/Techcatchers/GitHub-Finder"
+      }
+    ]
+  },
+  {
+    "id": "dr-assist",
+    "name": "Dr. Assist",
+    "year": 2017,
+    "summary": "A multi-user hospital management system in VBA: receipts, admissions, billing, discharge and reports.",
+    "stack": ["VBA", "Excel"],
+    "links": [
+      {
+        "label": "Slides",
+        "href": "https://www.slideshare.net/rishabhagrawal7798/dr-assist-hospital-management-system"
+      }
+    ],
+    "when": "2017-18"
+  },
+  {
+    "id": "tales-for-life",
+    "name": "Tales For Life",
+    "year": 2017,
+    "when": "2017-18",
+    "summary": "A WordPress site of Hindi stories that ranked 2nd on Google for \"Weekly Hindi Stories\" within six months, on on-page SEO alone.",
+    "stack": ["WordPress", "PHP", "MySQL"],
+    "links": []
+  }
+]

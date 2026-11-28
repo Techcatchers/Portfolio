@@ -1,0 +1,137 @@
+# Portfolio launch checklist
+
+Everything here must be settled **before the new portfolio goes live**. Each placeholder key below appears on the design boards (and later in the content files) exactly as written, in square brackets, so a search for `[` + key finds every spot.
+
+The build will get a launch gate: `npm run check:launch` fails while any placeholder key is still in `content/`, and the deploy workflow runs it first.
+
+## Placeholders (links we don't have yet)
+
+| Key                         | Where it shows                        | What's needed                                                                                                                      | Status                                                |
+| --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `[ARXIV_URL]`               | Research, after the hero              | arXiv (or publisher) link for _A Deterministic Replay Engine for LLM-Generated Web Tests: Zero Regression at Automated-Test Speed_ | Waiting: paper under review                           |
+| `[PAPER_VENUE]`             | Research, beside the status           | Venue name and year once accepted (today it reads "Under review, 2026")                                                            | Waiting: paper under review                           |
+| `[PAPER_PDF_URL]`           | Research, optional                    | Preprint PDF, if you post one before acceptance                                                                                    | Optional                                              |
+| ~~`[VAULTIE_TRAILER_URL]`~~ | Vaultie Trades card                   | Filled 2026-11-28: `https://youtu.be/QDVE9UOqQV4`, played through a facade (`TrailerFacade`)                                       | Done                                                  |
+| `[VAULTIE_APP_STORE_URL]`   | Vaultie Trades card                   | App Store link once the iPhone version is live; hidden until then                                                                  | Later                                                 |
+| `[VAULTIE_SITE_URL]`        | Vaultie Trades card, optional         | The invite/landing page, if you want it linked instead of Play                                                                     | Optional                                              |
+| `[HACKERNOON_TOP30_URL]`    | Writing card                          | Proof link for "30 Most Read Tech Stories of Q1 2019"                                                                              | Needed                                                |
+| `[GFG_PROFILE_URL]`         | Writing card                          | GeeksforGeeks author page (the Bitly article is linked; the mean, median and mode one was dropped)                                 | Needed                                                |
+| `[DIETPIXELS_SHOPIFY_URL]`  | Dietpixels SDKs card, optional        | The Shopify app or plugin (named on the resume; not found under the `@mobimedia` npm scope)                                        | Optional                                              |
+| `[DIETPIXELS_WP_URL]`       | Dietpixels SDKs card, optional        | The WordPress plugin (same)                                                                                                        | Optional                                              |
+| `[DIETPIXELS_SITE_URL]`     | Dietpixels experience entry, optional | The public product site, if it is still live                                                                                       | Optional                                              |
+| `[OG_IMAGE]`                | Link previews (LinkedIn, WhatsApp, X) | 1200×630 social image for the new design                                                                                           | To make in the build                                  |
+| `[CUSTOM_DOMAIN]`           | Site config                           | Only if you move off `techcatchers.github.io/Portfolio`                                                                            | Not now: staying on GitHub Pages (decided 2026-11-28) |
+| `[ANALYTICS_ID]`            | Site config                           | Only if you want analytics (Plausible, GA4 or Cloudflare)                                                                          | Decide                                                |
+
+## Links confirmed working (checked 2026-11-28)
+
+- CV: `http://bit.ly/rishabh-cv-may19` resolves to the Google Drive file. **Stays as is**, since you update that Drive file in place.
+- Vaultie Trades on Google Play: `https://play.google.com/store/apps/details?id=com.b2business.game` (early access, public).
+- GitHub: `https://github.com/techcatchers`
+- LinkedIn: `https://www.linkedin.com/in/rishabh-agrawal-48511967/`
+- HackerRank: `https://www.hackerrank.com/profile/rishabha_1999`
+- PyLyrics Extractor on PyPI: `https://pypi.org/project/lyrics-extractor/`
+- GitHub Finder demo: `https://techcatchers.github.io/GitHub-Finder/`
+- Chingu showcase (2nd best project): `https://m.youtube.com/watch?v=mo9mFvHciMU&t=17m45s`
+- Doodle Live repo: `https://github.com/chingu-voyages/v8-bears-team-05`
+- Geeksters Slack bot repo: `https://github.com/Techcatchers/Geeksters-Slack-Chatbot`
+- Dietpixels SDKs (public npm packages; Dietpixels was formerly called MobiMedia):
+  - `https://www.npmjs.com/package/@mobimedia/core`: image SDK, MIT, first published Dec 2023, all 27 commits by `RishabhAcodes`, 1,038 downloads in the year to 2026-11-27. Repo: `https://github.com/Mobiux-Labs/mobimedia-core`
+  - `https://www.npmjs.com/package/@mobimedia/carousel-react`: BSD-3, all 28 commits by `RishabhAcodes`, 480 downloads
+  - `https://www.npmjs.com/package/@mobimedia/carousel`: web component, BSD-3, **co-written** (`amal-mobiux` 48 commits, `RishabhAcodes` 36), 702 downloads. The site credits it as co-written.
+  - [x] `RishabhAcodes` is your work GitHub account (confirmed 2026-11-28). Its profile only holds a fork of next.js, so the site links the three repos directly rather than the profile.
+  - These three are the only packages under `@mobimedia` on npm (checked 2026-11-28). No other public Mobiux-Labs repo has commits from you.
+  - [ ] Build step: fetch npm download counts (and GitHub stars) at build time from `api.npmjs.org`, so "2.2k downloads" never goes stale.
+
+## Links to check by hand (blocked automated checks)
+
+- Medium EBS guide (from the resume PDF): `https://mobiux-labs.medium.com/how-to-reduce-ebs-volume-size-the-easiest-way-working-2023-5ab803cb67eb` (returned 403 to a script; likely bot protection)
+- Medium profile: `https://medium.com/@codedrishabh` (same)
+
+## Links that are broken or need a decision
+
+- **Doodle Live demo** `https://doodlelive.herokuapp.com/` returns 404 (Heroku's free tier ended). Use the YouTube demo `https://www.youtube.com/watch?v=1lMAnxmsgKw` instead, or redeploy.
+- **Tales For Life** `https://www.talesforlife.com/` does not respond. Drop the link or the project.
+- **Buddies** demo `http://bit.ly/chatwithbuddies` opens a WhatsApp chat with a phone number. If the bot is offline, link the YouTube demo `https://www.youtube.com/watch?v=iy4ubzKB9iE` instead and keep the number off the site.
+- **`http://bit.ly/techcatchers`** (in the editable CV) now points to an old Blogspot blog. Decide whether it belongs anywhere.
+- **Facebook** link on the current site: recommend dropping it for a senior engineering profile.
+
+## Lighthouse: 100 in every category, mobile and desktop
+
+**Gate:** the site does not go live until Lighthouse scores **100** for Performance, Accessibility, Best Practices, SEO and Agentic Browsing, on **both** the mobile and desktop presets, on every page.
+
+- [x] Tool: Lighthouse CLI **13.6.0** (released 2026-10-27), pinned as an exact dev dependency.
+- [x] `npm run lighthouse` (after `npm run build`) serves `out/` the way GitHub Pages does, audits every page with both presets, saves HTML and JSON reports to `reports/lighthouse/`, and fails below 100 (`scripts/lighthouse.mjs`).
+- [x] CI (`.github/workflows/ci.yml`) runs it on every pull request and push. Deploy (`deploy.yml`) runs only after CI passes on `master`.
+
+### Career Mode today (2026-11-28, Lighthouse 13.6.0, median of 3 runs)
+
+| Page       | Preset  | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
+| ---------- | ------- | ----------- | ------------- | -------------- | --- | ---------------- |
+| `/`        | Mobile  | 100         | 100           | 100            | 100 | 100              |
+| `/`        | Desktop | 100         | 100           | 100            | 100 | 100              |
+| `/archive` | Mobile  | 100         | 100           | 100            | 100 | 100              |
+| `/archive` | Desktop | 100         | 100           | 100            | 100 | 100              |
+
+The gamified theme must keep these scores as it adds its game layer.
+
+### Baseline: the current site (run 2026-11-28, Lighthouse 13.6.0)
+
+| Preset  | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
+| ------- | ----------- | ------------- | -------------- | --- | ---------------- |
+| Mobile  | 92          | 77            | 73             | 91  | 50               |
+| Desktop | 99          | 84            | 73             | 91  | 50               |
+
+Mobile metrics: FCP 2.4 s, LCP 2.4 s, Speed Index 4.3 s, TBT 10 ms, CLS 0.
+
+Failing audits today, all of which the rebuild must clear:
+
+- **Performance:** render-blocking CSS (Bootstrap 3, Font Awesome and Google Fonts from CDNs), unused CSS and JS (jQuery, Bootstrap JS, particles.js), fonts without `font-display`, images without width and height, oversized images, long network dependency chain.
+- **Accessibility:** icon-only links and buttons with no accessible name, YouTube iframes with no `title`, headings out of order.
+- **Best Practices:** third-party cookies and console errors from the YouTube embeds, browser inspector issues.
+- **SEO:** no meta description.
+- **Agentic Browsing:** the accessibility-tree audit fails (same causes as the accessibility names above).
+
+### Next.js build tasks for a perfect score
+
+- [x] Static export: `output: 'export'`, `basePath: '/Portfolio'`, `trailingSlash: true` for GitHub Pages.
+- [ ] Images: a build script makes AVIF and WebP at the needed widths with `sharp`; every `<img>` has width, height and `sizes`; the hero image is preloaded with `fetchpriority="high"`; everything below the fold loads lazily.
+- [x] Fonts: `next/font` only (self-hosted, subset, `display: swap`); no Google Fonts `<link>`. Geist for now; the chosen theme sets its own.
+- [ ] CSS: Tailwind v4 with only the classes used; no Bootstrap, no Font Awesome CDN (done). Icons as inline SVG components from one library (with the theme).
+- [x] JavaScript: the page is static HTML; the game layer (visitor XP, the quest rail, the live career level, the trailer) runs as small client islands. Every quest stays in the HTML, so the page reads fully with JavaScript off (e2e-tested).
+- [x] Content is server-rendered, so crawlers, screen readers and AI agents read everything without running the game. An e2e test checks every section with JavaScript off.
+- [x] Video: no YouTube iframe on load. The Vaultie trailer is a facade (our poster and a play button, as on the Vaultie invite page); a click loads `youtube-nocookie.com`, and without JavaScript the link opens YouTube. An e2e test checks that no YouTube request happens before play. Other demos are links.
+- [ ] Metadata API: title template, description, canonical, `metadataBase`, Open Graph and Twitter, theme colour (done). Still to do: `[OG_IMAGE]` and `manifest`.
+- [x] `robots.ts` and `sitemap.ts`, both written into the static export.
+- [ ] JSON-LD: `Person` (done, tested). Still to do: `VideoGame` for Vaultie Trades, and `ScholarlyArticle` for the paper once `[ARXIV_URL]` exists.
+- [x] Accessibility: axe (WCAG 2.2 AA) passes on desktop and mobile; one `h1`, ordered headings, a skip link, visible focus, keyboard tabs for the quest rail, and every text colour at AA or better on its surface (lowest 4.5:1, disabled buttons only).
+- [x] Best practices: HTTPS-only assets, no console errors, no inline event handlers. The CV link moved to `https://bit.ly/...` (same link, over HTTPS).
+- [ ] Hosting check: GitHub Pages sets a 10-minute cache and you can't change its headers. Lighthouse reports this as an insight. If it ever blocks a 100, Cloudflare Pages (free) lets us set long-lived cache headers.
+
+## Cutover (in this order)
+
+Today `master` serves the old site straight from the repo root (Pages source: "Deploy from a branch"). The rebuild lives on `feat/nextjs-rebuild`, with the old site moved to `legacy/`.
+
+1. [ ] Every placeholder filled, so `npm run check:launch` passes.
+2. [ ] `npm run verify:full` passes, and CI is green on the pull request.
+3. [ ] Settings > Pages > Source switched to **GitHub Actions**. Do this right before merging: if the branch merges while Pages still serves the repo root, the live site shows no `index.html`.
+4. [ ] Merge the pull request. The Deploy workflow builds and publishes `out/`.
+5. [ ] Check the live site, then delete `legacy/` in a follow-up commit.
+
+## Approvals before launch
+
+- [x] **Decided 2026-11-28: no headcount-reduction figures anywhere on the site.** The "20 → 3-4 QA people" result is not shown; AuxoAI work leads with verdict accuracy (>90% over 10,000+ runs), the replay engine and OpenTelemetry tracing.
+- [x] **Decided 2026-11-28: clients stay unnamed** ("two print e-commerce platforms", "leading Indian hospitals", no client results tied to a name). Employers (AuxoAI, Mave Health, Mobiux Labs) are named, as on LinkedIn.
+- [ ] AuxoAI: OK to link the paper (or wait until it is accepted).
+- [ ] Trailer music: the written StreamBeats licence for "Bring Me Chaos" (commercial and app-promo use) was still open on 2026-11-09. Embedding the trailer here is another public use, so confirm it covers this, or get it, before launch.
+- [ ] No screenshots, code, architecture diagrams or logos of employer or client systems anywhere on the site.
+
+## Content to confirm
+
+- [ ] Headline title: "Senior Backend & Applied AI Engineer · Full-Stack" (from the resume PDF).
+- [ ] Phone number stays **off** the site (email only).
+- [x] Archive (decided 2026-11-28): 2017-2019 projects are the **Old saves** section at the bottom of the home page ("Earlier work" in Plain view), one line each with working links only. The separate `/archive` page was dropped so the content lives in one place.
+- [ ] Paper (moved to the top, 2026-11-28): the summary uses only the resume's claims. Swap in the abstract's first lines if you prefer, and confirm whether to list co-authors.
+- [x] Writing (2026-11-28): the mean, median and mode article was dropped ("looks too naive"). Every other article shows the date its publisher gives (HackerNoon and GeeksforGeeks page data, Medium's RSS feeds), newest first.
+- [x] TCS Inframind 2018: the Geeksters Slack bot in Old saves, dated 2018, with its repo and the HackerNoon write-up; the Slackbot article in Writing names the contest. Spelled "Inframind", as on the editable CV.
+- [ ] The two CVs disagree in places (for example "Published a paper (currently in-review)" in the editable CV). The site follows the resume PDF wording.

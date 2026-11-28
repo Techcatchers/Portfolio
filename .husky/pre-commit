@@ -1,0 +1,4 @@
+# Staged files only: lint, format, related unit tests, content validation.
+npx lint-staged
+# The whole project must still type-check.
+npm run typecheck

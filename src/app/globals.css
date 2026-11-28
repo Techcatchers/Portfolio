@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+
+/*
+ * Career Mode: a dark game HUD (board A on the design canvas). One look, dark by design.
+ * Shapes: chamfered corners (cut-8, cut-16) for panels and controls, round only for the
+ * trailer's play button, which is the Vaultie Trades player's own.
+ * Controls: a primary action is filled gold; a secondary one is a gold outline (frame-8);
+ * tags are flat filled chips and never outlined, so a tap target never looks like a label.
+ */
+@theme {
+  --font-display: var(--font-chakra), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-ground: #0d1015;
+  --color-sunk: #11161e;
+  --color-panel: #151a22;
+  --color-raised: #1c2330;
+  --color-hover: #1a202a;
+  --color-legend: #1d1a12;
+  --color-line: #222a36;
+  --color-track: #2a3342;
+  --color-ink: #e8ecf2;
+  --color-body: #cbd3de;
+  --color-soft: #b4becc;
+  --color-muted: #9aa6b8;
+  --color-faint: #7e8a9c;
+  --color-accent: #f6b73c;
+  --color-on-accent: #1a1306;
+}
+
+@utility cut-8 {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+@utility cut-16 {
+  clip-path: polygon(
+    16px 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%,
+    0 16px
+  );
+}
+
+/*
+ * A chamfered outline. A border is clipped away on a chamfer's diagonal, so the frame is
+ * the element's own background (--frame) showing around an inset fill (--fill). The inner
+ * cut is 8px less the frame's width times (sqrt 2 - 1), so the diagonal keeps its weight.
+ */
+@utility frame-8 {
+  position: relative;
+  isolation: isolate;
+  background: var(--frame, var(--color-accent));
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: var(--frame-width, 1.5px);
+    z-index: -1;
+    background: var(--fill, var(--color-ground));
+    --inner: calc(8px - var(--frame-width, 1.5px) * 0.4142);
+    clip-path: polygon(
+      var(--inner) 0,
+      100% 0,
+      100% calc(100% - var(--inner)),
+      calc(100% - var(--inner)) 100%,
+      0 100%,
+      0 var(--inner)
+    );
+  }
+
+  &:focus-visible {
+    outline: none;
+    --frame: var(--color-ink);
+    --frame-width: 2.5px;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* A chamfer clips an outline, so chamfered controls show focus as an inner ring. */
+  .cut-8:focus-visible,
+  .cut-16:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--color-ink);
+  }
+
+  /* The quest rail and its buttons need the script; without it, every quest is listed. */
+  :root:not(.js) .js-only {
+    display: none !important;
+  }
+
+  /* !important: a panel's own display utility (flex) sits in a higher layer. */
+  .js .quest-panel:not([data-active]) {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .xp-fill {
+    transform-origin: left center;
+    animation: xp-fill 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .toast-in {
+    animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .press {
+    transition:
+      transform 0.15s ease,
+      filter 0.15s ease;
+  }
+  .press:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  .press:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .quest-rail {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    padding: 2px 2px 10px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-track) transparent;
+  }
+
+  /*
+   * Tabs are sized from the rail's width so the next tab always shows by half: 2.5 tabs on
+   * phones, 4.5 on tablets. From 1024px all seven fit, with no scrolling.
+   */
+  .quest-tab {
+    position: relative;
+    flex: 0 0 calc((100% - 1rem) / 2.5);
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
+    .quest-tab {
+      flex-basis: calc((100% - 2rem) / 4.5);
+    }
+  }
+  @media (min-width: 1024px) {
+    .quest-tab {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+  .quest-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--color-accent);
+  }
+
+  /* The Vaultie Trades player, as on the game's invite page (relay/src/index.js). */
+  .film {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #08061e;
+    border: 1.5px solid #4c53b4;
+    box-shadow: 0 12px 32px #08061e8c;
+  }
+  .film iframe,
+  .film .film-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .film .play {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    padding: 0;
+    background: #08061e;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .film .play[hidden] {
+    display: none;
+  }
+  .film .play img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .film .play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#08061e00 55%, #08061e66);
+  }
+  .film .play i {
+    position: relative;
+    z-index: 1;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4a2600;
+    background: linear-gradient(#ffe58a, #ffc53d, #ffa51e);
+    box-shadow:
+      0 4px 0 0 #b46a00,
+      0 6px 16px #08061e99;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .film .play i::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 52% 0;
+    border-radius: 38px 38px 0 0;
+    background: linear-gradient(#ffffff4d, #ffffff1f);
+  }
+  .film .play svg {
+    position: relative;
+    margin-left: 5px;
+  }
+  .film .play:hover i {
+    transform: scale(1.06);
+  }
+  .film .play:focus-visible {
+    outline: none;
+  }
+  .film .play:focus-visible i {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes xp-fill {
+  from {
+    transform: scaleX(0.02);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

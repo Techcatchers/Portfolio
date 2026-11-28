@@ -1,0 +1,12 @@
+# Build output and reports
+.next/
+out/
+coverage/
+reports/
+playwright-report/
+test-results/
+next-env.d.ts
+package-lock.json
+
+# The old site, kept as-is until launch
+legacy/
