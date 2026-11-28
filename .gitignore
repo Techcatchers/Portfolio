@@ -22,9 +22,3 @@ blob-report/
 # OS and editors
 .DS_Store
 *.log
-
-# Local scratch files that are not part of the site
-/myenv/
-/*.py
-/*.html
-/response.json

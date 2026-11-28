@@ -52,7 +52,6 @@ export default defineConfig([
     '.next/**',
     'out/**',
     'legacy/**',
-    'myenv/**',
     'coverage/**',
     'reports/**',
     'playwright-report/**',
