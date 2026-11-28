@@ -5,14 +5,16 @@ import archiveJson from '@content/archive.json';
 import experienceJson from '@content/experience.json';
 import profileJson from '@content/profile.json';
 import projectsJson from '@content/projects.json';
+import publicationsJson from '@content/publications.json';
 import writingJson from '@content/writing.json';
 import { content } from '.';
-import { experienceSchema, hrefSchema, projectsSchema } from './schema';
+import { experienceSchema, hrefSchema, projectsSchema, writingSchema } from './schema';
 
 const allText = JSON.stringify([
   profileJson,
   experienceJson,
   projectsJson,
+  publicationsJson,
   writingJson,
   archiveJson,
   achievementsJson,
@@ -71,11 +73,36 @@ describe('editorial rules', () => {
     expect(vaultie?.links.some((l) => l.href.includes('youtu'))).toBe(false);
   });
 
-  it('carry over every article and freelance project from the old site', () => {
-    expect(content.writing.articles).toHaveLength(7);
+  it('carry over the articles and freelance projects from the old site', () => {
+    expect(content.writing.articles).toHaveLength(6);
     expect(content.archive.map((item) => item.id)).toEqual(
       expect.arrayContaining(['dr-assist', 'tales-for-life', 'doodle-live', 'buddies']),
     );
+  });
+
+  it('leave out the mean, median and mode article, which the owner dropped', () => {
+    expect(content.writing.articles.some((a) => a.href.includes('mean-median-mode'))).toBe(false);
+  });
+
+  it('date every article, newest first', () => {
+    const dates = content.writing.articles.map((article) => article.published);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it('name the TCS Inframind contest, 2018, in the Slack bot and its write-up', () => {
+    const bot = content.archive.find((item) => item.id === 'geeksters');
+    expect(bot?.year).toBe(2018);
+    expect(bot?.summary).toMatch(/TCS Inframind 2018/);
+    const article = content.writing.articles.find((a) => a.href.includes('slackbot'));
+    expect(article?.summary).toMatch(/TCS Inframind/);
+  });
+
+  it('lead with the paper, with its title and status as the resume gives them', () => {
+    const [paper] = content.publications;
+    expect(paper?.title).toBe('A Deterministic Replay Engine for LLM-Generated Web Tests');
+    expect(paper?.subtitle).toBe('Zero Regression at Automated-Test Speed');
+    expect(paper?.status).toBe('Under review, 2026');
+    expect(content.projects.some((p) => /replay engine/i.test(p.name))).toBe(false);
   });
 
   it('credit co-written work honestly', () => {
@@ -119,6 +146,21 @@ describe('schema rules', () => {
   it('rejects a role that ends before it starts', () => {
     const result = experienceSchema.safeParse([{ ...role, end: '2023-01' }]);
     expect(result.error?.issues[0]?.message).toMatch(/Ends before it starts/);
+  });
+
+  it('requires articles newest first, each with a full date', () => {
+    const article = { title: 'T', publisher: 'P', summary: 'S.', href: 'https://example.com/' };
+    const older = { ...article, published: '2019-01-14' };
+    const newer = { ...article, published: '2023-12-01' };
+    const base = { summary: 'S.', proof: { label: 'L', href: '[X]' } };
+    expect(writingSchema.safeParse({ ...base, articles: [newer, older] }).success).toBe(true);
+    const wrongOrder = writingSchema.safeParse({ ...base, articles: [older, newer] });
+    expect(wrongOrder.error?.issues[0]?.message).toMatch(/newest first/);
+    const noDay = writingSchema.safeParse({
+      ...base,
+      articles: [{ ...article, published: '2023-12' }],
+    });
+    expect(noDay.error?.issues[0]?.message).toMatch(/YYYY-MM-DD/);
   });
 
   it('requires roles newest first', () => {

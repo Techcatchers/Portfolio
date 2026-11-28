@@ -1,0 +1,16 @@
+[
+  {
+    "id": "replay-engine",
+    "title": "A Deterministic Replay Engine for LLM-Generated Web Tests",
+    "subtitle": "Zero Regression at Automated-Test Speed",
+    "status": "Under review, 2026",
+    "venue": "[PAPER_VENUE]",
+    "summary": "The replay engine behind AuxoAI's multi-agent test suite. It reruns web tests written by LLM agents at the speed of conventional automated tests, with zero regressions.",
+    "links": [
+      {
+        "label": "Read on arXiv",
+        "href": "[ARXIV_URL]"
+      }
+    ]
+  }
+]

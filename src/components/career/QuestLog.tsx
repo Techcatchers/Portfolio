@@ -287,7 +287,7 @@ function QuestCard({ quest, index, total, active, previous, next, onSelect }: Qu
           onClick={() => {
             onSelect(index - 1);
           }}
-          className="press flex min-h-14 min-w-0 flex-1 cursor-pointer flex-col items-start justify-center gap-0.5 bg-raised px-4 py-2 text-left text-ink cut-8 disabled:cursor-default disabled:text-faint"
+          className="press frame-8 flex min-h-14 min-w-0 flex-1 cursor-pointer flex-col items-start justify-center gap-0.5 px-4 py-2 text-left text-ink [--fill:var(--color-panel)] hover:[--fill:var(--color-hover)] disabled:cursor-default disabled:text-faint disabled:[--fill:var(--color-raised)] disabled:[--frame:var(--color-raised)]"
         >
           <span className="text-xs text-muted">Previous</span>
           <span className="text-[15px] leading-tight font-semibold">

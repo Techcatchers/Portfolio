@@ -1,20 +1,26 @@
 import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { Inventory } from '@/components/career/Inventory';
+import { Research } from '@/components/career/Research';
 import legacyBlogsJson from '../../legacy/data/blogs.json';
-import { achievements, archive, experience, profile, projects, writing } from '@/content';
+import { achievements, archive, experience, profile, publications, writing } from '@/content';
 import HomePage from './page';
 
 const region = (name: string | RegExp) => within(screen.getByRole('region', { name }));
 
-/** The old site's article list, matched by a distinctive word from each title. */
-const legacyBlogs = legacyBlogsJson.map((blog) => ({
-  link: blog.link,
-  match:
-    ['7x', 'Slackbot', 'Chingu', 'Bitly', 'Mean', 'Keyboard'].find((word) =>
-      blog.title.toLowerCase().includes(word.toLowerCase()),
-    ) ?? blog.title,
-}));
+/**
+ * The old site's article list, matched by a distinctive word from each title. The owner
+ * dropped the mean, median and mode article (2026-11-28: "looks too naive").
+ */
+const DROPPED = 'finding-mean-median-mode';
+const legacyBlogs = legacyBlogsJson
+  .filter((blog) => !blog.link.includes(DROPPED))
+  .map((blog) => ({
+    link: blog.link,
+    match:
+      ['7x', 'Slackbot', 'Chingu', 'Bitly', 'Keyboard'].find((word) =>
+        blog.title.toLowerCase().includes(word.toLowerCase()),
+      ) ?? blog.title,
+  }));
 
 describe('Career Mode home page', () => {
   beforeEach(() => {
@@ -24,6 +30,7 @@ describe('Career Mode home page', () => {
   it('runs top to bottom in the approved order, ending with old saves', () => {
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual([
+      'Research',
       'Achievements',
       'Quest log',
       'Skill tree',
@@ -40,6 +47,10 @@ describe('Career Mode home page', () => {
     );
     expect(screen.getByText(/\d+\+ years shipping Python and TypeScript/)).toBeInTheDocument();
     expect(screen.queryByText(/\{years\}/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read the paper' })).toHaveAttribute(
+      'href',
+      '#research',
+    );
     for (const link of screen.getAllByRole('link', { name: 'Get CV' })) {
       expect(link).toHaveAttribute('href', 'https://bit.ly/rishabh-cv-may19');
     }
@@ -84,12 +95,20 @@ describe('Career Mode home page', () => {
     expect(hrefs.filter((href) => /\[[A-Z0-9_]+\]/.test(href))).toEqual([]);
   });
 
-  it('keeps an unfilled venue off the page', () => {
-    expect(screen.getByText('Paper, under review, 2026')).toBeInTheDocument();
+  it('leads with the paper, straight after the hero, with its venue hidden until known', () => {
+    const research = region('Research');
+    expect(research.getByRole('heading', { level: 3 })).toHaveTextContent(
+      'A Deterministic Replay Engine for LLM-Generated Web Tests',
+    );
+    expect(research.getByText('Zero Regression at Automated-Test Speed')).toBeInTheDocument();
+    expect(research.getByText('Under review, 2026')).toBeInTheDocument();
     expect(screen.queryByText(/venue/i)).not.toBeInTheDocument();
+    expect(region('Inventory').queryByText(/Deterministic Replay/)).not.toBeInTheDocument();
+    const sections = [...document.querySelectorAll('main > section')].map((node) => node.id);
+    expect(sections.slice(0, 2)).toEqual(['top', 'research']);
   });
 
-  it('lists every article from the old site, each linked, with what it covers', () => {
+  it('lists the articles from the old site, each linked and dated, newest first', () => {
     const list = region('Writing');
     for (const old of legacyBlogs) {
       expect(list.getByRole('link', { name: new RegExp(old.match, 'i') })).toHaveAttribute(
@@ -98,6 +117,12 @@ describe('Career Mode home page', () => {
       );
     }
     expect(list.getAllByRole('article')).toHaveLength(writing.articles.length);
+    expect(list.queryByRole('link', { name: /mean/i })).not.toBeInTheDocument();
+    const dates = [...document.querySelectorAll('#writing time')].map((node) =>
+      node.getAttribute('datetime'),
+    );
+    expect(dates).toEqual(writing.articles.map((article) => article.published));
+    expect(list.getByText('Dec 2023')).toBeInTheDocument();
   });
 
   it('shows every skill branch, including the domains from the old About text', () => {
@@ -116,6 +141,17 @@ describe('Career Mode home page', () => {
     const tales = saves.getByText('Tales For Life').closest('li');
     expect(within(tales as HTMLElement).queryByRole('link')).not.toBeInTheDocument();
     expect(within(tales as HTMLElement).getByText('No longer online')).toBeInTheDocument();
+  });
+
+  it('keeps the TCS Inframind 2018 Slack bot, with its code and write-up', () => {
+    const bot = region('Old saves').getByText('Geeksters Slack bot').closest('li');
+    const card = within(bot as HTMLElement);
+    expect(card.getByText(/TCS Inframind 2018/)).toBeInTheDocument();
+    expect(card.getByText('2018')).toBeInTheDocument();
+    expect(card.getByRole('link', { name: 'Write-up' })).toHaveAttribute(
+      'href',
+      'https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc',
+    );
   });
 
   it('ends with the old saves, newest first', () => {
@@ -148,20 +184,23 @@ describe('Career Mode home page', () => {
 
   it('puts the email and profiles in the footer', () => {
     const footer = within(screen.getByRole('contentinfo'));
-    expect(footer.getByRole('link', { name: 'rishabhBuilds@gmail.com' })).toHaveAttribute(
+    expect(footer.getByRole('link', { name: 'Email me' })).toHaveAttribute(
       'href',
       'mailto:rishabhBuilds@gmail.com',
+    );
+    expect(footer.getByText('rishabhBuilds@gmail.com')).toBeInTheDocument();
+    expect(footer.getByRole('link', { name: 'Get CV' })).toHaveAttribute(
+      'href',
+      'https://bit.ly/rishabh-cv-may19',
     );
     expect(footer.getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
   });
 });
 
-describe('Inventory', () => {
+describe('Research', () => {
   it('shows the venue once it is filled in', () => {
-    const filled = projects.map((project) =>
-      project.venue ? { ...project, venue: 'Sample Venue 2027' } : project,
-    );
-    render(<Inventory projects={filled} />);
-    expect(screen.getByText('Paper, under review, 2026 · Sample Venue 2027')).toBeInTheDocument();
+    const filled = publications.map((paper) => ({ ...paper, venue: 'Sample Venue 2027' }));
+    render(<Research papers={filled} />);
+    expect(screen.getByText('Under review, 2026 · Sample Venue 2027')).toBeInTheDocument();
   });
 });

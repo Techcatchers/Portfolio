@@ -5,11 +5,20 @@ import { Inventory } from '@/components/career/Inventory';
 import { OldSaves } from '@/components/career/OldSaves';
 import { PlayerCard } from '@/components/career/PlayerCard';
 import { QuestLog } from '@/components/career/QuestLog';
+import { Research } from '@/components/career/Research';
 import type { QuestView } from '@/components/career/QuestLog';
 import { SiteFooter } from '@/components/career/SiteFooter';
 import { SkillTree } from '@/components/career/SkillTree';
 import { WritingList } from '@/components/career/WritingList';
-import { achievements, archive, experience, profile, projects, writing } from '@/content';
+import {
+  achievements,
+  archive,
+  experience,
+  profile,
+  projects,
+  publications,
+  writing,
+} from '@/content';
 import { monthKey } from '@/lib/career';
 import { formatRange, shortRange } from '@/lib/dates';
 import { personJsonLd, serializeJsonLd } from '@/lib/structured-data';
@@ -79,17 +88,19 @@ export default function HomePage() {
               >
                 Open quest log
               </a>
+              {/* The CV is always in the top bar, so the hero's second action is the paper. */}
               <a
-                href={profile.cvUrl}
-                className="press inline-flex min-h-12 items-center bg-raised px-5.5 font-display text-[17px] font-semibold text-ink no-underline cut-8"
+                href="#research"
+                className="press frame-8 inline-flex min-h-12 items-center px-5.5 font-display text-[17px] font-semibold text-ink no-underline hover:[--fill:var(--color-hover)]"
               >
-                Get CV
+                Read the paper
               </a>
             </div>
           </div>
           <PlayerCard profile={profile} buildMonth={buildMonth} />
         </section>
 
+        <Research papers={publications} />
         <Achievements items={achievements} />
         <QuestLog quests={quests} />
         <SkillTree skills={profile.skills} />

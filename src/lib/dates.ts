@@ -24,6 +24,15 @@ export function formatYearMonth(value: string): string {
   return `${MONTHS[month - 1] ?? ''} ${String(year)}`;
 }
 
+/** The month of a full `YYYY-MM-DD` date, such as "Dec 2023" for an article's date. */
+export function formatMonthOf(date: string): string {
+  const match = /^(\d{4}-(?:0[1-9]|1[0-2]))-(0[1-9]|[12]\d|3[01])$/.exec(date);
+  if (!match?.[1]) {
+    throw new Error(`Expected a YYYY-MM-DD date, got "${date}"`);
+  }
+  return formatYearMonth(match[1]);
+}
+
 /** "Apr 2021 - Nov 2023", or "Nov 2025 - now" for a role that hasn't ended. */
 export function formatRange(start: string, end: string | null): string {
   return `${formatYearMonth(start)} - ${end === null ? 'now' : formatYearMonth(end)}`;

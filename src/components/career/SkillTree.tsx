@@ -13,7 +13,10 @@ export function SkillTree({ skills }: { skills: Profile['skills'] }) {
       </h2>
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((branch) => (
-          <div key={branch.group} className="flex min-w-0 flex-col gap-3 bg-panel p-5 cut-16">
+          <div
+            key={branch.group}
+            className="flex min-w-0 flex-col gap-3 bg-panel p-4 cut-16 sm:p-5"
+          >
             <dt className="font-display text-lg font-semibold">{branch.group}</dt>
             <dd>
               <ul className="flex flex-wrap gap-2">

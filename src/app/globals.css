@@ -4,6 +4,8 @@
  * Career Mode: a dark game HUD (board A on the design canvas). One look, dark by design.
  * Shapes: chamfered corners (cut-8, cut-16) for panels and controls, round only for the
  * trailer's play button, which is the Vaultie Trades player's own.
+ * Controls: a primary action is filled gold; a secondary one is a gold outline (frame-8);
+ * tags are flat filled chips and never outlined, so a tap target never looks like a label.
  */
 @theme {
   --font-display: var(--font-chakra), ui-sans-serif, system-ui, sans-serif;
@@ -40,6 +42,41 @@
     0 100%,
     0 16px
   );
+}
+
+/*
+ * A chamfered outline. A border is clipped away on a chamfer's diagonal, so the frame is
+ * the element's own background (--frame) showing around an inset fill (--fill). The inner
+ * cut is 8px less the frame's width times (sqrt 2 - 1), so the diagonal keeps its weight.
+ */
+@utility frame-8 {
+  position: relative;
+  isolation: isolate;
+  background: var(--frame, var(--color-accent));
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: var(--frame-width, 1.5px);
+    z-index: -1;
+    background: var(--fill, var(--color-ground));
+    --inner: calc(8px - var(--frame-width, 1.5px) * 0.4142);
+    clip-path: polygon(
+      var(--inner) 0,
+      100% 0,
+      100% calc(100% - var(--inner)),
+      calc(100% - var(--inner)) 100%,
+      0 100%,
+      0 var(--inner)
+    );
+  }
+
+  &:focus-visible {
+    outline: none;
+    --frame: var(--color-ink);
+    --frame-width: 2.5px;
+  }
 }
 
 @layer base {

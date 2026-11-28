@@ -4,6 +4,7 @@ import { isPlaceholder } from '@/lib/placeholders';
 const nonEmpty = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a lowercase-hyphen id');
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM');
+const isoDate = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, 'Use YYYY-MM-DD');
 
 /** A real http(s) URL, or a placeholder such as `[ARXIV_URL]` that blocks launch. */
 export const hrefSchema = z.union([
@@ -112,7 +113,6 @@ export const projectSchema = z.object({
   stack: z.array(nonEmpty),
   credit: z.enum(['solo', 'team']).optional(),
   featured: z.boolean(),
-  venue: nonEmpty.optional(),
   npmPackages: z.array(z.string().regex(/^@?[a-z0-9-]+(?:\/[a-z0-9-]+)?$/)).optional(),
   video: videoSchema.optional(),
   timeline: z
@@ -137,12 +137,36 @@ export const writingSchema = z.object({
       z.object({
         title: nonEmpty,
         publisher: nonEmpty,
+        /** The date the publisher shows on the article, never a guess. */
+        published: isoDate,
         summary: nonEmpty.max(120),
         href: hrefSchema,
       }),
     )
-    .min(1),
+    .min(1)
+    .refine(
+      (articles) =>
+        articles.every((a, i) => i === 0 || a.published <= (articles[i - 1]?.published ?? '')),
+      { message: 'List articles newest first' },
+    ),
 });
+
+/** Papers lead the page, straight after the hero. */
+export const publicationsSchema = z
+  .array(
+    z.object({
+      id: slug,
+      title: nonEmpty,
+      subtitle: nonEmpty.optional(),
+      /** What a reader can rely on today, such as "Under review, 2026". */
+      status: nonEmpty,
+      /** The venue's name once accepted; hidden while it is a placeholder. */
+      venue: nonEmpty.optional(),
+      summary: nonEmpty.max(240),
+      links: z.array(linkSchema),
+    }),
+  )
+  .min(1);
 
 export const archiveSchema = z.array(
   z.object({
@@ -167,4 +191,5 @@ export type Role = z.infer<typeof roleSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Video = z.infer<typeof videoSchema>;
 export type Writing = z.infer<typeof writingSchema>;
+export type Publication = z.infer<typeof publicationsSchema>[number];
 export type ArchiveItem = z.infer<typeof archiveSchema>[number];

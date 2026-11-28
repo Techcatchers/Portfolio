@@ -10,6 +10,7 @@ interface HudBarProps {
 }
 
 const SECTIONS = [
+  { href: '#research', label: 'Research' },
   { href: '#quests', label: 'Quests' },
   { href: '#skills', label: 'Skills' },
   { href: '#inventory', label: 'Inventory' },
@@ -83,7 +84,7 @@ export function HudBar({ name, cvUrl, firstQuestId }: HudBarProps) {
 
           <a
             href={cvUrl}
-            className="press inline-flex min-h-11 flex-none items-center bg-raised px-4 text-sm font-semibold text-ink no-underline cut-8"
+            className="press frame-8 inline-flex min-h-11 flex-none items-center px-4 text-sm font-semibold text-ink no-underline hover:[--fill:var(--color-hover)]"
           >
             Get CV
           </a>

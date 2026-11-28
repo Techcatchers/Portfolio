@@ -32,13 +32,17 @@
   {
     "id": "geeksters",
     "name": "Geeksters Slack bot",
-    "year": 2019,
-    "summary": "A productivity Slack bot with live scores and health tips, built for the TCS Inframind contest.",
+    "year": 2018,
+    "summary": "Built for the TCS Inframind 2018 contest: a productivity Slack bot with live scores and health tips.",
     "stack": ["Python", "Slack API"],
     "links": [
       {
         "label": "Repository",
         "href": "https://github.com/Techcatchers/Geeksters-Slack-Chatbot"
+      },
+      {
+        "label": "Write-up",
+        "href": "https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc"
       }
     ]
   },

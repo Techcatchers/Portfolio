@@ -6,8 +6,16 @@ const RARITY = {
     tag: 'bg-accent text-on-accent',
     card: 'bg-legend sm:col-span-2',
   },
-  epic: { label: 'Epic', tag: 'border border-accent text-accent', card: 'bg-panel' },
-  rare: { label: 'Rare', tag: 'border border-faint text-soft', card: 'bg-panel' },
+  epic: {
+    label: 'Epic',
+    tag: 'frame-8 [--fill:var(--color-panel)] [--frame-width:1px] text-accent',
+    card: 'bg-panel',
+  },
+  rare: {
+    label: 'Rare',
+    tag: 'frame-8 [--fill:var(--color-panel)] [--frame:var(--color-faint)] [--frame-width:1px] text-soft',
+    card: 'bg-panel',
+  },
 } as const;
 
 /** Career highlights as a bento of achievements. Rarity marks impact, by form as well as colour. */

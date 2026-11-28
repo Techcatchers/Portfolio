@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   formatDuration,
   formatRange,
+  formatMonthOf,
   formatYearMonth,
   monthsBetween,
   parseYearMonth,
@@ -24,6 +25,15 @@ describe('parseYearMonth', () => {
 describe('formatting', () => {
   it('formats a month', () => {
     expect(formatYearMonth('2019-07')).toBe('Jul 2019');
+  });
+
+  it('formats the month of a full date', () => {
+    expect(formatMonthOf('2023-12-01')).toBe('Dec 2023');
+    expect(formatMonthOf('2018-10-22')).toBe('Oct 2018');
+  });
+
+  it.each(['2023-12', '2023-12-32', '2023-13-01', '1 Dec 2023'])('rejects the date %j', (value) => {
+    expect(() => formatMonthOf(value)).toThrow(/YYYY-MM-DD/);
   });
 
   it('formats a closed range', () => {

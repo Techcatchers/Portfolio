@@ -79,22 +79,6 @@
     ]
   },
   {
-    "id": "replay-engine-paper",
-    "name": "A Deterministic Replay Engine for LLM-Generated Web Tests",
-    "kind": "Paper, under review, 2026",
-    "summary": "Zero regression at automated-test speed.",
-    "highlights": [],
-    "stack": [],
-    "featured": false,
-    "venue": "[PAPER_VENUE]",
-    "links": [
-      {
-        "label": "Read on arXiv",
-        "href": "[ARXIV_URL]"
-      }
-    ]
-  },
-  {
     "id": "pylyrics-extractor",
     "name": "PyLyrics Extractor",
     "kind": "Python library on PyPI",

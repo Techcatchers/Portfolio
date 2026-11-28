@@ -1,9 +1,7 @@
-import type { CSSProperties } from 'react';
 import type { Project } from '@/content';
 import { PlayBadge } from '@/components/PlayBadge';
 import { SmartLink } from '@/components/SmartLink';
 import { TrailerFacade } from '@/components/TrailerFacade';
-import { isPlaceholder } from '@/lib/placeholders';
 
 interface InventoryProps {
   projects: readonly Project[];
@@ -11,11 +9,10 @@ interface InventoryProps {
 
 const isPlayStore = (href: string) => href.startsWith('https://play.google.com/');
 
-/** Projects: the featured game on the left, the rest stacked beside it. */
+/** Projects: the featured game across the full width, the rest side by side below it. */
 export function Inventory({ projects }: InventoryProps) {
   const featured = projects.find((project) => project.featured);
   const others = projects.filter((project) => !project.featured);
-  const rows = { '--rows': others.length } as CSSProperties;
 
   return (
     <section
@@ -26,9 +23,9 @@ export function Inventory({ projects }: InventoryProps) {
       <h2 id="inventory-title" className="mb-6 font-display text-[clamp(28px,4vw,34px)] font-bold">
         Inventory
       </h2>
-      <ul className="grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <ul className="grid gap-4 md:grid-cols-2">
         {featured && (
-          <li style={rows} className="lg:[grid-row:span_var(--rows)]">
+          <li className="md:col-span-2">
             <FeaturedCard project={featured} />
           </li>
         )}
@@ -39,7 +36,6 @@ export function Inventory({ projects }: InventoryProps) {
               name={project.name}
               summary={project.summary}
               links={project.links}
-              note={project.venue}
             />
           </li>
         ))}
@@ -52,13 +48,13 @@ function FeaturedCard({ project }: { project: Project }) {
   const store = project.links.find((link) => isPlayStore(link.href));
   const otherLinks = project.links.filter((link) => !isPlayStore(link.href));
   return (
-    <article className="flex h-full min-w-0 flex-col bg-panel cut-16">
+    <article className="flex h-full min-w-0 flex-col bg-panel cut-16 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start">
       {project.video && (
-        <div className="p-3 pb-0 sm:p-4 sm:pb-0">
+        <div className="p-3 pb-0 sm:p-4 sm:pb-0 lg:col-start-1 lg:row-start-1 lg:p-7 lg:pr-0">
           <TrailerFacade video={project.video} />
         </div>
       )}
-      <div className="flex flex-col gap-4 p-[clamp(20px,3vw,28px)]">
+      <div className="flex flex-col gap-4 p-[clamp(20px,3vw,28px)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <p className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
           <span className="bg-accent px-2.5 py-0.5 text-xs font-semibold tracking-wider text-on-accent uppercase cut-8">
             Legendary item
@@ -101,7 +97,6 @@ function FeaturedCard({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        {store && <PlayBadge href={store.href} />}
         {otherLinks.length > 0 && (
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {otherLinks.map((link) => (
@@ -112,6 +107,11 @@ function FeaturedCard({ project }: { project: Project }) {
           </ul>
         )}
       </div>
+      {store && (
+        <div className="px-[clamp(20px,3vw,28px)] pb-[clamp(20px,3vw,28px)] lg:col-start-1 lg:row-start-2 lg:pt-3 lg:pr-0 lg:pl-7">
+          <PlayBadge href={store.href} />
+        </div>
+      )}
     </article>
   );
 }
@@ -121,17 +121,12 @@ interface SmallCardProps {
   name: string;
   summary: string;
   links: Project['links'];
-  note?: string | undefined;
 }
 
-function SmallCard({ kind, name, summary, links, note }: SmallCardProps) {
+function SmallCard({ kind, name, summary, links }: SmallCardProps) {
   return (
     <article className="flex h-full min-w-0 flex-col gap-2 bg-panel p-6 cut-16">
-      <p className="text-[13px] text-muted">
-        {kind}
-        {/* A venue is a name; it stays hidden until its placeholder is filled. */}
-        {note && !isPlaceholder(note) && ` · ${note}`}
-      </p>
+      <p className="text-[13px] text-muted">{kind}</p>
       <h3 className="font-display text-[21px] leading-snug font-semibold text-balance">{name}</h3>
       <p className="text-[15px] text-soft">{summary}</p>
       {links.length > 0 && (
