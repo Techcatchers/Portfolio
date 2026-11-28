@@ -1,0 +1,42 @@
+{
+  "title": "Top 30 most-read tech stories, Q1 2019",
+  "kind": "Writing · HackerNoon, Medium, GeeksforGeeks",
+  "summary": "50k+ reads across HackerNoon and Medium, including a guide to shrinking an EC2 root EBS volume.",
+  "proof": {
+    "label": "HackerNoon list",
+    "href": "[HACKERNOON_TOP30_URL]"
+  },
+  "articles": [
+    {
+      "title": "How to reduce EBS volume size, the easiest way",
+      "publisher": "Mobiux Labs on Medium",
+      "href": "https://mobiux-labs.medium.com/how-to-reduce-ebs-volume-size-the-easiest-way-working-2023-5ab803cb67eb",
+      "short": "EBS guide"
+    },
+    {
+      "title": "Here's how you can make your slow Python programs 7x faster",
+      "publisher": "HackerNoon",
+      "href": "https://hackernoon.com/are-your-python-programs-running-slow-heres-how-you-can-make-them-7x-faster-3d6758cd3305"
+    },
+    {
+      "title": "A guide to building a multi-featured Slackbot with Python",
+      "publisher": "HackerNoon",
+      "href": "https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc"
+    },
+    {
+      "title": "Most productive keyboard shortcuts to master",
+      "publisher": "HackerNoon",
+      "href": "https://hackernoon.com/most-productive-keyboard-shortcuts-to-master-in-2019-5d2c51df7e9b"
+    },
+    {
+      "title": "My first remote team experience in Chingu Voyage 8",
+      "publisher": "Chingu on Medium",
+      "href": "https://medium.com/chingu/my-first-remote-team-experience-in-chingu-voyage-8-3d275a30c2cd"
+    },
+    {
+      "title": "How to shorten long URLs using the Bitly API",
+      "publisher": "GeeksforGeeks",
+      "href": "https://www.geeksforgeeks.org/python-how-to-shorten-long-urls-using-bitly-api/"
+    }
+  ]
+}

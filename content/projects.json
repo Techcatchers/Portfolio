@@ -1,0 +1,117 @@
+[
+  {
+    "id": "vaultie-trades",
+    "name": "Vaultie Trades: Card Tycoon",
+    "kind": "In development since 2010, early access on Google Play",
+    "summary": "I designed this business card game at 12 and played it as a physical card game for years, with a rulebook now at version 6.2. In 2026 I rebuilt it from scratch as a multiplayer mobile game, with bots at three levels, online tables by invite code and friends joining by QR.",
+    "highlights": [
+      "Rules engine in pure Dart, fuzzed with 10,000 games per table size.",
+      "Bots at three levels, balanced with 10,000-game simulations."
+    ],
+    "stack": ["Flutter", "Dart", "Firebase", "Cloudflare Workers"],
+    "credit": "solo",
+    "featured": true,
+    "video": {
+      "youtubeId": "QDVE9UOqQV4",
+      "title": "Vaultie Trades: Card Tycoon trailer",
+      "duration": "1:00",
+      "poster": "/images/vaultie-trailer.jpg"
+    },
+    "timeline": [
+      {
+        "when": "2010",
+        "what": "Card game on paper, designed at 12"
+      },
+      {
+        "when": "2012",
+        "what": "First rulebook, now at version 6.2"
+      },
+      {
+        "when": "2016",
+        "what": "Designed the first game app flow"
+      },
+      {
+        "when": "2022",
+        "what": "First app prototype in Flutter"
+      },
+      {
+        "when": "Oct 2026",
+        "what": "Rebuilt from scratch"
+      },
+      {
+        "when": "Nov 2026",
+        "what": "Live in 178 countries on Google Play"
+      }
+    ],
+    "links": [
+      {
+        "label": "Play on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.b2business.game"
+      }
+    ]
+  },
+  {
+    "id": "dietpixels-sdks",
+    "name": "Dietpixels SDKs",
+    "kind": "npm packages, TypeScript",
+    "summary": "The image SDK and reels carousels customers embed to use Dietpixels (formerly MobiMedia) on their sites.",
+    "highlights": [
+      "Image SDK with zero runtime dependencies, ESM and CommonJS builds, and unit tests.",
+      "Reels carousel as a React component, and as a web component I co-wrote."
+    ],
+    "stack": ["TypeScript", "React", "Web Components"],
+    "credit": "team",
+    "featured": false,
+    "npmPackages": ["@mobimedia/core", "@mobimedia/carousel", "@mobimedia/carousel-react"],
+    "links": [
+      {
+        "label": "@mobimedia/core",
+        "href": "https://www.npmjs.com/package/@mobimedia/core"
+      },
+      {
+        "label": "@mobimedia/carousel",
+        "href": "https://www.npmjs.com/package/@mobimedia/carousel"
+      },
+      {
+        "label": "@mobimedia/carousel-react",
+        "href": "https://www.npmjs.com/package/@mobimedia/carousel-react"
+      }
+    ]
+  },
+  {
+    "id": "replay-engine-paper",
+    "name": "A Deterministic Replay Engine for LLM-Generated Web Tests",
+    "kind": "Paper, under review, 2026",
+    "summary": "Zero regression at automated-test speed.",
+    "highlights": [],
+    "stack": [],
+    "featured": false,
+    "venue": "[PAPER_VENUE]",
+    "links": [
+      {
+        "label": "Read on arXiv",
+        "href": "[ARXIV_URL]"
+      }
+    ]
+  },
+  {
+    "id": "pylyrics-extractor",
+    "name": "PyLyrics Extractor",
+    "kind": "Python library on PyPI",
+    "summary": "Lyrics for any song from a misspelled title, in under two seconds.",
+    "highlights": [],
+    "stack": ["Python", "Web scraping", "Google APIs"],
+    "credit": "solo",
+    "featured": false,
+    "links": [
+      {
+        "label": "View on PyPI",
+        "href": "https://pypi.org/project/lyrics-extractor/"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/Techcatchers/PyLyrics-Extractor"
+      }
+    ]
+  }
+]
