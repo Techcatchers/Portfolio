@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import type { Video } from '@/content';
 import { asset } from '@/lib/paths';
@@ -26,19 +26,7 @@ export function TrailerFacade({ video }: { video: Video }) {
   const player = useRef<YouTubePlayer | null>(null);
   const starting = useRef(false);
 
-  useEffect(
-    () => () => {
-      player.current?.destroy();
-    },
-    [],
-  );
-
-  const play = (event: MouseEvent<HTMLAnchorElement>) => {
-    // A modified click (new tab or window) goes to YouTube as usual.
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-      return;
-    }
-    event.preventDefault();
+  const start = useCallback(() => {
     setCovered(false);
     setFailed(false);
     if (player.current) {
@@ -76,6 +64,31 @@ export function TrailerFacade({ video }: { video: Video }) {
         setCovered(true);
         setFailed(true);
       });
+  }, [video.youtubeId]);
+
+  useEffect(() => {
+    // From here on the click handler below takes over from the boot script.
+    window.trailerReady = true;
+    let timer: number | undefined;
+    if (window.trailerPending) {
+      window.trailerPending = false;
+      // A tap that came before the page was ready: play it now.
+      timer = window.setTimeout(start, 0);
+    }
+    return () => {
+      window.clearTimeout(timer);
+      window.trailerReady = false;
+      player.current?.destroy();
+    };
+  }, [start]);
+
+  const play = (event: MouseEvent<HTMLAnchorElement>) => {
+    // A modified click (new tab or window) goes to YouTube as usual.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    start();
   };
 
   return (
@@ -85,6 +98,7 @@ export function TrailerFacade({ video }: { video: Video }) {
         <a
           href={watchUrl(video.youtubeId)}
           onClick={play}
+          data-trailer=""
           hidden={!covered}
           aria-label={`Play the trailer: ${video.title}`}
           className="play"

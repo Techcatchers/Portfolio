@@ -43,6 +43,7 @@ describe('TrailerFacade', () => {
     resetYouTubeApi();
     delete window.YT;
     delete window.onYouTubeIframeAPIReady;
+    delete window.trailerPending;
     document.head.querySelectorAll('script').forEach((script) => {
       script.remove();
     });
@@ -106,6 +107,17 @@ describe('TrailerFacade', () => {
     fireEvent.click(cover());
     expect(youtube.player.playVideo).toHaveBeenCalledTimes(2);
     expect(youtube.created).toHaveLength(1);
+  });
+
+  it('plays a tap that came before the page was ready', async () => {
+    window.trailerPending = true;
+    render(<TrailerFacade video={video} />);
+    await vi.waitFor(() => {
+      expect(apiScript()).not.toBeNull();
+    });
+    expect(window.trailerPending).toBe(false);
+    expect(window.trailerReady).toBe(true);
+    expect(cover()).not.toBeVisible();
   });
 
   it('offers YouTube when the player fails to load', async () => {

@@ -32,6 +32,10 @@ declare global {
   interface Window {
     YT?: YouTubeApi;
     onYouTubeIframeAPIReady?: () => void;
+    /** Set by the boot script when the trailer is pressed before the page is ready. */
+    trailerPending?: boolean;
+    /** Set once the trailer's own handler is attached. */
+    trailerReady?: boolean;
   }
 }
 

@@ -76,9 +76,18 @@ export const progressStore = createProgressStore(() =>
 );
 
 /**
- * Runs in <head> before the first paint and marks the page `js`, so the quest rail
- * replaces the full list only when the script can drive it.
+ * Runs in <head> before the first paint. It marks the page `js`, so the quest rail
+ * replaces the full list only when the script can drive it, and it keeps an early tap on
+ * the trailer (before the page's code is ready) on the page: the tap is remembered and
+ * the trailer plays once ready, instead of the link leaving for YouTube.
  */
 export function bootScript(): string {
-  return "document.documentElement.classList.add('js');";
+  return [
+    "document.documentElement.classList.add('js');",
+    "document.addEventListener('click',function(e){",
+    'if(window.trailerReady||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;',
+    "var t=e.target&&e.target.closest&&e.target.closest('a[data-trailer]');",
+    'if(t){e.preventDefault();window.trailerPending=true;}',
+    '},true);',
+  ].join('');
 }

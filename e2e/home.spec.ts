@@ -200,6 +200,22 @@ test.describe('Vaultie Trades trailer', () => {
     expect(page.url()).not.toContain('youtu');
   });
 
+  test('a tap before the page is ready still plays here, not on YouTube', async ({ page }) => {
+    // Hold the page's code back, as a slow phone network would.
+    await page.route('**/_next/static/chunks/*.js', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.continue();
+    });
+    await page.goto('./', { waitUntil: 'commit' });
+    const cover = page.getByRole('link', { name: /^Play the trailer/ });
+    await cover.scrollIntoViewIfNeeded();
+    const api = page.waitForRequest(/youtube\.com\/iframe_api/);
+    await cover.click({ noWaitAfter: true });
+    await api;
+    expect(new URL(page.url()).hostname).toBe('localhost');
+    await expect(cover).toBeHidden();
+  });
+
   test('uses the official Google Play badge', async ({ page }) => {
     await page.goto('./');
     const badge = page.getByRole('img', { name: 'Get it on Google Play' });
