@@ -31,6 +31,7 @@ export function Research({ papers }: { papers: readonly Publication[] }) {
                   <span className="text-sm text-soft">
                     {paper.status}
                     {paper.venue && !isPlaceholder(paper.venue) && ` · ${paper.venue}`}
+                    {paper.credit === 'solo' ? ' · Solo author' : ' · Co-authored'}
                   </span>
                 </p>
                 <h3 className="font-display text-[clamp(24px,3.4vw,36px)] leading-[1.12] font-bold text-balance text-ink">
@@ -44,6 +45,18 @@ export function Research({ papers }: { papers: readonly Publication[] }) {
               </div>
               <div className="flex min-w-0 flex-col gap-4">
                 <p className="max-w-[56ch] text-body">{paper.summary}</p>
+                {paper.facts && (
+                  <dl className="grid grid-cols-3 gap-3">
+                    {paper.facts.map((fact) => (
+                      <div key={fact.label} className="flex flex-col-reverse justify-end gap-0.5">
+                        <dt className="text-[13px] leading-snug text-muted">{fact.label}</dt>
+                        <dd className="font-display text-[clamp(22px,3vw,28px)] font-bold text-ink tabular-nums">
+                          {fact.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
                 {paper.links.length > 0 && (
                   <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
                     {paper.links.map((link) => (

@@ -51,6 +51,29 @@
     ]
   },
   {
+    "id": "supreme-lead",
+    "name": "Supreme Lead",
+    "kind": "Open source, a Claude Code plugin and a PyPI package, 2026",
+    "summary": "One command gives a coding agent a full-stack AI-agent project that is green on day 0: linters, type checks, tests, evals, CI, security audits, Docker and Terraform, before any feature code.",
+    "highlights": [
+      "In a six-session study on Claude Code, it reached green checks 2.6× faster, with 6× fewer output tokens, than building from scratch.",
+      "An organization forks it to set its own standards, and each project takes later changes as a reviewable pull request."
+    ],
+    "stack": ["Python", "FastAPI", "Google ADK", "LangGraph", "LiteLLM", "Next.js", "Terraform"],
+    "credit": "solo",
+    "featured": false,
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/Techcatchers/Supreme-Lead"
+      },
+      {
+        "label": "View on PyPI",
+        "href": "https://pypi.org/project/supreme-lead/"
+      }
+    ]
+  },
+  {
     "id": "dietpixels-sdks",
     "name": "Dietpixels SDKs",
     "kind": "npm packages, TypeScript",
@@ -82,7 +105,7 @@
     "id": "pylyrics-extractor",
     "name": "PyLyrics Extractor",
     "kind": "Python library on PyPI",
-    "summary": "Lyrics for any song from a misspelled title, in under two seconds.",
+    "summary": "Lyrics for any song from its name, even misspelled, in under two seconds. 60+ stars on GitHub, with releases from v1.0 to v3.0.1.",
     "highlights": [],
     "stack": ["Python", "Web scraping", "Google APIs"],
     "credit": "solo",

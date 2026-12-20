@@ -134,4 +134,7 @@ Today `master` serves the old site straight from the repo root (Pages source: "D
 - [ ] Paper (moved to the top, 2026-11-28): the summary uses only the resume's claims. Swap in the abstract's first lines if you prefer, and confirm whether to list co-authors.
 - [x] Writing (2026-11-28): the mean, median and mode article was dropped ("looks too naive"). Every other article shows the date its publisher gives (HackerNoon and GeeksforGeeks page data, Medium's RSS feeds), newest first.
 - [x] TCS Inframind 2018: the Geeksters Slack bot in Old saves, dated 2018, with its repo and the HackerNoon write-up; the Slackbot article in Writing names the contest. Spelled "Inframind", as on the editable CV.
+- [x] December CV (2026-12-21): AuxoAI, Dietpixels (now to Jun 2025), the ₹4M saving, the paper's numbers and the new skills are in. The QA-team figure stays off the site. The paper is marked solo author (owner, 2026-12-21).
+- [x] Supreme Lead (Techcatchers/Supreme-Lead, PyPI `supreme-lead`) is a project card. The benchmark numbers come from its README's six-session study, dated 7 Dec 2026.
+- [ ] Lyrics extractor: the CV says 20+ forks, GitHub showed 19 on 2026-12-21, so the site gives stars only (60+). Add forks back once GitHub agrees.
 - [ ] The two CVs disagree in places (for example "Published a paper (currently in-review)" in the editable CV). The site follows the resume PDF wording.

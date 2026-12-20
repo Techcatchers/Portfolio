@@ -101,7 +101,8 @@ describe('Career Mode home page', () => {
       'A Deterministic Replay Engine for LLM-Generated Web Tests',
     );
     expect(research.getByText('Zero Regression at Automated-Test Speed')).toBeInTheDocument();
-    expect(research.getByText('Under review, 2026')).toBeInTheDocument();
+    expect(research.getByText('Under review, 2026 · Solo author')).toBeInTheDocument();
+    expect(research.getByText('tokens saved so far')).toBeInTheDocument();
     expect(screen.queryByText(/venue/i)).not.toBeInTheDocument();
     expect(region('Inventory').queryByText(/Deterministic Replay/)).not.toBeInTheDocument();
     const sections = [...document.querySelectorAll('main > section')].map((node) => node.id);
@@ -172,7 +173,7 @@ describe('Career Mode home page', () => {
       'src',
       '/Portfolio/images/rishabh.jpg',
     );
-    expect(screen.getByText('engineers led per team')).toBeInTheDocument();
+    expect(screen.getByText('LLM tokens saved by my replay engine')).toBeInTheDocument();
     const equipped = screen.getByText('Equipped').closest('div');
     expect(within(equipped as HTMLElement).getAllByRole('listitem')).toHaveLength(6);
   });
@@ -201,6 +202,8 @@ describe('Research', () => {
   it('shows the venue once it is filled in', () => {
     const filled = publications.map((paper) => ({ ...paper, venue: 'Sample Venue 2027' }));
     render(<Research papers={filled} />);
-    expect(screen.getByText('Under review, 2026 · Sample Venue 2027')).toBeInTheDocument();
+    expect(
+      screen.getByText('Under review, 2026 · Sample Venue 2027 · Solo author'),
+    ).toBeInTheDocument();
   });
 });

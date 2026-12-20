@@ -40,6 +40,7 @@
       "group": "AI and LLMs",
       "items": [
         "Multi-agent systems",
+        "Computer-use agents",
         "Google ADK",
         "LiteLLM",
         "AWS Bedrock",
@@ -66,7 +67,14 @@
     },
     {
       "group": "Testing",
-      "items": ["Pytest", "Playwright", "Cypress", "Chrome DevTools Protocol", "Vitest"]
+      "items": [
+        "Pytest",
+        "Playwright",
+        "Cypress",
+        "Chrome DevTools Protocol",
+        "Vitest",
+        "Visual regression testing"
+      ]
     },
     {
       "group": "Domains",
@@ -75,12 +83,12 @@
   ],
   "stats": [
     {
-      "value": "2M",
-      "label": "requests a day, after a 3× scale-up"
+      "value": "100M+",
+      "label": "LLM tokens saved by my replay engine"
     },
     {
-      "value": "4-5",
-      "label": "engineers led per team"
+      "value": "2M",
+      "label": "requests a day, after a 3× scale-up"
     },
     {
       "value": "50k+",
@@ -89,7 +97,7 @@
   ],
   "equipped": ["Python", "TypeScript", "Google ADK", "Django", "Next.js", "AWS"],
   "trophies": [
-    "Second-best project of a global Chingu voyage",
+    "Second-best open-source project, Chingu global voyage 2019",
     "Warner Bros award for web design and graphics",
     "HackerRank Gold, 5 stars in Python"
   ]

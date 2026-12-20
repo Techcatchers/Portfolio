@@ -3,9 +3,13 @@
     "id": "doodle-live",
     "name": "Doodle Live",
     "year": 2019,
-    "summary": "Real-time meetings with a shared whiteboard, live code, chat and rich text. Second-best project of a global Chingu voyage.",
+    "summary": "Real-time meetings with a shared whiteboard, live code, chat and rich text. Second-best open-source project of the Chingu global voyage, built as lead of a 4-person remote team.",
     "stack": ["React", "Node.js", "Socket.io"],
     "links": [
+      {
+        "label": "Award announcement",
+        "href": "https://www.youtube.com/watch?v=mo9mFvHciMU&t=1065s"
+      },
       {
         "label": "Demo video",
         "href": "https://www.youtube.com/watch?v=1lMAnxmsgKw"

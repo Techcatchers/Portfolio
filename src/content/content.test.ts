@@ -102,7 +102,20 @@ describe('editorial rules', () => {
     expect(paper?.title).toBe('A Deterministic Replay Engine for LLM-Generated Web Tests');
     expect(paper?.subtitle).toBe('Zero Regression at Automated-Test Speed');
     expect(paper?.status).toBe('Under review, 2026');
+    expect(paper?.credit).toBe('solo');
     expect(content.projects.some((p) => /replay engine/i.test(p.name))).toBe(false);
+  });
+
+  it('feature Supreme Lead, the open-source project from December 2026', () => {
+    const supreme = content.projects.find((p) => p.id === 'supreme-lead');
+    expect(supreme?.credit).toBe('solo');
+    expect(supreme?.links.map((l) => l.href)).toContain(
+      'https://github.com/Techcatchers/Supreme-Lead',
+    );
+  });
+
+  it('show the replay engine once, in the paper, not again as an achievement', () => {
+    expect(content.achievements.some((a) => /regression/i.test(a.value))).toBe(false);
   });
 
   it('credit co-written work honestly', () => {

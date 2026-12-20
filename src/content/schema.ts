@@ -162,6 +162,12 @@ export const publicationsSchema = z
       status: nonEmpty,
       /** The venue's name once accepted; hidden while it is a placeholder. */
       venue: nonEmpty.optional(),
+      credit: z.enum(['solo', 'team']),
+      /** Up to three headline numbers from the paper. */
+      facts: z
+        .array(z.object({ value: nonEmpty.max(8), label: nonEmpty.max(40) }))
+        .max(3)
+        .optional(),
       summary: nonEmpty.max(240),
       links: z.array(linkSchema),
     }),
