@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findPlaceholders, isPlaceholder, placeholderKey } from './placeholders';
+import { findPlaceholders, isPlaceholder, launchBlockers, placeholderKey } from './placeholders';
 
 describe('isPlaceholder', () => {
   it.each(['[ARXIV_URL]', '[A]', '[PAPER_VENUE2]'])('accepts %s', (value) => {
@@ -46,5 +46,16 @@ describe('findPlaceholders', () => {
 
   it('returns nothing for content with no placeholders', () => {
     expect(findPlaceholders({ a: ['b', 1, true, null] })).toEqual([]);
+  });
+});
+
+describe('launchBlockers', () => {
+  it('lets through only the paper keys the page hides until filled', () => {
+    const hits = [
+      { key: 'ARXIV_URL', path: '$.links[0].href' },
+      { key: 'PAPER_VENUE', path: '$.venue' },
+      { key: 'GFG_PROFILE_URL', path: '$.links[1].href' },
+    ];
+    expect(launchBlockers(hits)).toEqual([{ key: 'GFG_PROFILE_URL', path: '$.links[1].href' }]);
   });
 });

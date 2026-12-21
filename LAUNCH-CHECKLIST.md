@@ -2,24 +2,24 @@
 
 Everything here must be settled **before the new portfolio goes live**. Each placeholder key below appears on the design boards (and later in the content files) exactly as written, in square brackets, so a search for `[` + key finds every spot.
 
-The build will get a launch gate: `npm run check:launch` fails while any placeholder key is still in `content/`, and the deploy workflow runs it first.
+The launch gate, `npm run check:launch`, fails while any placeholder key the page would show is still in `content/`, and the deploy workflow runs it first. `[ARXIV_URL]` and `[PAPER_VENUE]` don't block it: the page hides the paper's arXiv button and venue until they're filled (the owner's call, 2026-12-21).
 
 ## Placeholders (links we don't have yet)
 
-| Key                         | Where it shows                        | What's needed                                                                                                                      | Status                                                |
-| --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `[ARXIV_URL]`               | Research, after the hero              | arXiv (or publisher) link for _A Deterministic Replay Engine for LLM-Generated Web Tests: Zero Regression at Automated-Test Speed_ | Waiting: paper under review                           |
-| `[PAPER_VENUE]`             | Research, beside the status           | Venue name and year once accepted (today it reads "Under review, 2026")                                                            | Waiting: paper under review                           |
-| `[PAPER_PDF_URL]`           | Research, optional                    | Preprint PDF, if you post one before acceptance                                                                                    | Optional                                              |
-| ~~`[VAULTIE_TRAILER_URL]`~~ | Vaultie Trades card                   | Filled 2026-11-28: `https://youtu.be/QDVE9UOqQV4`, played through a facade (`VideoFacade`)                                         | Done                                                  |
-| `[VAULTIE_APP_STORE_URL]`   | Vaultie Trades card                   | App Store link once the iPhone version is live; hidden until then                                                                  | Later                                                 |
-| `[VAULTIE_SITE_URL]`        | Vaultie Trades card, optional         | The invite/landing page, if you want it linked instead of Play                                                                     | Optional                                              |
-| `[GFG_PROFILE_URL]`         | Writing card                          | GeeksforGeeks author page (the Bitly article is linked; the mean, median and mode one was dropped)                                 | Needed                                                |
-| `[DIETPIXELS_SHOPIFY_URL]`  | Dietpixels SDKs card, optional        | The Shopify app or plugin (named on the resume; not found under the `@mobimedia` npm scope)                                        | Optional                                              |
-| `[DIETPIXELS_WP_URL]`       | Dietpixels SDKs card, optional        | The WordPress plugin (same)                                                                                                        | Optional                                              |
-| `[DIETPIXELS_SITE_URL]`     | Dietpixels experience entry, optional | The public product site, if it is still live                                                                                       | Optional                                              |
-| `[CUSTOM_DOMAIN]`           | Site config                           | Only if you move off `techcatchers.github.io/Portfolio`                                                                            | Not now: staying on GitHub Pages (decided 2026-11-28) |
-| `[ANALYTICS_ID]`            | Site config                           | Only if you want analytics (Plausible, GA4 or Cloudflare)                                                                          | Decide                                                |
+| Key                         | Where it shows                        | What's needed                                                                                                                      | Status                                                   |
+| --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `[ARXIV_URL]`               | Research, after the hero              | arXiv (or publisher) link for _A Deterministic Replay Engine for LLM-Generated Web Tests: Zero Regression at Automated-Test Speed_ | Waiting: arXiv link due late December; hidden until then |
+| `[PAPER_VENUE]`             | Research, beside the status           | Venue name and year once accepted (today it reads "Under review, 2026")                                                            | Waiting: paper under review                              |
+| `[PAPER_PDF_URL]`           | Research, optional                    | Preprint PDF, if you post one before acceptance                                                                                    | Optional                                                 |
+| ~~`[VAULTIE_TRAILER_URL]`~~ | Vaultie Trades card                   | Filled 2026-11-28: `https://youtu.be/QDVE9UOqQV4`, played through a facade (`VideoFacade`)                                         | Done                                                     |
+| `[VAULTIE_APP_STORE_URL]`   | Vaultie Trades card                   | App Store link once the iPhone version is live; hidden until then                                                                  | Later                                                    |
+| `[VAULTIE_SITE_URL]`        | Vaultie Trades card, optional         | The invite/landing page, if you want it linked instead of Play                                                                     | Optional                                                 |
+| `[GFG_PROFILE_URL]`         | Writing card                          | GeeksforGeeks author page (the Bitly article is linked; the mean, median and mode one was dropped)                                 | Needed                                                   |
+| `[DIETPIXELS_SHOPIFY_URL]`  | Dietpixels SDKs card, optional        | The Shopify app or plugin (named on the resume; not found under the `@mobimedia` npm scope)                                        | Optional                                                 |
+| `[DIETPIXELS_WP_URL]`       | Dietpixels SDKs card, optional        | The WordPress plugin (same)                                                                                                        | Optional                                                 |
+| `[DIETPIXELS_SITE_URL]`     | Dietpixels experience entry, optional | The public product site, if it is still live                                                                                       | Optional                                                 |
+| `[CUSTOM_DOMAIN]`           | Site config                           | Only if you move off `techcatchers.github.io/Portfolio`                                                                            | Not now: staying on GitHub Pages (decided 2026-11-28)    |
+| `[ANALYTICS_ID]`            | Site config                           | Only if you want analytics (Plausible, GA4 or Cloudflare)                                                                          | Decide                                                   |
 
 ## Links confirmed working (checked 2026-11-28)
 
@@ -113,8 +113,8 @@ Failing audits today, all of which the rebuild must clear:
 
 Today `master` serves the old site straight from the repo root (Pages source: "Deploy from a branch"). The rebuild lives on `feat/nextjs-rebuild`, with the old site moved to `legacy/`.
 
-1. [ ] Every placeholder filled, so `npm run check:launch` passes.
-2. [ ] `npm run verify:full` passes, and CI is green on the pull request.
+1. [x] Every placeholder the page shows filled, so `npm run check:launch` passes (the paper's arXiv link and venue stay hidden until filled).
+2. [x] `npm run verify:full` passes, and CI is green on the pull request.
 3. [ ] Settings > Pages > Source switched to **GitHub Actions**. Do this right before merging: if the branch merges while Pages still serves the repo root, the live site shows no `index.html`.
 4. [ ] Merge the pull request. The Deploy workflow builds and publishes `out/`.
 5. [ ] Check the live site, then delete `legacy/` in a follow-up commit.

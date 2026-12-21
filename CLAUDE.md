@@ -8,18 +8,18 @@ Rishabh Agrawal's portfolio: a statically exported Next.js site, served by GitHu
 
 ## Commands
 
-| Command                     | What it does                                                              |
-| --------------------------- | ------------------------------------------------------------------------- |
-| `npm run dev`               | Local dev server                                                          |
-| `npm run verify`            | Lint, types, format, spelling, unit tests with coverage, content          |
-| `npm run build`             | Static export to `out/`                                                   |
-| `npm run check:html`        | Validates the built HTML: the standard, accessibility and document rules  |
-| `npm run test:e2e`          | Playwright on desktop and Pixel 7, with axe accessibility scans           |
-| `npm run lighthouse`        | Lighthouse on every page, mobile and desktop; fails below 100             |
-| `npm run verify:full`       | All of the above, in order                                                |
-| `npm run images`            | Makes the WebP copies of the photos; run it after changing a photo        |
-| `npm run check:launch`      | Fails while any `[PLACEHOLDER]` remains (the deploy runs this first)      |
-| `npm run check:attachments` | Fails on any tracked document or CV-named file the owner hasn't confirmed |
+| Command                     | What it does                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `npm run dev`               | Local dev server                                                                  |
+| `npm run verify`            | Lint, types, format, spelling, unit tests with coverage, content                  |
+| `npm run build`             | Static export to `out/`                                                           |
+| `npm run check:html`        | Validates the built HTML: the standard, accessibility and document rules          |
+| `npm run test:e2e`          | Playwright on desktop and Pixel 7, with axe accessibility scans                   |
+| `npm run lighthouse`        | Lighthouse on every page, mobile and desktop; fails below 100                     |
+| `npm run verify:full`       | All of the above, in order                                                        |
+| `npm run images`            | Makes the WebP copies of the photos; run it after changing a photo                |
+| `npm run check:launch`      | Fails while any `[PLACEHOLDER]` the page shows remains (the deploy runs it first) |
+| `npm run check:attachments` | Fails on any tracked document or CV-named file the owner hasn't confirmed         |
 
 **Done means `npm run verify:full` passes.** Report its real output, and say plainly when something fails or was skipped.
 
@@ -63,7 +63,7 @@ Code:
 - New logic gets a unit test; new UI gets an e2e or axe check when it changes what people see.
 - Animate only `transform` and `opacity`, and honour `prefers-reduced-motion`.
 - The portfolio has its own design system: H, **the Plain Table** (the owner's pick, 2026-12-21; board H on the design canvas `https://claude.ai/artifact/NXT93UAEqtDWNU8HtmzsYR`). Felt green, white cards, and one accent, lime `#c4f041`, which sits only on green, never on a white surface. Cards are rounded, every control is a pill or a circle. The header shows the card mark (a lime "RA" card over a white one) and the name, and never the CV link. GitHub is one tap away on every screen, but shown once at a time (the owner's call, 2026-12-21): the header's button is the only GitHub link at the top of the page (the menu adds one only below 360px, where the header hides its button), Projects links to all my code, and the footer has the logo. The footer opens with About me, my bio in short paragraphs in my words (its years filled in like the hero's), above the contact card. Tokens live in `@theme` in `globals.css`. Don't reuse Vaultie Trades' look, with one exception: inside the Vaultie Trades card, the trailer player and the Google Play button are copies of the Vaultie invite page's own (`relay/src/index.js` in the game repo). That means the poster with a play button and nothing else (the button is the site's lime, the owner's call, 2026-12-21), YouTube's IFrame API on `youtube-nocookie.com` playing on the page, the poster returning on pause or end, and Google's official badge, unchanged, at least 28px tall with a quarter of its height clear around it. Demos of my own on YouTube play on the page too, with the same player (`VideoFacade`) in the site's frame, not Vaultie's (the owner's call, 2026-12-21): a poster saved in `public/images` (never loaded from YouTube), and the demo isn't linked again on its card. An Earlier projects card without a demo shows a screenshot in the same frame (`Screenshot`), so every card opens with a picture of one size, and every project card has two points under its summary (the owner's call, 2026-12-21).
-- The paper leads: the Research section comes straight after the hero (the owner's highlight, 2026-11-28). Its venue shows only once its placeholder is filled.
+- The paper leads: the Research section comes straight after the hero (the owner's highlight, 2026-11-28). Its venue and arXiv link show only once their placeholders are filled, so the site went live without them (the owner's call, 2026-12-21; `HIDDEN_UNTIL_FILLED`).
 - Every article carries the date its publisher shows (page metadata or RSS), never a guess, listed newest first.
 - Plain words, one wording, no Plain view or skins (the owner removed both, 2026-11-28). Every card stays in the HTML, so the page reads fully with JavaScript off.
 - Decks (rows of cards that swipe sideways) always show part of the next card, so they read as something to swipe: Experience and Earlier projects at every width, More projects below 768px (a grid from 768px). Arrow buttons move a deck one card at a time and turn inactive (`aria-disabled`, still focusable) at its ends; touch screens don't show them, as there the deck is swiped (the owner's call, 2026-12-21). Without JavaScript a deck lays out as a grid.

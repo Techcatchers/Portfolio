@@ -91,7 +91,7 @@ describe('home page', () => {
     expect(header.getByRole('link', { name: profile.name })).toHaveAttribute('href', '#top');
   });
 
-  it('leads with the paper, with its venue hidden until known', () => {
+  it('leads with the paper, with its venue and arXiv link hidden until known', () => {
     const research = region('Research');
     expect(
       research.getByRole('heading', { level: 3, name: /Deterministic Replay/ }),
@@ -100,6 +100,7 @@ describe('home page', () => {
     expect(research.getByText('Under review, 2026 · Solo author')).toBeInTheDocument();
     expect(research.getByText('tokens saved so far')).toBeInTheDocument();
     expect(screen.queryByText(/venue/i)).not.toBeInTheDocument();
+    expect(research.queryByText('Read on arXiv')).not.toBeInTheDocument();
   });
 
   it('tells how the replay engine works in three steps, in words as well as the drawing', () => {
@@ -307,10 +308,11 @@ describe('home page', () => {
 });
 
 describe('Research', () => {
-  it('shows the venue once it is filled in, and credits co-authors', () => {
+  it('shows the venue and the arXiv link once filled in, and credits co-authors', () => {
     const filled = publications.map((paper) => ({
       ...paper,
       venue: 'Sample Venue 2027',
+      links: [{ label: 'Read on arXiv', href: 'https://arxiv.org/abs/2701.00001' }],
       credit: 'team' as const,
       howItWorks: undefined,
     }));
@@ -318,6 +320,10 @@ describe('Research', () => {
     expect(
       screen.getByText('Under review, 2026 · Sample Venue 2027 · Co-authored'),
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read on arXiv' })).toHaveAttribute(
+      'href',
+      'https://arxiv.org/abs/2701.00001',
+    );
     expect(screen.queryByRole('group')).not.toBeInTheDocument();
   });
 });

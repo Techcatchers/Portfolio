@@ -37,17 +37,22 @@ export function Research({ papers, intro }: { papers: readonly Publication[]; in
                   </h3>
                   {paper.subtitle && <p className="font-semibold text-link">{paper.subtitle}</p>}
                   <p className="text-[15px] text-ink-soft">{paper.summary}</p>
-                  <div className="mt-1.5 flex flex-wrap gap-3">
-                    {paper.links.map((link) => (
-                      <SmartLink
-                        key={link.href}
-                        href={link.href}
-                        className="btn btn-ink max-sm:w-full"
-                      >
-                        {link.label}
-                      </SmartLink>
-                    ))}
-                  </div>
+                  {/* Like the venue, a link shows once its placeholder is filled. */}
+                  {paper.links.some((link) => !isPlaceholder(link.href)) && (
+                    <div className="mt-1.5 flex flex-wrap gap-3">
+                      {paper.links
+                        .filter((link) => !isPlaceholder(link.href))
+                        .map((link) => (
+                          <SmartLink
+                            key={link.href}
+                            href={link.href}
+                            className="btn btn-ink max-sm:w-full"
+                          >
+                            {link.label}
+                          </SmartLink>
+                        ))}
+                    </div>
+                  )}
                 </div>
                 {paper.facts && (
                   <dl className="flex min-w-0 flex-col gap-2.5">

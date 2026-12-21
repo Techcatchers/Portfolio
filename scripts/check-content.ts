@@ -2,10 +2,11 @@
  * Validates every content file and lists the placeholders still in it.
  *
  *   npm run check:content   fails on invalid content; lists placeholders
- *   npm run check:launch    also fails while any placeholder remains (the deploy gate)
+ *   npm run check:launch    also fails while any placeholder the page would show remains
+ *                           (the deploy gate)
  */
 import { content } from '../src/content';
-import { findPlaceholders } from '../src/lib/placeholders';
+import { findPlaceholders, launchBlockers } from '../src/lib/placeholders';
 
 const launch = process.argv.includes('--launch');
 
@@ -22,11 +23,14 @@ if (hits.length === 0) {
 }
 
 console.log(`Placeholders: ${String(hits.length)} (see LAUNCH-CHECKLIST.md)`);
+const blockers = launchBlockers(hits);
 for (const hit of hits) {
-  console.log(`  [${hit.key}]  ${hit.path}`);
+  const note = blockers.includes(hit) ? '' : '  (hidden until filled)';
+  console.log(`  [${hit.key}]  ${hit.path}${note}`);
 }
 
-if (launch) {
-  console.error('\nLaunch blocked: fill every placeholder above before deploying.');
+if (launch && blockers.length > 0) {
+  console.error('\nLaunch blocked: fill every placeholder above that the page shows.');
   process.exit(1);
 }
+if (launch) console.log('Ready to launch: the page hides the rest until they are filled.');
