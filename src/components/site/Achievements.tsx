@@ -1,4 +1,4 @@
-import type { Achievement, Profile } from '@/content';
+import type { Achievement } from '@/content';
 
 const TIER: Record<Achievement['rarity'], string> = {
   legendary: 'border-t-lime',
@@ -6,14 +6,11 @@ const TIER: Record<Achievement['rarity'], string> = {
   rare: 'border-t-rare',
 };
 
-/** Results with numbers, the biggest first, then awards. */
-export function Achievements({
-  items,
-  awards,
-}: {
-  items: readonly Achievement[];
-  awards: Profile['awards'];
-}) {
+/**
+ * Results with numbers, the biggest first. No awards list: a contest result is a
+ * badge on its project card (the owner's call, 2026-12-21).
+ */
+export function Achievements({ items }: { items: readonly Achievement[] }) {
   return (
     <section
       id="achievements"
@@ -40,30 +37,6 @@ export function Achievements({
           </li>
         ))}
       </ul>
-      {awards.length > 0 && (
-        <>
-          <h3 className="mt-3 font-sans text-[15px] font-semibold text-mist">Awards</h3>
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-3">
-            {awards.map((award) => (
-              <li
-                key={award.title}
-                className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-3.5 rounded-[14px] border-[1.5px] border-edge px-4 py-3.5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="flex size-11 items-center justify-center rounded-full bg-lime font-display font-extrabold text-on-lime"
-                >
-                  {award.mark}
-                </span>
-                <span className="flex min-w-0 flex-col">
-                  <span className="font-semibold">{award.title}</span>
-                  <span className="text-sm text-mist">{award.detail}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </section>
   );
 }

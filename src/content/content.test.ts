@@ -90,19 +90,17 @@ describe('editorial rules', () => {
     );
   });
 
-  it('list TCS Inframind 2018 as a semi-final, as the Geeksters README has it', () => {
-    const inframind = content.profile.awards.find((award) => /Inframind/.test(award.title));
-    expect(inframind?.detail).toMatch(/^Semi-finalist, for the Geeksters Slack AI bot/);
-    expect(inframind?.detail).toMatch(/team of 2/);
-  });
-
   it('list GraphQL under Backend skills, as the LinkedIn bio has it', () => {
     const backend = content.profile.skills.find((area) => area.group === 'Backend');
     expect(backend?.items).toContain('GraphQL');
   });
 
-  it('leave out the Warner Bros award, which the owner dropped', () => {
-    expect(content.profile.awards.some((award) => /warner/i.test(award.title))).toBe(false);
+  it('keep no awards list: a contest result is a badge on its project card', () => {
+    expect(content.profile).not.toHaveProperty('awards');
+    expect(content.archive.map((item) => item.badge).filter(Boolean)).toEqual([
+      'Chingu: 2nd best',
+      'TCS Inframind 2018',
+    ]);
   });
 
   it('leave out the mean, median and mode article, which the owner dropped', () => {
