@@ -26,6 +26,20 @@
         "label": "Read on arXiv",
         "href": "[ARXIV_URL]"
       }
+    ],
+    "howItWorks": [
+      {
+        "title": "An AI agent runs the test once",
+        "text": "It reads the page and decides every step, which costs LLM tokens and time."
+      },
+      {
+        "title": "The engine records that run",
+        "text": "Each action and check from the run is saved."
+      },
+      {
+        "title": "Every later run is a replay",
+        "text": "No model in the loop: zero LLM tokens, and 2.5× faster at the median."
+      }
     ]
   }
 ]

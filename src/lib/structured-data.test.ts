@@ -12,6 +12,7 @@ describe('personJsonLd', () => {
       jobTitle: profile.title,
       url: SITE_URL,
     });
+    expect(data.image).toBe('https://techcatchers.github.io/Portfolio/images/rishabh.jpg');
     expect(data.sameAs).toContain('https://github.com/techcatchers');
     expect(data.knowsAbout).toContain('Python');
   });

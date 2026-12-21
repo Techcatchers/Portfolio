@@ -10,6 +10,7 @@ export function personJsonLd(profile: Profile) {
     name: profile.name,
     jobTitle: profile.title,
     url: SITE_URL,
+    image: `${SITE_URL}images/rishabh.jpg`,
     email: `mailto:${profile.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
     sameAs: profile.socials.map((social) => social.href),

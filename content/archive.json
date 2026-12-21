@@ -3,76 +3,90 @@
     "id": "doodle-live",
     "name": "Doodle Live",
     "year": 2019,
-    "summary": "Real-time meetings with a shared whiteboard, live code, chat and rich text. Second-best open-source project of the Chingu global voyage, built as lead of a 4-person remote team.",
+    "summary": "Real-time meetings with a shared whiteboard, live code, chat and rich-text notes.",
+    "highlights": [
+      "Unlimited people in a meeting, with code highlighted as it's typed.",
+      "Built as lead of a 4-person remote team: second best of the Chingu global voyage."
+    ],
     "stack": ["React", "Node.js", "Socket.io"],
+    "video": {
+      "youtubeId": "1lMAnxmsgKw",
+      "title": "Doodle Live demo",
+      "duration": "4:55",
+      "poster": "/images/doodle-live-demo.jpg"
+    },
     "links": [
       {
         "label": "Award announcement",
         "href": "https://www.youtube.com/watch?v=mo9mFvHciMU&t=1065s"
       },
       {
-        "label": "Demo video",
-        "href": "https://www.youtube.com/watch?v=1lMAnxmsgKw"
-      },
-      {
         "label": "Repository",
         "href": "https://github.com/chingu-voyages/v8-bears-team-05"
       }
-    ]
+    ],
+    "badge": "Chingu: 2nd best"
   },
   {
     "id": "buddies",
     "name": "Buddies",
     "year": 2019,
-    "summary": "A WhatsApp assistant with reminders, daily subscriptions, lyrics lookups, points and levels.",
+    "summary": "A WhatsApp assistant with 20+ features, built on several APIs, libraries and datasets.",
+    "highlights": [
+      "Reminders at the time you set, morning news, and daily jokes, facts and quotes.",
+      "Points and levels, so friends could compete against each other."
+    ],
     "stack": ["Python", "Selenium", "SQLite"],
-    "links": [
-      {
-        "label": "Demo video",
-        "href": "https://www.youtube.com/watch?v=iy4ubzKB9iE"
-      }
-    ]
+    "video": {
+      "youtubeId": "iy4ubzKB9iE",
+      "title": "Buddies demo",
+      "duration": "2:03",
+      "poster": "/images/buddies-demo.jpg"
+    },
+    "links": []
   },
   {
     "id": "geeksters",
     "name": "Geeksters Slack bot",
     "year": 2018,
-    "summary": "Built for the TCS Inframind 2018 contest: a productivity Slack bot with live scores and health tips.",
+    "summary": "Built with a team of 2 for the TCS Inframind 2018 contest: a Slack bot for productivity at work.",
+    "highlights": [
+      "Tasks, to-dos, and birthday and anniversary reminders on the date you set.",
+      "Live football scores, breaking news, health tips and song lyrics, right in Slack."
+    ],
     "stack": ["Python", "Slack API"],
+    "video": {
+      "youtubeId": "McJr1AOhyj8",
+      "title": "Geeksters, the TCS Inframind 2018 case solution",
+      "duration": "22:31",
+      "poster": "/images/geeksters-demo.jpg"
+    },
     "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/Techcatchers/Geeksters-Slack-Chatbot"
-      },
       {
         "label": "Write-up",
         "href": "https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc"
-      }
-    ]
-  },
-  {
-    "id": "github-finder",
-    "name": "GitHub Finder",
-    "year": 2019,
-    "summary": "Searches GitHub profiles as you type, with debounced API calls and each user's latest repos.",
-    "stack": ["JavaScript", "GitHub API"],
-    "links": [
-      {
-        "label": "Live demo",
-        "href": "https://techcatchers.github.io/GitHub-Finder/"
       },
       {
         "label": "Repository",
-        "href": "https://github.com/Techcatchers/GitHub-Finder"
+        "href": "https://github.com/Techcatchers/Geeksters-Slack-Chatbot"
       }
-    ]
+    ],
+    "badge": "TCS Inframind 2018"
   },
   {
     "id": "dr-assist",
     "name": "Dr. Assist",
     "year": 2017,
-    "summary": "A multi-user hospital management system in VBA: receipts, admissions, billing, discharge and reports.",
-    "stack": ["VBA", "Excel"],
+    "summary": "A multi-user hospital management system: receipts, admissions, billing, discharge and reports.",
+    "highlights": [
+      "Keeps each admitted patient's balance up to date, and discharges only once it's paid.",
+      "Prints every report or saves it as a PDF, and backs up the data at the end of each day."
+    ],
+    "stack": ["VB.NET", "MySQL"],
+    "screenshot": {
+      "src": "/images/dr-assist.jpg",
+      "alt": "Dr. Assist's dashboard, with buttons for receipts, discharge, reports, transfers and the ledger"
+    },
     "links": [
       {
         "label": "Slides",
@@ -80,14 +94,5 @@
       }
     ],
     "when": "2017-18"
-  },
-  {
-    "id": "tales-for-life",
-    "name": "Tales For Life",
-    "year": 2017,
-    "when": "2017-18",
-    "summary": "A WordPress site of Hindi stories that ranked 2nd on Google for \"Weekly Hindi Stories\" within six months, on on-page SEO alone.",
-    "stack": ["WordPress", "PHP", "MySQL"],
-    "links": []
   }
 ]

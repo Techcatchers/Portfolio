@@ -1,0 +1,16 @@
+{
+  "research": "My paper on testing with AI agents. It is under review, and I wrote it on my own.",
+  "experience": "{count} roles, newest first.",
+  "earlier": "Contest, open-source and freelance work, with every write-up and demo.",
+  "skills": "The languages, frameworks and tools I work with.",
+  "about": [
+    "Hi, I'm Rishabh Agrawal from Bangalore, India. I've been fiddling with computers for over two decades, writing code for one and a half, and doing it professionally for {years}+\u00a0years.",
+    "I've built plenty of products from scratch and run a few at scale, and I like building things people never have to think twice about.",
+    "As a kid I designed a few games, and the one that stuck, as people kept coming back to it, is Vaultie Trades. It's been evolving ever since, and it's now live on Google Play.",
+    "Away from the keyboard, I write about what I learn now and then, tinker with open source, play chess, and travel whenever I can. If this sounds cool, let's chat!"
+  ],
+  "contact": {
+    "heading": "Building agents? Let's talk.",
+    "text": "Email is the quickest way to reach me. My CV has the full story."
+  }
+}

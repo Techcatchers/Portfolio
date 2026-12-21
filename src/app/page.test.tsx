@@ -1,8 +1,18 @@
 import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { Research } from '@/components/career/Research';
+import { Research } from '@/components/site/Research';
+import { careerProgress, fillYears, monthKey, monthStart } from '@/lib/career';
+import {
+  achievements,
+  archive,
+  experience,
+  profile,
+  projects,
+  publications,
+  site,
+  writing,
+} from '@/content';
 import legacyBlogsJson from '../../legacy/data/blogs.json';
-import { achievements, archive, experience, profile, publications, writing } from '@/content';
 import HomePage from './page';
 
 const region = (name: string | RegExp) => within(screen.getByRole('region', { name }));
@@ -22,55 +32,121 @@ const legacyBlogs = legacyBlogsJson
       ) ?? blog.title,
   }));
 
-describe('Career Mode home page', () => {
+describe('home page', () => {
   beforeEach(() => {
     render(<HomePage />);
   });
 
-  it('runs top to bottom in the approved order, ending with old saves', () => {
+  it('runs top to bottom in the approved order: the paper straight after the hero', () => {
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual([
       'Research',
       'Achievements',
-      'Quest log',
-      'Skill tree',
-      'Inventory',
+      'Experience',
+      'Skills',
+      'Projects',
       'Writing',
-      'Old saves',
-      'Party up',
+      'About me',
+      site.contact.heading,
+    ]);
+    const sections = [...document.querySelectorAll('main > section')].map((node) => node.id);
+    expect(sections).toEqual([
+      'top',
+      'research',
+      'achievements',
+      'work',
+      'skills',
+      'projects',
+      'writing',
     ]);
   });
 
-  it('leads with the headline, the live years and the CV', () => {
+  it('leads with the headline, the live years, the CV and email (GitHub is in the header)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'I build AI agents and the backends they run on.',
     );
     expect(screen.getByText(/\d+\+ years shipping Python and TypeScript/)).toBeInTheDocument();
     expect(screen.queryByText(/\{years\}/)).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Read the paper' })).toHaveAttribute(
+    const hero = region(profile.headline);
+    expect(hero.getByRole('link', { name: 'Get CV' })).toHaveAttribute('href', profile.cvUrl);
+    expect(hero.getByRole('link', { name: 'Email me' })).toHaveAttribute(
       'href',
-      '#research',
+      `mailto:${profile.email}`,
     );
-    for (const link of screen.getAllByRole('link', { name: 'Get CV' })) {
-      expect(link).toHaveAttribute('href', 'https://bit.ly/rishabh-cv-may19');
+    expect(hero.queryByRole('link', { name: /GitHub/ })).not.toBeInTheDocument();
+    expect(hero.getByRole('link', { name: 'Read the paper' })).toHaveAttribute('href', '#research');
+    expect(hero.getByRole('img', { name: profile.name })).toHaveAttribute(
+      'src',
+      '/Portfolio/images/rishabh.jpg',
+    );
+    for (const stat of profile.stats) {
+      expect(hero.getByText(stat.label)).toBeInTheDocument();
     }
   });
 
-  it('shows every achievement, two of them legendary', () => {
-    const items = region('Achievements').getAllByRole('listitem');
-    expect(items).toHaveLength(achievements.length);
-    expect(screen.getAllByText('Legendary')).toHaveLength(2);
+  it('keeps GitHub in the header, and the CV out of it', () => {
+    const header = within(screen.getByRole('banner'));
+    expect(header.getAllByRole('link', { name: /GitHub/ }).length).toBeGreaterThanOrEqual(2);
+    expect(header.queryByRole('link', { name: 'Get CV' })).not.toBeInTheDocument();
+    expect(header.getByRole('link', { name: profile.name })).toHaveAttribute('href', '#top');
+  });
+
+  it('leads with the paper, with its venue hidden until known', () => {
+    const research = region('Research');
+    expect(
+      research.getByRole('heading', { level: 3, name: /Deterministic Replay/ }),
+    ).toBeInTheDocument();
+    expect(research.getByText('Zero Regression at Automated-Test Speed')).toBeInTheDocument();
+    expect(research.getByText('Under review, 2026 · Solo author')).toBeInTheDocument();
+    expect(research.getByText('tokens saved so far')).toBeInTheDocument();
+    expect(screen.queryByText(/venue/i)).not.toBeInTheDocument();
+  });
+
+  it('tells how the replay engine works in three steps, in words as well as the drawing', () => {
+    const story = within(screen.getByRole('group', { name: 'How the replay engine works' }));
+    const steps = story.getAllByRole('listitem');
+    expect(steps.map((step) => step.querySelector('strong')?.textContent)).toEqual(
+      publications[0]?.howItWorks?.map((step, index) => `${String(index + 1)}. ${step.title}`),
+    );
+    for (const drawing of document.querySelectorAll('.mock, .story-meters, .story-rail')) {
+      expect(drawing).toHaveAttribute('aria-hidden', 'true');
+    }
+  });
+
+  it('shows every achievement and award', () => {
+    const section = region('Achievements');
+    for (const item of achievements) {
+      expect(section.getByText(item.value)).toBeInTheDocument();
+    }
+    for (const award of profile.awards) {
+      expect(section.getByText(award.title)).toBeInTheDocument();
+    }
+  });
+
+  it('deals every role into one deck, newest first, the current one marked', () => {
+    const deck = screen.getByRole('list', { name: 'Roles, newest first' });
+    const cards = within(deck).getAllByRole('article');
+    expect(cards).toHaveLength(experience.length);
+    expect(cards[0]).toHaveTextContent('Nov 2025 - now');
+    expect(cards[0]).toHaveClass('border-lime');
+    expect(
+      region('Experience').getByText(`${String(experience.length)} roles, newest first.`, {
+        exact: false,
+      }),
+    ).toBeInTheDocument();
+    expect(region('Experience').getByRole('button', { name: 'Next role' })).toHaveAttribute(
+      'aria-controls',
+      'roles',
+    );
   });
 
   it('features Vaultie Trades with its player, its story and the official Play badge', () => {
-    const inventory = region('Inventory');
+    const section = region('Projects');
     expect(
-      inventory.getByRole('link', {
-        name: 'Play the trailer: Vaultie Trades: Card Tycoon trailer',
-      }),
+      section.getByRole('link', { name: 'Play Vaultie Trades: Card Tycoon trailer' }),
     ).toBeInTheDocument();
     const steps = within(
-      inventory.getByRole('list', { name: 'Vaultie Trades: Card Tycoon timeline' }),
+      section.getByRole('list', { name: 'Vaultie Trades: Card Tycoon timeline' }),
     ).getAllByRole('listitem');
     expect(steps.map((step) => step.firstChild?.textContent)).toEqual([
       '2010',
@@ -80,7 +156,7 @@ describe('Career Mode home page', () => {
       'Oct 2026',
       'Nov 2026',
     ]);
-    const badge = inventory.getByRole('img', { name: 'Get it on Google Play' });
+    const badge = section.getByRole('img', { name: 'Get it on Google Play' });
     expect(badge).toHaveAttribute('width', '189');
     expect(badge.closest('a')).toHaveAttribute(
       'href',
@@ -88,25 +164,51 @@ describe('Career Mode home page', () => {
     );
   });
 
-  it('links the Dietpixels SDKs, and never renders a placeholder as a link', () => {
-    const inventory = region('Inventory');
-    expect(inventory.getByRole('link', { name: '@mobimedia/core' })).toBeInTheDocument();
-    const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href') ?? '');
-    expect(hrefs.filter((href) => /\[[A-Z0-9_]+\]/.test(href))).toEqual([]);
+  it('lists the other projects, crediting co-written work, with links to the code', () => {
+    const deck = within(screen.getByRole('list', { name: 'More projects' }));
+    expect(deck.getAllByRole('article')).toHaveLength(projects.length - 1);
+    expect(deck.getByRole('link', { name: '@mobimedia/core' })).toBeInTheDocument();
+    expect(deck.getByText(/I co-wrote/)).toBeInTheDocument();
+    expect(
+      region('Projects').getByRole('link', { name: /All (my code )?on GitHub/ }),
+    ).toBeInTheDocument();
   });
 
-  it('leads with the paper, straight after the hero, with its venue hidden until known', () => {
-    const research = region('Research');
-    expect(research.getByRole('heading', { level: 3 })).toHaveTextContent(
-      'A Deterministic Replay Engine for LLM-Generated Web Tests',
-    );
-    expect(research.getByText('Zero Regression at Automated-Test Speed')).toBeInTheDocument();
-    expect(research.getByText('Under review, 2026 · Solo author')).toBeInTheDocument();
-    expect(research.getByText('tokens saved so far')).toBeInTheDocument();
-    expect(screen.queryByText(/venue/i)).not.toBeInTheDocument();
-    expect(region('Inventory').queryByText(/Deterministic Replay/)).not.toBeInTheDocument();
-    const sections = [...document.querySelectorAll('main > section')].map((node) => node.id);
-    expect(sections.slice(0, 2)).toEqual(['top', 'research']);
+  it('keeps the 2017 to 2019 work newest first, with every write-up and demo', () => {
+    const list = screen.getByRole('list', { name: 'Earlier projects, 2017 to 2019' });
+    const cards = within(list).getAllByRole('article');
+    expect(cards).toHaveLength(archive.length);
+    const years = cards.map((card) => Number(card.textContent.slice(0, 4)));
+    expect(years).toEqual([...years].sort().reverse());
+    for (const item of archive) {
+      for (const link of item.links) {
+        expect(within(list).getAllByRole('link', { name: link.label }).length).toBeGreaterThan(0);
+      }
+    }
+    // A demo plays on its card, in the site's frame, and isn't linked again.
+    for (const item of archive.filter((entry) => entry.video)) {
+      const card = within(list).getByText(item.name).closest('article') as HTMLElement;
+      const play = within(card).getByRole('link', { name: `Play ${item.video?.title ?? ''}` });
+      expect(play.closest('.film')).not.toHaveClass('film-vaultie');
+      expect(within(card).queryByRole('link', { name: 'Demo video' })).not.toBeInTheDocument();
+    }
+    // A card without a demo shows a screenshot in the same frame, with nothing to press.
+    for (const item of archive.filter((entry) => entry.screenshot)) {
+      const card = within(list).getByText(item.name).closest('article') as HTMLElement;
+      const shot = within(card).getByRole('img', { name: item.screenshot?.alt ?? '' });
+      expect(shot.closest('.shot')).not.toBeNull();
+      expect(shot.closest('a')).toBeNull();
+    }
+    // Every card has its two points.
+    for (const item of archive) {
+      const card = within(list).getByText(item.name).closest('article') as HTMLElement;
+      const points = within(card)
+        .getAllByRole('listitem')
+        .map((point) => point.textContent);
+      expect(points).toEqual(item.highlights);
+    }
+    const bot = within(list).getByText('Geeksters Slack bot').closest('article');
+    expect(within(bot as HTMLElement).getByText('TCS Inframind 2018')).toBeInTheDocument();
   });
 
   it('lists the articles from the old site, each linked and dated, newest first', () => {
@@ -117,7 +219,6 @@ describe('Career Mode home page', () => {
         old.link,
       );
     }
-    expect(list.getAllByRole('article')).toHaveLength(writing.articles.length);
     expect(list.queryByRole('link', { name: /mean/i })).not.toBeInTheDocument();
     const dates = [...document.querySelectorAll('#writing time')].map((node) =>
       node.getAttribute('datetime'),
@@ -126,84 +227,97 @@ describe('Career Mode home page', () => {
     expect(list.getByText('Dec 2023')).toBeInTheDocument();
   });
 
-  it('shows every skill branch, including the domains from the old About text', () => {
-    const tree = region('Skill tree');
-    for (const branch of profile.skills) {
-      expect(tree.getByText(branch.group)).toBeInTheDocument();
+  it('sums up the writing in numbers, and gives every article its logo and an arrow', () => {
+    const section = region('Writing');
+    for (const stat of writing.stats) {
+      expect(section.getByText(stat.value)).toBeInTheDocument();
+      // Testing Library reads a non-breaking space ("Q1 2019") as a plain one.
+      expect(section.getByText(stat.label.replace(/\s+/g, ' '))).toBeInTheDocument();
     }
-    expect(tree.getByText('Digital asset management')).toBeInTheDocument();
+    const rows = [...document.querySelectorAll('#writing ol > li')];
+    expect(rows).toHaveLength(writing.articles.length);
+    for (const row of rows) {
+      // The site's logo and the arrow are decoration: the publisher and title are text.
+      const icons = row.querySelectorAll('svg');
+      expect(icons).toHaveLength(2);
+      for (const icon of icons) expect(icon.closest('[aria-hidden="true"]')).not.toBeNull();
+      expect(within(row as HTMLElement).getAllByRole('link')).toHaveLength(1);
+    }
+    expect(section.getAllByRole('heading', { level: 3 })).toHaveLength(writing.articles.length);
   });
 
-  it('keeps the old trophies and the sites that are offline, without dead links', () => {
-    const saves = region('Old saves');
-    expect(
-      within(saves.getByRole('list', { name: 'Trophies' })).getAllByRole('listitem'),
-    ).toHaveLength(profile.trophies.length);
-    const tales = saves.getByText('Tales For Life').closest('li');
-    expect(within(tales as HTMLElement).queryByRole('link')).not.toBeInTheDocument();
-    expect(within(tales as HTMLElement).getByText('No longer online')).toBeInTheDocument();
+  it('never renders a placeholder as a link', () => {
+    const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href') ?? '');
+    expect(hrefs.filter((href) => /\[[A-Z0-9_]+\]/.test(href))).toEqual([]);
   });
 
-  it('keeps the TCS Inframind 2018 Slack bot, with its code and write-up', () => {
-    const bot = region('Old saves').getByText('Geeksters Slack bot').closest('li');
-    const card = within(bot as HTMLElement);
-    expect(card.getByText(/TCS Inframind 2018/)).toBeInTheDocument();
-    expect(card.getByText('2018')).toBeInTheDocument();
-    expect(card.getByRole('link', { name: 'Write-up' })).toHaveAttribute(
+  it('puts email first in the footer, then the CV, the address as text and the profiles', () => {
+    const footer = within(screen.getByRole('contentinfo'));
+    expect(footer.getByRole('link', { name: 'Email me' })).toHaveAttribute(
       'href',
-      'https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc',
+      `mailto:${profile.email}`,
     );
+    expect(footer.getByRole('link', { name: 'Get CV' })).toHaveAttribute('href', profile.cvUrl);
+    expect(footer.getByText(profile.email)).toBeInTheDocument();
+    const profiles = within(footer.getByRole('navigation', { name: 'Find me on' }));
+    expect(profiles.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
+      profile.socials.map((social) => social.href),
+    );
+    expect(profiles.getByRole('link', { name: 'GitHub profile' })).toBeInTheDocument();
+    expect(profiles.getByRole('link', { name: 'YouTube channel' })).toBeInTheDocument();
+    for (const link of profiles.getAllByRole('link')) {
+      expect(link.querySelector('svg')).not.toBeNull();
+    }
   });
 
-  it('ends with the old saves, newest first', () => {
-    const items = region('Old saves').getAllByRole('listitem', { name: '' });
-    expect(items.length).toBeGreaterThanOrEqual(archive.length);
-    const years = [...document.querySelectorAll('#old-saves .old-save-year')].map(
-      (node) => node.textContent,
-    );
-    expect(years).toEqual([...years].sort().reverse());
+  it('lists every skill as text, by area, with no ratings', () => {
+    const skills = region('Skills');
+    for (const area of profile.skills) {
+      const term = skills.getByText(area.group, { selector: 'dt' });
+      const items = within(term.nextElementSibling as HTMLElement).getAllByRole('listitem');
+      expect(items.map((item) => item.textContent.replace('·', '').trim())).toEqual(area.items);
+    }
+    expect(skills.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 
-  it('lists every role in the quest log', () => {
-    expect(screen.getAllByRole('tab')).toHaveLength(experience.length);
-  });
-
-  it('gives the player card a photo, the stats and the equipped tools', () => {
-    expect(screen.getByRole('img', { name: 'Rishabh Agrawal' })).toHaveAttribute(
-      'src',
-      '/Portfolio/images/rishabh.jpg',
+  it('tells my story above the contact card, a paragraph at a time, where Contact links land', () => {
+    const footer = within(screen.getByRole('contentinfo'));
+    expect(footer.getByRole('heading', { name: 'About me' })).toBeInTheDocument();
+    // My years in the industry are worked out from today, like the hero's.
+    const years = careerProgress(profile.careerStart, monthStart(monthKey(new Date()))).years;
+    // Testing Library reads the non-breaking space in "7+ years" as a plain one.
+    const paragraphs = site.about.map((text) =>
+      footer.getByText(fillYears(text, years).replace(/\s+/g, ' ')),
     );
-    expect(screen.getByText('LLM tokens saved by my replay engine')).toBeInTheDocument();
-    const equipped = screen.getByText('Equipped').closest('div');
-    expect(within(equipped as HTMLElement).getAllByRole('listitem')).toHaveLength(6);
+    for (const paragraph of paragraphs) expect(paragraph.tagName).toBe('P');
+    expect(
+      footer.getByText(`doing it professionally for ${String(years)}+ years`, { exact: false }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo').textContent).not.toContain('{years}');
+    const contact = document.getElementById('contact');
+    expect(contact?.tagName).toBe('SECTION');
+    expect(within(contact as HTMLElement).getByRole('link', { name: 'Email me' })).toBeVisible();
+    for (const paragraph of paragraphs) expect(contact?.contains(paragraph)).toBe(false);
   });
 
   it('publishes a schema.org Person for search engines and agents', () => {
     const json = document.querySelector('script[type="application/ld+json"]')?.textContent;
     expect(JSON.parse(json ?? '{}')).toMatchObject({ '@type': 'Person', name: 'Rishabh Agrawal' });
   });
-
-  it('puts the email and profiles in the footer', () => {
-    const footer = within(screen.getByRole('contentinfo'));
-    expect(footer.getByRole('link', { name: 'Email me' })).toHaveAttribute(
-      'href',
-      'mailto:rishabhBuilds@gmail.com',
-    );
-    expect(footer.getByText('rishabhBuilds@gmail.com')).toBeInTheDocument();
-    expect(footer.getByRole('link', { name: 'Get CV' })).toHaveAttribute(
-      'href',
-      'https://bit.ly/rishabh-cv-may19',
-    );
-    expect(footer.getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
-  });
 });
 
 describe('Research', () => {
-  it('shows the venue once it is filled in', () => {
-    const filled = publications.map((paper) => ({ ...paper, venue: 'Sample Venue 2027' }));
-    render(<Research papers={filled} />);
+  it('shows the venue once it is filled in, and credits co-authors', () => {
+    const filled = publications.map((paper) => ({
+      ...paper,
+      venue: 'Sample Venue 2027',
+      credit: 'team' as const,
+      howItWorks: undefined,
+    }));
+    render(<Research papers={filled} intro={site.research} />);
     expect(
-      screen.getByText('Under review, 2026 · Sample Venue 2027 · Solo author'),
+      screen.getByText('Under review, 2026 · Sample Venue 2027 · Co-authored'),
     ).toBeInTheDocument();
+    expect(screen.queryByRole('group')).not.toBeInTheDocument();
   });
 });

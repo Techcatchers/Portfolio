@@ -4,6 +4,7 @@ import experienceJson from '@content/experience.json';
 import profileJson from '@content/profile.json';
 import projectsJson from '@content/projects.json';
 import publicationsJson from '@content/publications.json';
+import siteJson from '@content/site.json';
 import writingJson from '@content/writing.json';
 import {
   achievementsSchema,
@@ -12,6 +13,7 @@ import {
   profileSchema,
   projectsSchema,
   publicationsSchema,
+  siteSchema,
   writingSchema,
 } from './schema';
 
@@ -27,6 +29,7 @@ export const publications = publicationsSchema.parse(publicationsJson);
 export const writing = writingSchema.parse(writingJson);
 export const archive = archiveSchema.parse(archiveJson);
 export const achievements = achievementsSchema.parse(achievementsJson);
+export const site = siteSchema.parse(siteJson);
 
 export const content = {
   profile,
@@ -36,16 +39,19 @@ export const content = {
   writing,
   archive,
   achievements,
+  site,
 } as const;
 
 export type {
   Achievement,
   ArchiveItem,
   Link,
+  Platform,
   Profile,
   Project,
   Publication,
   Role,
+  Site,
   Video,
   Writing,
 } from './schema';

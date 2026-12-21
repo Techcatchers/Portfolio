@@ -17,7 +17,6 @@ export const linkSchema = z.object({ label: nonEmpty, href: hrefSchema });
 export const profileSchema = z.object({
   name: nonEmpty,
   title: nonEmpty,
-  titleSuffix: nonEmpty,
   location: nonEmpty,
   availability: nonEmpty,
   headline: nonEmpty.max(80),
@@ -30,9 +29,9 @@ export const profileSchema = z.object({
   cvUrl: z.url({ protocol: /^https$/ }),
   socials: z.array(linkSchema).min(1),
   skills: z.array(z.object({ group: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
-  stats: z.array(z.object({ value: nonEmpty, label: nonEmpty })).length(3),
-  trophies: z.array(nonEmpty).max(6),
-  equipped: z.array(nonEmpty).min(3).max(8),
+  /** The three numbers on the hero card. Short labels: the card is narrow. */
+  stats: z.array(z.object({ value: nonEmpty.max(8), label: nonEmpty.max(24) })).length(3),
+  awards: z.array(z.object({ mark: nonEmpty.max(3), title: nonEmpty, detail: nonEmpty })).max(6),
 });
 
 export const achievementsSchema = z
@@ -46,7 +45,7 @@ export const achievementsSchema = z
     }),
   )
   .refine((items) => items.filter((a) => a.rarity === 'legendary').length === 2, {
-    message: 'The bento has exactly two wide legendary tiles',
+    message: 'Exactly two achievements lead (legendary)',
   });
 
 export const roleSchema = z.object({
@@ -60,11 +59,11 @@ export const roleSchema = z.object({
   highlights: z.array(nonEmpty).min(1),
   stack: z.array(nonEmpty),
   links: z.array(linkSchema),
-  /** How the role shows in Career Mode's quest rail. */
-  quest: z.object({
-    tab: nonEmpty.max(20),
-    tabOrg: nonEmpty.max(20),
-    xp: z.number().int().positive().max(500),
+  /** The role's card in the Experience deck: one number, and up to three short points. */
+  card: z.object({
+    stat: nonEmpty.max(8),
+    statLabel: nonEmpty.max(40),
+    points: z.array(nonEmpty.max(100)).min(1).max(3),
   }),
 });
 
@@ -129,14 +128,27 @@ export const projectsSchema = z
     message: 'Exactly one project must be featured',
   });
 
+/** The sites the articles are on, each shown by its logo. */
+export const PLATFORMS = ['medium', 'hackernoon', 'geeksforgeeks'] as const;
+
 export const writingSchema = z.object({
-  summary: nonEmpty,
-  proof: linkSchema,
+  /** The numbers above the list, each with its proof link once we have one. */
+  stats: z
+    .array(
+      z.object({
+        value: nonEmpty.max(8),
+        label: nonEmpty.max(48),
+        link: linkSchema.optional(),
+      }),
+    )
+    .min(1)
+    .max(3),
   articles: z
     .array(
       z.object({
         title: nonEmpty,
         publisher: nonEmpty,
+        platform: z.enum(PLATFORMS),
         /** The date the publisher shows on the article, never a guess. */
         published: isoDate,
         summary: nonEmpty.max(120),
@@ -169,26 +181,58 @@ export const publicationsSchema = z
         .max(3)
         .optional(),
       summary: nonEmpty.max(240),
+      /** The three steps of the scroll story under the paper. */
+      howItWorks: z
+        .array(z.object({ title: nonEmpty.max(48), text: nonEmpty.max(100) }))
+        .length(3)
+        .optional(),
       links: z.array(linkSchema),
     }),
   )
   .min(1);
 
 export const archiveSchema = z.array(
-  z.object({
-    id: slug,
-    name: nonEmpty,
-    year: z.number().int().min(2010).max(2030),
-    /** Shown instead of the year when a project spans years, such as "2017-18". */
-    when: z
-      .string()
-      .regex(/^\d{4}(-\d{2})?$/)
-      .optional(),
-    summary: nonEmpty,
-    stack: z.array(nonEmpty),
-    links: z.array(linkSchema),
-  }),
+  z
+    .object({
+      id: slug,
+      name: nonEmpty,
+      year: z.number().int().min(2010).max(2030),
+      /** Shown instead of the year when a project spans years, such as "2017-18". */
+      when: z
+        .string()
+        .regex(/^\d{4}(-\d{2})?$/)
+        .optional(),
+      /** A contest result or award, shown as a chip on the card. */
+      badge: nonEmpty.max(24).optional(),
+      summary: nonEmpty,
+      /** Two points under the summary, as on the other project cards. */
+      highlights: z.array(nonEmpty.max(110)).length(2),
+      stack: z.array(nonEmpty),
+      /** A demo that plays on the card; its link isn't listed again. */
+      video: videoSchema.optional(),
+      /** A still of the work, for a card without a demo, in the same frame. */
+      screenshot: z.object({ src: assetPath, alt: nonEmpty }).optional(),
+      links: z.array(linkSchema),
+    })
+    .refine((item) => !(item.video && item.screenshot), {
+      message: 'A card shows a demo or a screenshot, not both',
+      path: ['screenshot'],
+    }),
 );
+
+/** Section intros and the contact pitch: copy that belongs to the page, not to one item. */
+export const siteSchema = z.object({
+  research: nonEmpty.max(120),
+  experience: nonEmpty.max(80),
+  earlier: nonEmpty.max(120),
+  skills: nonEmpty.max(80),
+  /**
+   * My bio in my own words, above the contact card: a short paragraph each, read in
+   * order. `{years}` stands for my years in the industry, filled in like the hero's.
+   */
+  about: z.array(nonEmpty.max(240)).min(1).max(4),
+  contact: z.object({ heading: nonEmpty.max(40), text: nonEmpty.max(120) }),
+});
 
 export type Link = z.infer<typeof linkSchema>;
 export type Profile = z.infer<typeof profileSchema>;
@@ -197,5 +241,7 @@ export type Role = z.infer<typeof roleSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Video = z.infer<typeof videoSchema>;
 export type Writing = z.infer<typeof writingSchema>;
+export type Platform = (typeof PLATFORMS)[number];
 export type Publication = z.infer<typeof publicationsSchema>[number];
 export type ArchiveItem = z.infer<typeof archiveSchema>[number];
+export type Site = z.infer<typeof siteSchema>;

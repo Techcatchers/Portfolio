@@ -15,10 +15,14 @@
     ],
     "stack": ["Google ADK", "LiteLLM", "Playwright", "CDP", "OpenTelemetry", "Arize Phoenix"],
     "links": [],
-    "quest": {
-      "tab": "Senior AI Engineer",
-      "tabOrg": "AuxoAI",
-      "xp": 120
+    "card": {
+      "stat": ">90%",
+      "statLabel": "verdict accuracy across 10,000+ runs",
+      "points": [
+        "I own the multi-agent test suite end to end and lead its 3-4 developers.",
+        "Designed the replay engine in my paper: zero LLM tokens per replay, 100M+ saved.",
+        "Built Supervisor View, a live dashboard to watch or take over any run."
+      ]
     }
   },
   {
@@ -34,10 +38,13 @@
     ],
     "stack": [],
     "links": [],
-    "quest": {
-      "tab": "Senior Backend",
-      "tabOrg": "Mave Health",
-      "xp": 40
+    "card": {
+      "stat": "0",
+      "statLabel": "double bookings",
+      "points": [
+        "Built the in-house scheduling platform for booking, rescheduling and cancellations.",
+        "Atomic transactions and conflict resolution keep every slot consistent."
+      ]
     }
   },
   {
@@ -55,10 +62,14 @@
     ],
     "stack": ["AWS Bedrock", "RAG", "Grafana", "QuestDB"],
     "links": [],
-    "quest": {
-      "tab": "Tech Lead, AI",
-      "tabOrg": "Mobiux Labs",
-      "xp": 80
+    "card": {
+      "stat": ">99%",
+      "statLabel": "reported transcription accuracy",
+      "points": [
+        "Led AI prototypes for healthcare and B2B clients.",
+        "Medical transcription for leading Indian hospitals.",
+        "A support agent on AWS Bedrock, with an evaluation framework."
+      ]
     }
   },
   {
@@ -91,10 +102,14 @@
         "href": "https://www.npmjs.com/package/@mobimedia/carousel-react"
       }
     ],
-    "quest": {
-      "tab": "Product Lead",
-      "tabOrg": "Dietpixels",
-      "xp": 100
+    "card": {
+      "stat": "12M+",
+      "statLabel": "requests a month",
+      "points": [
+        "Took Dietpixels from concept to launch.",
+        "Video processing at about 90× lower projected cost.",
+        "Three npm SDKs, one of them co-written."
+      ]
     }
   },
   {
@@ -113,10 +128,14 @@
     ],
     "stack": ["Django", "Next.js", "React", "MySQL", "Redis", "AWS", "GCP"],
     "links": [],
-    "quest": {
-      "tab": "Tech Lead",
-      "tabOrg": "Mobiux Labs",
-      "xp": 100
+    "card": {
+      "stat": "₹4M",
+      "statLabel": "cloud spend saved a year",
+      "points": [
+        "Led a team of 4-5 across two print e-commerce platforms.",
+        "Scaled 3× to 2M requests a day.",
+        "Zero-downtime MySQL upgrade, and checkout conversion doubled."
+      ]
     }
   },
   {
@@ -133,10 +152,13 @@
     ],
     "stack": ["Django", "GraphQL", "AWS"],
     "links": [],
-    "quest": {
-      "tab": "Software Engineer",
-      "tabOrg": "Mobiux Labs",
-      "xp": 60
+    "card": {
+      "stat": "Django",
+      "statLabel": "REST and GraphQL APIs",
+      "points": [
+        "Asset tracking with QR, RFID and geo-tracking devices.",
+        "WYSIWYG web apps on AWS."
+      ]
     }
   },
   {
@@ -162,10 +184,10 @@
         "href": "https://github.com/chingu-voyages/v8-bears-team-05"
       }
     ],
-    "quest": {
-      "tab": "Team Lead",
-      "tabOrg": "Chingu",
-      "xp": 40
+    "card": {
+      "stat": "#2",
+      "statLabel": "project of a global voyage",
+      "points": ["Led a 4-person remote team.", "Built Doodle Live, a real-time collaboration app."]
     }
   }
 ]

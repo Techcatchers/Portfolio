@@ -16,6 +16,7 @@ Senior Backend & Applied AI Engineer. This repository is my portfolio site, and 
 | Spelling         | CSpell on code, content and docs                                            | pre-push, CI             |
 | Unit tests       | Vitest and Testing Library, coverage at least 90% lines, 85% branches       | pre-commit (related), CI |
 | Content          | Zod schemas, plus editorial rules written as tests                          | pre-commit, CI           |
+| HTML             | html-validate: the HTML standard, accessibility and document rules          | CI                       |
 | Browser and a11y | Playwright on desktop and a Pixel 7, axe-core for WCAG 2.2 AA               | CI                       |
 | Lighthouse       | 100 in every category, mobile and desktop, every page                       | CI                       |
 | Commit messages  | Conventional Commits via commitlint                                         | commit-msg               |

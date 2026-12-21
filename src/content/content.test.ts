@@ -1,4 +1,5 @@
 // cspell:ignore printo inkmonk (client names this test keeps off the site)
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import achievementsJson from '@content/achievements.json';
 import archiveJson from '@content/archive.json';
@@ -6,9 +7,16 @@ import experienceJson from '@content/experience.json';
 import profileJson from '@content/profile.json';
 import projectsJson from '@content/projects.json';
 import publicationsJson from '@content/publications.json';
+import siteJson from '@content/site.json';
 import writingJson from '@content/writing.json';
 import { content } from '.';
-import { experienceSchema, hrefSchema, projectsSchema, writingSchema } from './schema';
+import {
+  archiveSchema,
+  experienceSchema,
+  hrefSchema,
+  projectsSchema,
+  writingSchema,
+} from './schema';
 
 const allText = JSON.stringify([
   profileJson,
@@ -18,6 +26,7 @@ const allText = JSON.stringify([
   writingJson,
   archiveJson,
   achievementsJson,
+  siteJson,
 ]);
 
 describe('content files', () => {
@@ -59,6 +68,7 @@ describe('editorial rules', () => {
 
   it('never hard-code years of experience: they are filled from careerStart', () => {
     expect(content.profile.summary).toContain('{years}');
+    expect(content.site.about.join(' ')).toMatch(/\{years\}\+\s+years/);
     expect(allText).not.toMatch(/\b\d+\+? years (shipping|of experience|in production)/i);
   });
 
@@ -76,8 +86,23 @@ describe('editorial rules', () => {
   it('carry over the articles and freelance projects from the old site', () => {
     expect(content.writing.articles).toHaveLength(6);
     expect(content.archive.map((item) => item.id)).toEqual(
-      expect.arrayContaining(['dr-assist', 'tales-for-life', 'doodle-live', 'buddies']),
+      expect.arrayContaining(['dr-assist', 'doodle-live', 'buddies']),
     );
+  });
+
+  it('list TCS Inframind 2018 as a semi-final, as the Geeksters README has it', () => {
+    const inframind = content.profile.awards.find((award) => /Inframind/.test(award.title));
+    expect(inframind?.detail).toMatch(/^Semi-finalist, for the Geeksters Slack bot/);
+    expect(inframind?.detail).toMatch(/team of 2/);
+  });
+
+  it('list GraphQL under Backend skills, as the LinkedIn bio has it', () => {
+    const backend = content.profile.skills.find((area) => area.group === 'Backend');
+    expect(backend?.items).toContain('GraphQL');
+  });
+
+  it('leave out the Warner Bros award, which the owner dropped', () => {
+    expect(content.profile.awards.some((award) => /warner/i.test(award.title))).toBe(false);
   });
 
   it('leave out the mean, median and mode article, which the owner dropped', () => {
@@ -95,6 +120,11 @@ describe('editorial rules', () => {
     expect(bot?.summary).toMatch(/TCS Inframind 2018/);
     const article = content.writing.articles.find((a) => a.href.includes('slackbot'));
     expect(article?.summary).toMatch(/TCS Inframind/);
+    // A team of 2 built it, and both places say so; the article names the bot, and the
+    // card links the article as its write-up.
+    expect(bot?.summary).toMatch(/team of 2/);
+    expect(article?.summary).toMatch(/^Geeksters, .*my team of 2 built/);
+    expect(bot?.links.find((link) => link.label === 'Write-up')?.href).toBe(article?.href);
   });
 
   it('lead with the paper, with its title and status as the resume gives them', () => {
@@ -118,6 +148,51 @@ describe('editorial rules', () => {
     expect(content.achievements.some((a) => /regression/i.test(a.value))).toBe(false);
   });
 
+  it('put the repository last on every card, after where to use or see the work', () => {
+    const cards = [...content.projects, ...content.experience, ...content.archive];
+    for (const card of cards) {
+      const labels = card.links.map((link) => link.label);
+      const repos = card.links.filter((link) => link.href.startsWith('https://github.com/'));
+      // A repository is always called Repository, and nothing follows it.
+      for (const repo of repos) expect(repo.label, labels.join(', ')).toBe('Repository');
+      if (repos.length > 0) expect(labels.at(-1), labels.join(', ')).toBe('Repository');
+    }
+  });
+
+  it('play the old demos on the page: Doodle Live, Buddies and Geeksters, each linked once', () => {
+    const demos = content.archive.filter((item) => item.video);
+    expect(demos.map((item) => item.id).sort()).toEqual(['buddies', 'doodle-live', 'geeksters']);
+    for (const item of demos) {
+      const id = item.video?.youtubeId ?? '';
+      expect(
+        item.links.some((link) => link.href.includes(id)),
+        item.id,
+      ).toBe(false);
+    }
+  });
+
+  it('open every Earlier projects card with a picture: its demo, or else a screenshot', () => {
+    for (const item of content.archive) {
+      const picture = item.video?.poster ?? item.screenshot?.src;
+      expect(picture, item.id).toBeDefined();
+      expect(existsSync(`public${picture ?? ''}`), item.id).toBe(true);
+    }
+    const shots = content.archive.filter((item) => item.screenshot).map((item) => item.id);
+    expect(shots).toEqual(['dr-assist']);
+  });
+
+  it('keep the top line of each project card to one line on a 320px phone', () => {
+    for (const project of content.projects.filter((p) => !p.featured)) {
+      expect(project.kind.length, project.id).toBeLessThanOrEqual(26);
+    }
+  });
+
+  it('give every project card two points under its summary, so the cards match', () => {
+    for (const card of [...content.projects, ...content.archive]) {
+      expect(card.highlights, card.id).toHaveLength(2);
+    }
+  });
+
   it('credit co-written work honestly', () => {
     const sdks = content.projects.find((p) => p.id === 'dietpixels-sdks');
     expect(sdks?.credit).toBe('team');
@@ -136,7 +211,7 @@ describe('schema rules', () => {
     highlights: ['One thing.'],
     stack: [],
     links: [],
-    quest: { tab: 'Engineer', tabOrg: 'Org', xp: 50 },
+    card: { stat: '2×', statLabel: 'faster', points: ['One thing.'] },
   };
 
   it('accepts real URLs and placeholders as links, nothing else', () => {
@@ -162,10 +237,16 @@ describe('schema rules', () => {
   });
 
   it('requires articles newest first, each with a full date', () => {
-    const article = { title: 'T', publisher: 'P', summary: 'S.', href: 'https://example.com/' };
+    const article = {
+      title: 'T',
+      publisher: 'P',
+      platform: 'medium',
+      summary: 'S.',
+      href: 'https://example.com/',
+    };
     const older = { ...article, published: '2019-01-14' };
     const newer = { ...article, published: '2023-12-01' };
-    const base = { summary: 'S.', proof: { label: 'L', href: '[X]' } };
+    const base = { stats: [{ value: '1', label: 'L', link: { label: 'L', href: '[X]' } }] };
     expect(writingSchema.safeParse({ ...base, articles: [newer, older] }).success).toBe(true);
     const wrongOrder = writingSchema.safeParse({ ...base, articles: [older, newer] });
     expect(wrongOrder.error?.issues[0]?.message).toMatch(/newest first/);
@@ -176,10 +257,52 @@ describe('schema rules', () => {
     expect(noDay.error?.issues[0]?.message).toMatch(/YYYY-MM-DD/);
   });
 
+  it('needs the site of every article, for its logo', () => {
+    const result = writingSchema.safeParse({
+      stats: [{ value: '1', label: 'L' }],
+      articles: [
+        {
+          title: 'T',
+          publisher: 'P',
+          platform: 'myspace',
+          published: '2019-01-14',
+          summary: 'S.',
+          href: 'https://example.com/',
+        },
+      ],
+    });
+    expect(result.error?.issues[0]?.path).toEqual(['articles', 0, 'platform']);
+  });
+
   it('requires roles newest first', () => {
     const older = { ...role, id: 'b', start: '2020-01', end: '2020-06' };
     const result = experienceSchema.safeParse([older, role]);
     expect(result.error?.issues[0]?.message).toMatch(/newest first/);
+  });
+
+  it('gives an Earlier projects card a demo or a screenshot, never both', () => {
+    const item = {
+      id: 'a',
+      name: 'A',
+      year: 2019,
+      summary: 'S.',
+      highlights: ['One.', 'Two.'],
+      stack: [],
+      links: [],
+    };
+    const video = {
+      youtubeId: 'iy4ubzKB9iE',
+      title: 'T',
+      duration: '2:03',
+      poster: '/images/a.jpg',
+    };
+    const screenshot = { src: '/images/a.jpg', alt: 'A' };
+    expect(archiveSchema.safeParse([{ ...item, video }]).success).toBe(true);
+    expect(archiveSchema.safeParse([{ ...item, screenshot }]).success).toBe(true);
+    const both = archiveSchema.safeParse([{ ...item, video, screenshot }]);
+    expect(both.error?.issues[0]?.message).toMatch(/demo or a screenshot/);
+    const onePoint = archiveSchema.safeParse([{ ...item, highlights: ['One.'] }]);
+    expect(onePoint.success).toBe(false);
   });
 
   it('requires exactly one featured project', () => {

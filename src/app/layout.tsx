@@ -1,23 +1,35 @@
 import type { Metadata, Viewport } from 'next';
-import { Chakra_Petch, Geist, Geist_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, DM_Mono, DM_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { profile } from '@/content';
+import { profile, publications } from '@/content';
 import { fillYears } from '@/lib/career';
 import { yearsSince } from '@/lib/dates';
-import { bootScript } from '@/lib/game-store';
+import { previewImage } from '@/lib/preview';
+import { bootScript } from '@/lib/progress';
 import { SITE_URL } from '@/lib/structured-data';
 import './globals.css';
 
-const display = Chakra_Petch({
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-chakra',
+  weight: ['700', '800'],
+  variable: '--font-bricolage',
   display: 'swap',
 });
-const sans = Geist({ subsets: ['latin'], variable: '--font-geist-sans', display: 'swap' });
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' });
+const sans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+const mono = DM_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-dm-mono',
+  display: 'swap',
+});
 
 const title = `${profile.name}, ${profile.title}`;
+const image = previewImage(profile, publications, new Date());
 // Filled at build time; the monthly rebuild keeps it current (see deploy.yml).
 const description = `${fillYears(profile.summary, yearsSince(profile.careerStart))} ${profile.location}, ${profile.availability.toLowerCase()}.`;
 
@@ -33,8 +45,9 @@ export const metadata: Metadata = {
     title,
     description: profile.headline,
     siteName: profile.name,
+    images: [image],
   },
-  twitter: { card: 'summary_large_image', title, description: profile.headline },
+  twitter: { card: 'summary_large_image', title, description: profile.headline, images: [image] },
   robots: { index: true, follow: true },
 };
 
@@ -42,7 +55,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0d1015',
+  themeColor: '#0f3d2e',
   colorScheme: 'dark',
 };
 

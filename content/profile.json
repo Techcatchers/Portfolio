@@ -1,11 +1,10 @@
 {
   "name": "Rishabh Agrawal",
   "title": "Senior Backend & Applied AI Engineer",
-  "titleSuffix": "Full-Stack",
   "location": "Bengaluru, India",
   "availability": "Open to remote",
   "headline": "I build AI agents and the backends they run on.",
-  "summary": "Senior Backend & Applied AI Engineer. {years}+ years shipping Python and TypeScript systems on AWS and GCP.",
+  "summary": "{years}+ years shipping Python and TypeScript systems on AWS and GCP.",
   "careerStart": "2019-07",
   "email": "rishabhBuilds@gmail.com",
   "cvUrl": "https://bit.ly/rishabh-cv-may19",
@@ -33,10 +32,6 @@
   ],
   "skills": [
     {
-      "group": "Languages",
-      "items": ["Python", "TypeScript", "JavaScript", "SQL"]
-    },
-    {
       "group": "AI and LLMs",
       "items": [
         "Multi-agent systems",
@@ -50,8 +45,12 @@
       ]
     },
     {
+      "group": "Languages",
+      "items": ["Python", "TypeScript", "JavaScript", "SQL"]
+    },
+    {
       "group": "Backend",
-      "items": ["Django", "Flask", "Node.js", "Express", "Celery", "Socket.io"]
+      "items": ["Django", "Flask", "Node.js", "Express", "GraphQL", "Celery", "Socket.io"]
     },
     {
       "group": "Data and messaging",
@@ -84,21 +83,32 @@
   "stats": [
     {
       "value": "100M+",
-      "label": "LLM tokens saved by my replay engine"
+      "label": "LLM tokens saved"
     },
     {
       "value": "2M",
-      "label": "requests a day, after a 3× scale-up"
+      "label": "Requests a day"
     },
     {
       "value": "50k+",
-      "label": "reads on my articles"
+      "label": "Reads on my articles"
     }
   ],
-  "equipped": ["Python", "TypeScript", "Google ADK", "Django", "Next.js", "AWS"],
-  "trophies": [
-    "Second-best open-source project, Chingu global voyage 2019",
-    "Warner Bros award for web design and graphics",
-    "HackerRank Gold, 5 stars in Python"
+  "awards": [
+    {
+      "mark": "#2",
+      "title": "Chingu global voyage, 2019",
+      "detail": "Second-best open-source project, for Doodle Live"
+    },
+    {
+      "mark": "SF",
+      "title": "TCS Inframind, 2018",
+      "detail": "Semi-finalist, for the Geeksters Slack bot, built with a team of 2"
+    },
+    {
+      "mark": "5★",
+      "title": "HackerRank Gold",
+      "detail": "5 stars in Python"
+    }
   ]
 }
