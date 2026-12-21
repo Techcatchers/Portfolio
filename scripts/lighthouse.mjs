@@ -3,15 +3,16 @@
  * and desktop presets, saves HTML and JSON reports to reports/lighthouse/, and fails if
  * any category scores below LH_MIN_SCORE (default 100).
  *
- * Each preset runs LH_RUNS times (default 3) and Lighthouse's own median run is scored,
- * the standard Lighthouse CI practice on shared runners, where one noisy run can cost
- * points. The bar stays at 100.
+ * Each preset runs LH_RUNS times (default 3) and each category scores its median across
+ * those runs (lighthouse-scores.mjs), the standard practice on shared runners, where one
+ * noisy run can cost points. The bar stays at 100. The saved report is a run that scored
+ * the median performance.
  *
  * Before those, each preset has one warm-up run, shown but never scored. On a CI runner
  * the first run after start-up measures the runner warming up (Chrome, this server), not
  * the page: Lighthouse clears the browser cache before every run anyway. Over 20 CI runs
  * (2026-11-28 to 2026-12-21) the first mobile run scored 74 to 96 and the next two 99 or
- * 100, so the median was really the worse of two runs and one 99 failed the build.
+ * 100: the cold run took one of the three places, so one 99 could fail the build.
  *
  *   npm run build && npm run lighthouse
  */
@@ -19,7 +20,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import * as chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
-import { computeMedianRun } from 'lighthouse/core/lib/median-run.js';
+import { medianScores, runAtMedian, scoreOf } from './lighthouse-scores.mjs';
 import { startServer } from './serve.mjs';
 
 const MIN_SCORE = Number(process.env.LH_MIN_SCORE ?? 100);
@@ -50,31 +51,27 @@ try {
       for (let run = 0; run < RUNS; run += 1) {
         runs.push(await runLighthouse(url, config));
       }
-      const median = computeMedianRun(runs.map((run) => run.lhr));
-      const chosen = runs.find((run) => run.lhr === median) ?? runs[0];
+      const results = runs.map((run) => run.lhr);
+      const scores = medianScores(results);
+      const chosen = runs[results.indexOf(runAtMedian(results, 'performance', scores))] ?? runs[0];
       const name = `home-${preset}`;
       const [html, json] = chosen.report;
       await writeFile(`${OUT_DIR}/${name}.html`, html);
       await writeFile(`${OUT_DIR}/${name}.json`, json);
 
-      const performance = runs.map(performanceOf);
-      const scores = Object.fromEntries(
-        Object.entries(median.categories).map(([id, category]) => [
-          id,
-          Math.round((category.score ?? 0) * 100),
-        ]),
-      );
       rows.push({
         page,
         preset,
-        'warm-up': performanceOf(warmUp),
-        runs: performance.join(' / '),
+        'warm-up': scoreOf(warmUp.lhr, 'performance'),
+        runs: results.map((lhr) => scoreOf(lhr, 'performance')).join(' / '),
         ...scores,
       });
       for (const id of GATED) {
         if ((scores[id] ?? 0) < MIN_SCORE) {
-          const audits = median.categories[id].auditRefs
-            .map((ref) => median.audits[ref.id])
+          // The audits that cost points, from a run that scored the median.
+          const lhr = runAtMedian(results, id, scores);
+          const audits = lhr.categories[id].auditRefs
+            .map((ref) => lhr.audits[ref.id])
             .filter((audit) => audit.score !== null && audit.score < 1 && isScored(audit))
             .map((audit) => audit.id);
           failures.push(
@@ -97,10 +94,6 @@ async function runLighthouse(url, config) {
   );
   if (!result) throw new Error(`Lighthouse returned nothing for ${url}`);
   return result;
-}
-
-function performanceOf(run) {
-  return Math.round((run.lhr.categories.performance.score ?? 0) * 100);
 }
 
 function isScored(audit) {
