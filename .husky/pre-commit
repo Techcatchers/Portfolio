@@ -1,0 +1,6 @@
+# Personal attachments (the CV, other documents) never reach this public repo.
+npm run check:attachments
+# Staged files only: lint, format, related unit tests, content validation.
+npx lint-staged
+# The whole project must still type-check.
+npm run typecheck

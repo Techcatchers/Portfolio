@@ -1,0 +1,114 @@
+{
+  "name": "Rishabh Agrawal",
+  "title": "Senior Backend & Applied AI Engineer",
+  "location": "Bengaluru, India",
+  "availability": "Open to remote",
+  "headline": "I build AI agents and the backends they run on.",
+  "summary": "{years}+ years shipping Python and TypeScript systems on AWS and GCP.",
+  "careerStart": "2019-07",
+  "email": "rishabhBuilds@gmail.com",
+  "cvUrl": "https://bit.ly/rishabh-cv-may19",
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/techcatchers"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/rishabh-agrawal-48511967/"
+    },
+    {
+      "label": "Medium",
+      "href": "https://medium.com/@codedrishabh"
+    },
+    {
+      "label": "HackerRank",
+      "href": "https://www.hackerrank.com/profile/rishabha_1999"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCJSRPpG5M3CJ3_vCioXUzLg"
+    }
+  ],
+  "skills": [
+    {
+      "group": "AI and LLMs",
+      "items": [
+        "Multi-agent systems",
+        "Computer-use agents",
+        "Google ADK",
+        "LiteLLM",
+        "AWS Bedrock",
+        "RAG",
+        "LLM evaluation",
+        "Arize Phoenix"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": ["Python", "TypeScript", "JavaScript", "SQL"]
+    },
+    {
+      "group": "Backend",
+      "items": ["Django", "Flask", "Node.js", "Express", "GraphQL", "Celery", "Socket.io"]
+    },
+    {
+      "group": "Data and messaging",
+      "items": ["PostgreSQL", "MySQL", "DynamoDB", "Redis", "QuestDB", "Kafka", "RabbitMQ"]
+    },
+    {
+      "group": "Frontend",
+      "items": ["React", "Next.js", "Tailwind CSS", "Web Components", "PWAs", "Nx"]
+    },
+    {
+      "group": "Cloud and DevOps",
+      "items": ["AWS", "GCP", "Docker", "Kubernetes", "GitHub Actions", "OpenTelemetry", "Grafana"]
+    },
+    {
+      "group": "Testing",
+      "items": [
+        "Pytest",
+        "Playwright",
+        "Cypress",
+        "Chrome DevTools Protocol",
+        "Vitest",
+        "Visual regression testing"
+      ]
+    },
+    {
+      "group": "Domains",
+      "items": ["E-commerce", "Digital asset management", "Healthcare", "AI pipelines"]
+    }
+  ],
+  "stats": [
+    {
+      "value": "100M+",
+      "label": "LLM tokens saved"
+    },
+    {
+      "value": "2M",
+      "label": "Requests a day"
+    },
+    {
+      "value": "50k+",
+      "label": "Reads on my articles"
+    }
+  ],
+  "awards": [
+    {
+      "mark": "#2",
+      "title": "Chingu global voyage, 2019",
+      "detail": "Second-best open-source project, for Doodle Live"
+    },
+    {
+      "mark": "SF",
+      "title": "TCS Inframind, 2018",
+      "detail": "Semi-finalist, for the Geeksters Slack bot, built with a team of 2"
+    },
+    {
+      "mark": "5★",
+      "title": "HackerRank Gold",
+      "detail": "5 stars in Python"
+    }
+  ]
+}

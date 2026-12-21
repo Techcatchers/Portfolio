@@ -1,0 +1,1090 @@
+@import 'tailwindcss';
+
+/*
+ * H, the Plain Table (board H on the design canvas): plain words on a card table. Deep
+ * felt green, white cards, and one bright accent, lime, which only ever sits on green
+ * (on white it washes out). Shapes: cards are rounded (14 to 24px), every control is a
+ * pill or a circle. A primary action is filled lime; a secondary one is outlined.
+ * Motion: only transform and opacity, and none at all with prefers-reduced-motion.
+ */
+@theme {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  --color-felt: #0f3d2e;
+  --color-felt-deep: #0b3125;
+  --color-line: #23573f;
+  --color-edge: #3d7a5f;
+  --color-pip: #5b8a73;
+  --color-mist: #d7e8de;
+  --color-card: #ffffff;
+  --color-card-soft: #f1f6f2;
+  --color-card-sage: #e7efe9;
+  --color-rule: #e1e8e3;
+  --color-ink: #17201b;
+  --color-ink-soft: #3b4a41;
+  --color-ink-muted: #4a5a50;
+  --color-link: #0f6b4c;
+  --color-lime: #c4f041;
+  --color-lime-hover: #d6f77a;
+  --color-on-lime: #0f3d2e;
+  --color-epic: #2f9e6f;
+  /* The epic green, deep enough for white text on it (5.3:1). */
+  --color-epic-deep: #1f7a53;
+  --color-rare: #8fb3a1;
+}
+
+/* Touch screens: no hover and a finger for a pointer. Decks there are swiped, not clicked. */
+@custom-variant touch (@media (hover: none) and (pointer: coarse));
+
+@layer base {
+  :root {
+    /* The side gutter, and the sticky header's height (anchors land below it). */
+    --pad: 1rem;
+    --header-h: 60px;
+    background: var(--color-felt);
+    color: #ffffff;
+    color-scheme: dark;
+    scroll-padding-top: calc(var(--header-h) + 12px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  @media (min-width: 640px) {
+    :root {
+      --pad: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --pad: 2.5rem;
+      --header-h: 68px;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-on-lime);
+  }
+
+  /* Lime on green; on white surfaces (.on-card) the ring turns ink, so it always shows. */
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-lime));
+    outline-offset: 3px;
+  }
+  .on-card {
+    --focus: var(--color-ink);
+  }
+
+  /* Controls that need the script; without it the page reads in full without them. */
+  :root:not(.js) .js-only {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* The page column: 1120px of content, with the gutter outside it. */
+  .wrap {
+    width: 100%;
+    max-width: calc(70rem + 2 * var(--pad));
+    margin-inline: auto;
+    padding-left: max(var(--pad), env(safe-area-inset-left));
+    padding-right: max(var(--pad), env(safe-area-inset-right));
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Buttons: pills, at least 48px tall, one line. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-lime {
+    background: var(--color-lime);
+    color: var(--color-on-lime);
+  }
+  .btn-lime:hover {
+    background: var(--color-lime-hover);
+  }
+  .btn-ghost {
+    box-shadow: inset 0 0 0 2px #ffffff;
+    color: #ffffff;
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .btn-white {
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+  .btn-white:hover {
+    background: var(--color-card-sage);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+  .btn-ink:hover {
+    background: #2b3a31;
+  }
+
+  /* Round icon controls, 44px. */
+  .icon-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 2px #ffffff;
+    transition: transform 0.15s ease;
+  }
+  .icon-btn:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+  .icon-btn[aria-disabled='true'] {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+  }
+  .icon-btn-solid {
+    background: #ffffff;
+    color: var(--color-felt);
+    box-shadow: none;
+  }
+  .icon-btn-solid:hover {
+    background: var(--color-card-sage);
+  }
+  .icon-btn-lime {
+    background: var(--color-lime);
+    color: var(--color-on-lime);
+    box-shadow: none;
+  }
+  .icon-btn-lime:hover {
+    background: var(--color-lime-hover);
+  }
+
+  /* A link inside a card: its label, then an arrow out. */
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .card-link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* The header's card mark: a lime card over a white one, with the initials. */
+  .mark {
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 34px;
+  }
+  .mark::before,
+  .mark span {
+    position: absolute;
+    top: 2px;
+    width: 22px;
+    height: 30px;
+    border-radius: 5px;
+  }
+  .mark::before {
+    content: '';
+    right: 0;
+    background: #ffffff;
+    transform: rotate(10deg);
+  }
+  .mark span {
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-lime);
+    color: var(--color-on-lime);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    transform: rotate(-6deg);
+  }
+  @media (min-width: 1024px) {
+    .mark {
+      width: 36px;
+      height: 38px;
+    }
+    .mark::before,
+    .mark span {
+      width: 25px;
+      height: 34px;
+    }
+    .mark span {
+      font-size: 13px;
+    }
+  }
+
+  /* The phone menu: a disclosure, so it opens without the script too. */
+  .menu > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu .when-open,
+  .menu .when-closed {
+    display: contents;
+  }
+  .menu:not([open]) .when-open,
+  .menu[open] .when-closed {
+    display: none;
+  }
+  /* The page dims behind the open menu; a tap on it closes the menu (Menu.tsx). */
+  .menu[open]::before {
+    content: '';
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    background: rgb(4 24 17 / 0.7);
+  }
+  .menu-sheet {
+    position: absolute;
+    /* Just under the header's bottom border. */
+    inset: calc(100% + 1px) 0 auto;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-felt-deep);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 24px 48px rgb(4 24 17 / 0.5);
+  }
+
+  /* Pips for the seen counter. */
+  .pip {
+    width: 9px;
+    height: 13px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1.5px var(--color-pip);
+  }
+  .pip[data-on] {
+    background: var(--color-lime);
+    box-shadow: none;
+  }
+
+  /*
+   * Decks: a row of cards that swipes sideways and snaps. Cards size from the deck, so
+   * part of the next card always shows: it reads as something to swipe.
+   */
+  .deck {
+    --gutter: max(var(--pad), (100% - 70rem) / 2);
+    display: flex;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 6px var(--gutter) 18px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-edge) transparent;
+  }
+  .deck > li {
+    display: flex;
+    flex: 0 0 min(var(--card-w, 340px), calc(100% - 3.5rem));
+    scroll-snap-align: start;
+  }
+  .deck > li > * {
+    flex: 1;
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    .deck {
+      gap: 1rem;
+    }
+  }
+  /* Without the script there are no arrow buttons, so a deck is a grid: nothing to scroll. */
+  :root:not(.js) .deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  /* Project decks become grids once there is room for them. */
+  @media (min-width: 768px) {
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 0.875rem;
+      overflow: visible;
+      scroll-snap-type: none;
+      padding-bottom: 0;
+    }
+    .deck-grid > li {
+      flex: none;
+    }
+  }
+
+  /*
+   * The hero's card stack: on phones one wide card over a lime one; from 1024px a tall
+   * card with my photo, over lime and sage cards fanned out behind it.
+   */
+  .stack {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 30rem;
+    padding: 0 10px 8px 0;
+  }
+  .stack::before,
+  .stack::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 16px;
+  }
+  .stack::before {
+    display: none;
+    background: var(--color-card-sage);
+  }
+  .stack::after {
+    inset: 8px 0 0 10px;
+    background: var(--color-lime);
+    transform: rotate(2.5deg);
+  }
+  .stack-card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 16px;
+    background: var(--color-card);
+    color: var(--color-ink);
+    box-shadow: 0 12px 24px rgb(4 24 17 / 0.4);
+  }
+  .stack-photo {
+    display: block;
+    width: 100px;
+    height: 112px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  @media (min-width: 1024px) {
+    .stack {
+      justify-self: center;
+      width: 350px;
+      max-width: none;
+      height: 450px;
+      padding: 20px 0 0 30px;
+    }
+    .stack::before,
+    .stack::after {
+      inset: auto;
+      width: 280px;
+      height: 400px;
+      border-radius: 18px;
+    }
+    .stack::before {
+      display: block;
+      z-index: -2;
+      left: 70px;
+      top: 30px;
+      transform: rotate(9deg);
+    }
+    .stack::after {
+      left: 50px;
+      top: 24px;
+      transform: rotate(4deg);
+    }
+    .stack-card {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      width: 290px;
+      height: 410px;
+      padding: 14px;
+      border: 3px solid var(--color-lime);
+      border-radius: 18px;
+      box-shadow: 0 24px 48px rgb(4 24 17 / 0.45);
+    }
+    .stack-photo {
+      width: 100%;
+      height: 180px;
+    }
+  }
+
+  /* A link still waiting for its URL (a [PLACEHOLDER]) shows dashed, and does nothing. */
+  [data-placeholder] {
+    cursor: default;
+    text-decoration-style: dashed;
+  }
+  .btn[data-placeholder] {
+    cursor: default;
+    opacity: 0.7;
+    outline: 2px dashed currentColor;
+    outline-offset: -4px;
+  }
+
+  /*
+   * A video that plays on the page: the poster, a flat lime play button (it sits on the
+   * picture, never on white), and YouTube's player once pressed. In the site's colours,
+   * except the Vaultie Trades trailer (.film-vaultie), framed as on the game's invite
+   * page (relay/src/index.js).
+   */
+  .film {
+    --film-ink: var(--color-felt-deep);
+    /* The play button scales with the poster: 76px on a wide one, 44px on a card. */
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--film-ink);
+  }
+  .film-vaultie {
+    --film-ink: #08061e;
+    border: 1.5px solid #4c53b4;
+    box-shadow: 0 12px 32px #08061e8c;
+  }
+  .film iframe,
+  .film .film-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .film .play {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    padding: 0;
+    background: var(--film-ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .film .play[hidden] {
+    display: none;
+  }
+  .film .play img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .film .play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      transparent 55%,
+      color-mix(in srgb, var(--film-ink) 40%, transparent)
+    );
+  }
+  .film .play i {
+    position: relative;
+    z-index: 1;
+    width: clamp(44px, 24cqi, 76px);
+    height: clamp(44px, 24cqi, 76px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-on-lime);
+    background: var(--color-lime);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--film-ink) 60%, transparent);
+    transition:
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s ease;
+  }
+  .film .play svg {
+    position: relative;
+    width: 40%;
+    height: 40%;
+    margin-left: 7%;
+  }
+  .film .play:hover i {
+    background: var(--color-lime-hover);
+    transform: scale(1.06);
+  }
+  .film .play:focus-visible {
+    outline: none;
+  }
+  .film .play:focus-visible i {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  /*
+   * A still of the work on a card without a demo: the demos' frame, with nothing to
+   * press. A hairline keeps a white screenshot from melting into the card.
+   */
+  .shot {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-felt-deep);
+  }
+  .shot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .shot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent);
+    pointer-events: none;
+  }
+
+  /*
+   * The replay story under the paper. Without scroll-driven animations, or with reduced
+   * motion, it is a plain figure: the three steps listed, and the mock in its end state.
+   */
+  .story-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-areas: 'head' 'rail' 'mock' 'steps' 'meters';
+    padding-block: 8px 40px;
+  }
+  .story-head {
+    grid-area: head;
+  }
+  .story-rail {
+    grid-area: rail;
+  }
+  .story-steps {
+    grid-area: steps;
+  }
+  .story-meters {
+    grid-area: meters;
+  }
+  .story-mock {
+    grid-area: mock;
+    justify-self: center;
+  }
+  @media (min-width: 1024px) {
+    .story-grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'head mock' 'rail mock' 'steps mock' 'meters mock';
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: 56px;
+      align-items: start;
+    }
+    .story-mock {
+      align-self: center;
+    }
+  }
+  .story-hint {
+    display: none;
+  }
+  .story-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rail {
+    position: relative;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .rail > i {
+    position: absolute;
+    inset: 0;
+    background: var(--color-lime);
+    transform-origin: left;
+  }
+  .bar {
+    position: relative;
+    flex: 1;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .bar > i {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    transform-origin: left;
+  }
+  .bar > i.half {
+    transform: scaleX(0.4);
+  }
+
+  /* The mock is drawn at 358px; zoom fits it to small phones and enlarges it on desktop. */
+  .mock {
+    position: relative;
+    width: 358px;
+    height: 236px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+  @media (max-width: 389px) {
+    .mock {
+      zoom: 0.9;
+    }
+  }
+  @media (max-width: 359px) {
+    .mock {
+      zoom: 0.8;
+    }
+  }
+  @media (min-width: 1024px) {
+    .mock {
+      zoom: 1.25;
+    }
+  }
+  .field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 10px;
+    overflow: hidden;
+    border: 1.5px solid #c9d6cd;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .mask {
+    position: absolute;
+    inset: 2px;
+    background: #ffffff;
+    transform-origin: right;
+    transform: scaleX(0);
+  }
+  .tick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-epic-deep);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cursor > b {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  }
+  .cursor > span {
+    padding: 4px 6px;
+    border-radius: 6px;
+    font: 500 11px/1 var(--font-mono);
+  }
+  .recorded {
+    display: none;
+  }
+  .stamp {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: var(--color-link);
+    color: #ffffff;
+    font: 500 12px/1 var(--font-mono);
+    transform: rotate(-4deg);
+  }
+}
+
+/* Motion: only where the browser drives it from the scroll, and only if wanted. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Cards deal in as they come into view. */
+    .deal {
+      animation: deal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .story {
+      height: 300svh;
+      view-timeline: --story block;
+    }
+    @media (min-width: 1024px) {
+      .story {
+        height: 260svh;
+      }
+    }
+    .story-stage {
+      position: sticky;
+      top: var(--header-h);
+      display: flex;
+      align-items: center;
+      min-height: calc(100svh - var(--header-h));
+    }
+    .story-hint {
+      display: flex;
+    }
+    .story-steps {
+      display: grid;
+    }
+    .story-steps > li {
+      grid-area: 1 / 1;
+    }
+    @media (max-height: 700px) {
+      .story-hint {
+        display: none;
+      }
+      .story-meters {
+        display: none;
+      }
+    }
+
+    .story .rail > i {
+      animation: grow linear both;
+      animation-timeline: --story;
+      animation-range: contain 0% contain 100%;
+    }
+    .step-1 {
+      animation: cap-out linear both;
+      animation-timeline: --story;
+      animation-range: contain 0% contain 34%;
+    }
+    .step-2 {
+      animation: cap-mid linear both;
+      animation-timeline: --story;
+      animation-range: contain 30% contain 68%;
+    }
+    .step-3 {
+      animation: cap-in linear both;
+      animation-timeline: --story;
+      animation-range: contain 64% contain 100%;
+    }
+    .cursor-ai {
+      animation:
+        show-run linear both,
+        path linear both;
+      animation-timeline: --story, --story;
+      animation-range:
+        contain 0% contain 34%,
+        contain 4% contain 30%;
+    }
+    .cursor-replay {
+      animation:
+        show-replay linear both,
+        path linear both;
+      animation-timeline: --story, --story;
+      animation-range:
+        contain 68% contain 100%,
+        contain 72% contain 84%;
+    }
+    .mask-1,
+    .mask-2 {
+      transform: scaleX(1);
+      animation: unmask linear both;
+      animation-timeline: --story;
+    }
+    .mask-1 {
+      animation-range: contain 9% contain 16%;
+    }
+    .mask-2 {
+      animation-range: contain 17% contain 24%;
+    }
+    .tick {
+      animation: pop linear both;
+      animation-timeline: --story;
+    }
+    .tick-1 {
+      animation-range: contain 74% contain 77%;
+    }
+    .tick-2 {
+      animation-range: contain 78% contain 81%;
+    }
+    .tick-3 {
+      animation-range: contain 82% contain 85%;
+    }
+    .stamp {
+      animation: stamp linear both;
+      animation-timeline: --story;
+      animation-range: contain 86% contain 92%;
+    }
+    .recorded {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      background: var(--color-ink);
+      color: #ffffff;
+      animation: panel linear both;
+      animation-timeline: --story;
+      animation-range: contain 32% contain 68%;
+    }
+    .recorded li {
+      animation: row-in linear both;
+      animation-timeline: --story;
+    }
+    .recorded li:nth-child(1) {
+      animation-range: contain 38% contain 42%;
+    }
+    .recorded li:nth-child(2) {
+      animation-range: contain 42% contain 46%;
+    }
+    .recorded li:nth-child(3) {
+      animation-range: contain 46% contain 50%;
+    }
+    .recorded li:nth-child(4) {
+      animation-range: contain 50% contain 54%;
+    }
+    .meter-first {
+      animation: grow linear both;
+      animation-timeline: --story;
+      animation-range: contain 4% contain 30%;
+    }
+    .meter-replay {
+      animation: fade-up linear both;
+      animation-timeline: --story;
+      animation-range: contain 68% contain 72%;
+    }
+    .bar > i.half {
+      animation: grow-half linear both;
+      animation-timeline: --story;
+      animation-range: contain 72% contain 84%;
+    }
+  }
+}
+
+/*
+ * Cards slide onto the table as they come into view. Movement only, no fade: a card's
+ * text keeps its full contrast at every scroll position, even half in view.
+ */
+@keyframes deal {
+  from {
+    transform: translateY(28px) rotate(-1.5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes grow-half {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.4);
+  }
+}
+@keyframes unmask {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+@keyframes cap-out {
+  0%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes cap-mid {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  18%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes cap-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  20%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes show-run {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes show-replay {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes path {
+  0% {
+    transform: translate(250px, 6px);
+  }
+  30% {
+    transform: translate(150px, 52px);
+  }
+  60% {
+    transform: translate(150px, 96px);
+  }
+  100% {
+    transform: translate(236px, 141px);
+  }
+}
+@keyframes panel {
+  0% {
+    transform: translateX(105%);
+  }
+  16%,
+  84% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(105%);
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

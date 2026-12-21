@@ -1,0 +1,80 @@
+import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, DM_Mono, DM_Sans } from 'next/font/google';
+import type { ReactNode } from 'react';
+import { Analytics } from '@/components/Analytics';
+import { profile, publications } from '@/content';
+import { fillYears } from '@/lib/career';
+import { yearsSince } from '@/lib/dates';
+import { previewImage } from '@/lib/preview';
+import { bootScript } from '@/lib/progress';
+import { SITE_URL } from '@/lib/structured-data';
+import './globals.css';
+
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  variable: '--font-bricolage',
+  display: 'swap',
+});
+const sans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+const mono = DM_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-dm-mono',
+  display: 'swap',
+});
+
+const title = `${profile.name}, ${profile.title}`;
+const image = previewImage(profile, publications, new Date());
+// Filled at build time; the monthly rebuild keeps it current (see deploy.yml).
+const description = `${fillYears(profile.summary, yearsSince(profile.careerStart))} ${profile.location}, ${profile.availability.toLowerCase()}.`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${profile.name}` },
+  description,
+  alternates: { canonical: './' },
+  authors: [{ name: profile.name, url: SITE_URL }],
+  openGraph: {
+    type: 'profile',
+    url: SITE_URL,
+    title,
+    description: profile.headline,
+    siteName: profile.name,
+    images: [image],
+  },
+  twitter: { card: 'summary_large_image', title, description: profile.headline, images: [image] },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0f3d2e',
+  colorScheme: 'dark',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html
+      lang="en"
+      // The boot script adds `js` to <html> before React hydrates.
+      suppressHydrationWarning
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript() }} />
+      </head>
+      <body className="antialiased">
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  );
+}
