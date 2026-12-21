@@ -63,7 +63,7 @@ export function gameJsonLd(project: Project) {
     playMode: project.game.playModes,
     applicationCategory: 'GameApplication',
     ...(onPlatforms.length > 0 && { gamePlatform: onPlatforms, operatingSystem: onPlatforms }),
-    // Google needs a video's upload date, so the trailer is described only once we have it.
+    // Google needs a video's upload time, so the trailer is described only once we have it.
     ...(video?.uploaded && {
       trailer: {
         '@type': 'VideoObject',
