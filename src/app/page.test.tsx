@@ -208,7 +208,7 @@ describe('home page', () => {
         .map((point) => point.textContent);
       expect(points).toEqual(item.highlights);
     }
-    const bot = within(list).getByText('Geeksters Slack bot').closest('article');
+    const bot = within(list).getByText('Geeksters Slack AI bot').closest('article');
     expect(within(bot as HTMLElement).getByText('TCS Inframind 2018')).toBeInTheDocument();
   });
 
@@ -301,9 +301,11 @@ describe('home page', () => {
     for (const paragraph of paragraphs) expect(contact?.contains(paragraph)).toBe(false);
   });
 
-  it('publishes a schema.org Person for search engines and agents', () => {
+  it('publishes a ProfilePage about me, and my game, for search engines and agents', () => {
     const json = document.querySelector('script[type="application/ld+json"]')?.textContent;
-    expect(JSON.parse(json ?? '{}')).toMatchObject({ '@type': 'Person', name: 'Rishabh Agrawal' });
+    const graph = (JSON.parse(json ?? '{}') as { '@graph': { '@type': string }[] })['@graph'];
+    expect(graph.map((node) => node['@type'])).toEqual(['ProfilePage', 'Person', 'VideoGame']);
+    expect(graph[1]).toMatchObject({ name: 'Rishabh Agrawal' });
   });
 });
 

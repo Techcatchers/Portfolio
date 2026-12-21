@@ -101,6 +101,8 @@ export const videoSchema = z.object({
   title: nonEmpty,
   duration: z.string().regex(/^\d{1,2}:\d{2}$/, 'Use m:ss'),
   poster: assetPath,
+  /** The upload date YouTube shows, for the structured data. Never a guess. */
+  uploaded: isoDate.optional(),
 });
 
 export const projectSchema = z.object({
@@ -114,6 +116,13 @@ export const projectSchema = z.object({
   featured: z.boolean(),
   npmPackages: z.array(z.string().regex(/^@?[a-z0-9-]+(?:\/[a-z0-9-]+)?$/)).optional(),
   video: videoSchema.optional(),
+  /** A game: described to search engines as a schema.org VideoGame. */
+  game: z
+    .object({
+      genre: nonEmpty,
+      playModes: z.array(z.enum(['SinglePlayer', 'MultiPlayer', 'CoOp'])).min(1),
+    })
+    .optional(),
   timeline: z
     .array(z.object({ when: nonEmpty, what: nonEmpty }))
     .min(2)

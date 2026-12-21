@@ -137,9 +137,23 @@ test.describe('the page', () => {
     expect(png.length).toBeLessThan(300 * 1024);
   });
 
+  test('keeps the Google Search Console ownership tag', async ({ page }) => {
+    await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
+      'content',
+      'leof_WATOXjm723WFSvuBA4Kl6i2A2VLwBbG0i8E9y0',
+    );
+  });
+
   test('publishes structured data for search engines and agents', async ({ page }) => {
     const json = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(JSON.parse(json ?? '{}')).toMatchObject({ '@type': 'Person', name: 'Rishabh Agrawal' });
+    expect(JSON.parse(json ?? '{}')).toMatchObject({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'ProfilePage', mainEntity: { '@id': expect.stringContaining('#person') } },
+        { '@type': 'Person', name: 'Rishabh Agrawal' },
+        { '@type': 'VideoGame', name: 'Vaultie Trades: Card Tycoon' },
+      ],
+    });
   });
 
   test('serves the photos as WebP sized for the screen, and never the JPEG as well', async ({

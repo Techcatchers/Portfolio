@@ -92,7 +92,7 @@ describe('editorial rules', () => {
 
   it('list TCS Inframind 2018 as a semi-final, as the Geeksters README has it', () => {
     const inframind = content.profile.awards.find((award) => /Inframind/.test(award.title));
-    expect(inframind?.detail).toMatch(/^Semi-finalist, for the Geeksters Slack bot/);
+    expect(inframind?.detail).toMatch(/^Semi-finalist, for the Geeksters Slack AI bot/);
     expect(inframind?.detail).toMatch(/team of 2/);
   });
 

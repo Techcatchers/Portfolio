@@ -47,9 +47,9 @@
   },
   {
     "id": "geeksters",
-    "name": "Geeksters Slack bot",
+    "name": "Geeksters Slack AI bot",
     "year": 2018,
-    "summary": "Built with a team of 2 for the TCS Inframind 2018 contest: a Slack bot for productivity at work.",
+    "summary": "Built with a team of 2 for the TCS Inframind 2018 contest: an AI Slack bot for productivity at work.",
     "highlights": [
       "Tasks, to-dos, and birthday and anniversary reminders on the date you set.",
       "Live football scores, breaking news, health tips and song lyrics, right in Slack."
