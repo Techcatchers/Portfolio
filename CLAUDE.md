@@ -4,7 +4,7 @@ The brief for AI agents working in this repository. People can read it too: it i
 
 ## What this is
 
-Rishabh Agrawal's portfolio: a statically exported Next.js site, served by GitHub Pages at `https://techcatchers.github.io/Portfolio/` (base path `/Portfolio`). The design is H, **the Plain Table**: plain words on a card table. It must keep working with JavaScript off.
+Rishabh Agrawal's portfolio: a statically exported Next.js site, served by GitHub Pages at `https://techcatchers.github.io/`: this repo is the owner's GitHub user site, so the site sits at the root, with no base path (the owner's call, 2026-12-21). Until then it lived at `/Portfolio/`; `public/Portfolio/index.html` forwards that address, section links included, so old links on the CV, LinkedIn and Google keep working. Never remove it. The design is H, **the Plain Table**: plain words on a card table. It must keep working with JavaScript off.
 
 ## Commands
 
@@ -29,6 +29,7 @@ Rishabh Agrawal's portfolio: a statically exported Next.js site, served by GitHu
 - `src/content/schema.ts`: Zod schemas. Content is validated at import, so a mistake fails the build and the tests.
 - `src/lib/`: pure functions (dates, placeholders, structured data), each with a test beside it.
 - `src/components/site/`: the page's sections, server components unless they need the browser (`'use client'`: the menu, the deck arrows, the seen counter). `src/components/` holds the shared pieces; `SmartLink` is the only way to render a content link.
+- `src/app/icon-*.png/`, `src/app/apple-touch-icon.png/`: the site's icons, the header's card mark drawn at build time by `src/app/card-mark.tsx` from the same colours and font (sizes in `src/lib/icons.ts`). Never replace them with hand-made files.
 - `src/app/og.png/route.tsx`: the link-preview image (LinkedIn, WhatsApp, X), drawn at build time from the content with the site's colours (`src/lib/brand.ts`, tested against `@theme`) and fonts. Never replace it with a hand-made image: it would go stale.
 - `scripts/`: the content check, the attachment check, the WebP copies of the photos (`src/lib/images.ts` lists their widths), the static server (mirrors GitHub Pages) and the Lighthouse gate.
 - `legacy/`: the old site, kept until launch. Don't edit it.
@@ -71,7 +72,7 @@ Code:
 - Decks (rows of cards that swipe sideways) always show part of the next card, so they read as something to swipe: Experience and Earlier projects at every width, More projects below 768px (a grid from 768px). Arrow buttons move a deck one card at a time and turn inactive (`aria-disabled`, still focusable) at its ends; touch screens don't show them, as there the deck is swiped (the owner's call, 2026-12-21). Without JavaScript a deck lays out as a grid.
 - Scroll effects are CSS scroll-driven animations (`animation-timeline`), never scroll listeners, inside `@supports` and `prefers-reduced-motion: no-preference`. Without them the page shows the finished state. Nothing inside a sideways deck animates on vertical scroll.
 - Responsive from 320px to 1920px: no sideways scroll, no overlapping controls, a one-row header, the replay story's pinned stage fits under the header, and the footer's profile logos stay on one row (the owner's call, 2026-12-21), each at least 44px. An e2e test checks all of this at six widths.
-- Search: `layout.tsx` carries the Google Search Console ownership tag (never remove it), and the page publishes one JSON-LD graph (`siteJsonLd`): a `ProfilePage` about the `Person`, and a `VideoGame` for each project with `game` details. Dates in it come from the publisher (a video's `uploaded` is the upload time YouTube records, with its timezone), never a guess.
+- Search: `layout.tsx` carries the Google Search Console ownership tag (never remove it), `robots.txt` and `sitemap.xml` are at the host root where crawlers read them, the 192px icon is the one Google shows in its results, and the page publishes one JSON-LD graph (`siteJsonLd`): a `ProfilePage` about the `Person`, and a `VideoGame` for each project with `game` details. Dates in it come from the publisher (a video's `uploaded` is the upload time YouTube records, with its timezone), never a guess.
 - Analytics: Cloudflare Web Analytics (the owner's call, 2026-12-21; site `techcatchers.github.io` in the owner's Cloudflare account). It sets no cookies, so no consent banner. `src/lib/analytics.ts` adds Cloudflare's beacon only on the live host, after the page is interactive, so local runs, CI, Lighthouse and previews never count and never load it.
 - Icons come from libraries, never drawn by hand: brand logos from `simple-icons`, LinkedIn and interface icons from Phosphor (`@phosphor-icons/react/dist/ssr`).
 

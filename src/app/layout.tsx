@@ -5,6 +5,7 @@ import { Analytics } from '@/components/Analytics';
 import { profile, publications } from '@/content';
 import { fillYears } from '@/lib/career';
 import { yearsSince } from '@/lib/dates';
+import { siteIcons } from '@/lib/icons';
 import { previewImage } from '@/lib/preview';
 import { bootScript } from '@/lib/progress';
 import { SITE_URL } from '@/lib/structured-data';
@@ -50,6 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title, description: profile.headline, images: [image] },
   robots: { index: true, follow: true },
+  icons: siteIcons(),
   // Google Search Console ownership, for the URL-prefix property of SITE_URL (2026-12-21).
   // Keep it: without the tag, Google stops treating the site as verified.
   verification: { google: 'leof_WATOXjm723WFSvuBA4Kl6i2A2VLwBbG0i8E9y0' },

@@ -125,16 +125,50 @@ test.describe('the page', () => {
   test('gives link previews a 1200×630 PNG with alt text', async ({ page }) => {
     const og = page.locator('meta[property="og:image"]');
     const url = new URL((await og.getAttribute('content')) ?? '');
-    expect(url.origin + url.pathname).toBe('https://techcatchers.github.io/Portfolio/og.png');
+    expect(url.origin + url.pathname).toBe('https://techcatchers.github.io/og.png');
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', url.href);
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /.+/);
     // Served here as it will be on GitHub Pages: a real PNG, by its extension.
-    const image = await page.request.get(`.${url.pathname.replace('/Portfolio', '')}`);
+    const image = await page.request.get(url.pathname);
     expect(image.status()).toBe(200);
     expect(image.headers()['content-type']).toBe('image/png');
     const png = await image.body();
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     expect(png.length).toBeLessThan(300 * 1024);
+  });
+
+  test('shows the card mark as its icon, in a tab, on Google and on an iPhone', async ({
+    page,
+  }) => {
+    const links = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]');
+    const icons = await links.evaluateAll((all) =>
+      all.map((link) => [
+        link.getAttribute('rel'),
+        link.getAttribute('href'),
+        link.getAttribute('sizes'),
+      ]),
+    );
+    expect(icons).toEqual([
+      ['icon', '/icon-16.png', '16x16'],
+      ['icon', '/icon-32.png', '32x32'],
+      ['icon', '/icon-192.png', '192x192'],
+      ['apple-touch-icon', '/apple-touch-icon.png', '180x180'],
+    ]);
+    for (const [, href, sizes] of icons) {
+      // Served as GitHub Pages will: a real PNG, by its extension, at its size.
+      const image = await page.request.get(href ?? '');
+      expect(image.status()).toBe(200);
+      expect(image.headers()['content-type']).toBe('image/png');
+      const png = await image.body();
+      const side = Number(sizes?.split('x')[0]);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([side, side]);
+    }
+  });
+
+  test('forwards the old /Portfolio/ address to the same section here', async ({ page }) => {
+    await page.goto('/Portfolio/#projects');
+    await expect(page).toHaveURL(/\/#projects$/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('keeps the Google Search Console ownership tag', async ({ page }) => {
