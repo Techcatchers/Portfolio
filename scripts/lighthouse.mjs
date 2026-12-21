@@ -7,6 +7,12 @@
  * the standard Lighthouse CI practice on shared runners, where one noisy run can cost
  * points. The bar stays at 100.
  *
+ * Before those, each preset has one warm-up run, shown but never scored. On a CI runner
+ * the first run after start-up measures the runner warming up (Chrome, this server), not
+ * the page: Lighthouse clears the browser cache before every run anyway. Over 20 CI runs
+ * (2026-11-28 to 2026-12-21) the first mobile run scored 74 to 96 and the next two 99 or
+ * 100, so the median was really the worse of two runs and one 99 failed the build.
+ *
  *   npm run build && npm run lighthouse
  */
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -39,15 +45,10 @@ try {
   for (const page of PAGES) {
     for (const [preset, config] of Object.entries(PRESETS)) {
       const url = `http://localhost:${port}${BASE}${page}`;
+      const warmUp = await runLighthouse(url, config);
       const runs = [];
       for (let run = 0; run < RUNS; run += 1) {
-        const result = await lighthouse(
-          url,
-          { port: chrome.port, output: ['html', 'json'], logLevel: 'error' },
-          config,
-        );
-        if (!result) throw new Error(`Lighthouse returned nothing for ${url}`);
-        runs.push(result);
+        runs.push(await runLighthouse(url, config));
       }
       const median = computeMedianRun(runs.map((run) => run.lhr));
       const chosen = runs.find((run) => run.lhr === median) ?? runs[0];
@@ -56,16 +57,20 @@ try {
       await writeFile(`${OUT_DIR}/${name}.html`, html);
       await writeFile(`${OUT_DIR}/${name}.json`, json);
 
-      const performance = runs.map((run) =>
-        Math.round((run.lhr.categories.performance.score ?? 0) * 100),
-      );
+      const performance = runs.map(performanceOf);
       const scores = Object.fromEntries(
         Object.entries(median.categories).map(([id, category]) => [
           id,
           Math.round((category.score ?? 0) * 100),
         ]),
       );
-      rows.push({ page, preset, runs: performance.join(' / '), ...scores });
+      rows.push({
+        page,
+        preset,
+        'warm-up': performanceOf(warmUp),
+        runs: performance.join(' / '),
+        ...scores,
+      });
       for (const id of GATED) {
         if ((scores[id] ?? 0) < MIN_SCORE) {
           const audits = median.categories[id].auditRefs
@@ -84,12 +89,26 @@ try {
   server.close();
 }
 
+async function runLighthouse(url, config) {
+  const result = await lighthouse(
+    url,
+    { port: chrome.port, output: ['html', 'json'], logLevel: 'error' },
+    config,
+  );
+  if (!result) throw new Error(`Lighthouse returned nothing for ${url}`);
+  return result;
+}
+
+function performanceOf(run) {
+  return Math.round((run.lhr.categories.performance.score ?? 0) * 100);
+}
+
 function isScored(audit) {
   return audit.scoreDisplayMode !== 'informative' && audit.scoreDisplayMode !== 'notApplicable';
 }
 
 console.table(rows);
-console.log(`Reports (median of ${String(RUNS)} runs): ${OUT_DIR}/`);
+console.log(`Reports (median of ${String(RUNS)} runs, after a warm-up run): ${OUT_DIR}/`);
 if (failures.length > 0) {
   console.error(`\nBelow ${MIN_SCORE}:\n  ${failures.join('\n  ')}`);
   process.exit(1);

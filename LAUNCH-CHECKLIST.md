@@ -104,7 +104,8 @@ Failing audits today, all of which the rebuild must clear:
 - [x] Metadata API: title template, description, canonical, `metadataBase`, Open Graph and Twitter, theme colour.
 - [x] Link-preview image: `out/og.png` (1200×630, under 300 KiB for WhatsApp), drawn at build time from the content by `src/app/og.png/route.tsx`; its URL carries a content hash so platforms refetch it when it changes. After launch, check it once in LinkedIn's Post Inspector and on X.
 - [ ] Web app `manifest` (optional).
-- [ ] Search Console for the root address `https://techcatchers.github.io/`: verify, submit `sitemap.xml`, request indexing.
+- [x] Search Console for the root address `https://techcatchers.github.io/` (2026-12-21): verified automatically by the same tag, root `sitemap.xml` submitted, indexing requested for `/` and the old `/Portfolio/`. The Rich Results Test on the root finds a valid Profile page and Video. The old `/Portfolio/sitemap.xml` entry stays listed and is harmless.
+- [ ] Bing Webmaster Tools (also feeds DuckDuckGo, Yahoo and ChatGPT search): import the site from Search Console.
 - [x] `robots.ts` and `sitemap.ts`, both written into the static export.
 - [x] JSON-LD (done, tested, 2026-12-21): one graph of a `ProfilePage` whose main entity is the `Person`, and a `VideoGame` for Vaultie Trades with its trailer. Still to do: `ScholarlyArticle` for the paper once `[ARXIV_URL]` exists.
 - [x] Google Search Console (2026-12-21): URL-prefix property for `https://techcatchers.github.io/Portfolio/` on the owner's personal Google account, verified by the meta tag in `layout.tsx` (keep it). `sitemap.xml` submitted and indexing requested the same day. Google never reads `/Portfolio/robots.txt` (robots files live at the host root), so Search Console is how it finds the sitemap. Google's Rich Results Test finds a valid Profile page and a valid Video.
