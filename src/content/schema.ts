@@ -172,7 +172,7 @@ export const publicationsSchema = z
       subtitle: nonEmpty.optional(),
       /** What a reader can rely on today, such as "Under review, 2026". */
       status: nonEmpty,
-      /** The venue's name once accepted; hidden while it is a placeholder. */
+      /** The venue's name, added once the company decides where it goes (left out for now). */
       venue: nonEmpty.optional(),
       credit: z.enum(['solo', 'team']),
       /** Up to three headline numbers from the paper. */

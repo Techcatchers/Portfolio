@@ -33,4 +33,4 @@ if (launch && blockers.length > 0) {
   console.error('\nLaunch blocked: fill every placeholder above that the page shows.');
   process.exit(1);
 }
-if (launch) console.log('Ready to launch: the page hides the rest until they are filled.');
+if (launch) console.log('Ready to launch: the page hides each one above until it is filled.');

@@ -7,9 +7,9 @@
 
 /**
  * Keys the page leaves out until they're filled, so the site went live without them
- * (the owner's call, 2026-12-21): the paper's arXiv link and venue arrive later.
+ * (the owner's call, 2026-12-21): the paper's arXiv link arrives later.
  */
-export const HIDDEN_UNTIL_FILLED: ReadonlySet<string> = new Set(['ARXIV_URL', 'PAPER_VENUE']);
+export const HIDDEN_UNTIL_FILLED: ReadonlySet<string> = new Set(['ARXIV_URL']);
 
 const PLACEHOLDER_EXACT = /^\[([A-Z][A-Z0-9_]*)\]$/;
 const PLACEHOLDER_ANYWHERE = /\[([A-Z][A-Z0-9_]*)\]/g;

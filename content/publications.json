@@ -4,7 +4,6 @@
     "title": "A Deterministic Replay Engine for LLM-Generated Web Tests",
     "subtitle": "Zero Regression at Automated-Test Speed",
     "status": "Under review, 2026",
-    "venue": "[PAPER_VENUE]",
     "credit": "solo",
     "summary": "The replay engine behind AuxoAI's multi-agent test suite. It replays the first AI run with no model in the loop, so a replay costs zero LLM tokens and keeps zero regressions.",
     "facts": [

@@ -91,7 +91,7 @@ describe('home page', () => {
     expect(header.getByRole('link', { name: profile.name })).toHaveAttribute('href', '#top');
   });
 
-  it('leads with the paper, with its venue and arXiv link hidden until known', () => {
+  it('leads with the paper, with no venue yet and its arXiv link hidden until known', () => {
     const research = region('Research');
     expect(
       research.getByRole('heading', { level: 3, name: /Deterministic Replay/ }),

@@ -5,7 +5,7 @@ import { ReplayStory } from './ReplayStory';
 
 /**
  * The paper, straight after the hero: my headline work, so a reader meets it first.
- * The venue shows only once its placeholder is filled. Under the card, a scroll story
+ * The venue shows once it's in the content, and the arXiv link once its placeholder is filled. Under the card, a scroll story
  * shows how the engine works.
  */
 export function Research({ papers, intro }: { papers: readonly Publication[]; intro: string }) {
@@ -37,7 +37,7 @@ export function Research({ papers, intro }: { papers: readonly Publication[]; in
                   </h3>
                   {paper.subtitle && <p className="font-semibold text-link">{paper.subtitle}</p>}
                   <p className="text-[15px] text-ink-soft">{paper.summary}</p>
-                  {/* Like the venue, a link shows once its placeholder is filled. */}
+                  {/* A link shows once its placeholder is filled. */}
                   {paper.links.some((link) => !isPlaceholder(link.href)) && (
                     <div className="mt-1.5 flex flex-wrap gap-3">
                       {paper.links
