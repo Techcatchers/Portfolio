@@ -5,6 +5,18 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # The holds listed in CLAUDE.md: each major is blocked by a peer dependency.
+    # Remove a rule (and the hold) once its blocker supports the new version.
+    ignore:
+      # typescript-eslint, bundled by eslint-config-next, supports TypeScript below 6.1.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
+      # eslint-config-next's react, import and jsx-a11y plugins support ESLint up to 9.
+      - dependency-name: eslint
+        versions: ['>=10.0.0']
+      # @types/node follows the Node runtime in .nvmrc (26): move them together.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
     groups:
       tooling:
         dependency-type: development

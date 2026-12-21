@@ -58,7 +58,8 @@ Code:
 - Pin every dependency to an exact version, and use the latest stable release (the owner's call, 2026-11-28). Hold one back only when a peer dependency blocks it, and list it here:
   - `typescript` 6.0.x, not 7: typescript-eslint supports TypeScript below 6.1.
   - `eslint` 9.x, not 10: eslint-config-next's bundled react, import and jsx-a11y plugins support ESLint up to 9.
-  - `@types/node` 24.x, not 26: it matches the Node 24 runtime (`.nvmrc`).
+    Each hold is also an `ignore` in `.github/dependabot.yml`, so Dependabot doesn't open pull requests that can't pass. Lift both together when the blocker supports the new major.
+- Node is the latest LTS, 26 (the owner's call, 2026-12-21): `.nvmrc`, `engines` and `@types/node` move together. CI and the deploy read `.nvmrc`.
 - Check `npm outdated` before starting new work; it should list only the holds above.
 - New logic gets a unit test; new UI gets an e2e or axe check when it changes what people see.
 - Animate only `transform` and `opacity`, and honour `prefers-reduced-motion`.
