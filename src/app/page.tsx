@@ -19,7 +19,7 @@ import {
   writing,
 } from '@/content';
 import { monthKey } from '@/lib/career';
-import { personJsonLd, serializeJsonLd } from '@/lib/structured-data';
+import { serializeJsonLd, siteJsonLd } from '@/lib/structured-data';
 
 /** The Plain Table: plain words on a card table. Every section reads without JavaScript. */
 export default function HomePage() {
@@ -38,7 +38,9 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         // Escaped by serializeJsonLd, so content can't break out of the tag.
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd(profile)) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(siteJsonLd({ profile, roles: experience, projects })),
+        }}
       />
       <a
         href="#main"

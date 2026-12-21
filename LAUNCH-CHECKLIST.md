@@ -104,7 +104,8 @@ Failing audits today, all of which the rebuild must clear:
 - [x] Link-preview image: `out/og.png` (1200×630, under 300 KiB for WhatsApp), drawn at build time from the content by `src/app/og.png/route.tsx`; its URL carries a content hash so platforms refetch it when it changes. After launch, check it once in LinkedIn's Post Inspector and on X.
 - [ ] Web app `manifest` (optional).
 - [x] `robots.ts` and `sitemap.ts`, both written into the static export.
-- [ ] JSON-LD: `Person` (done, tested). Still to do: `VideoGame` for Vaultie Trades, and `ScholarlyArticle` for the paper once `[ARXIV_URL]` exists.
+- [x] JSON-LD (done, tested, 2026-12-21): one graph of a `ProfilePage` whose main entity is the `Person`, and a `VideoGame` for Vaultie Trades with its trailer. Still to do: `ScholarlyArticle` for the paper once `[ARXIV_URL]` exists.
+- [ ] Google Search Console (2026-12-21): URL-prefix property for `https://techcatchers.github.io/Portfolio/` on the owner's personal Google account, verified by the meta tag in `layout.tsx` (keep it). Submit `sitemap.xml` there. Google never reads `/Portfolio/robots.txt` (robots files live at the host root), so Search Console is how it finds the sitemap.
 - [x] Accessibility: axe (WCAG 2.2 AA) passes on desktop and mobile; one `h1`, ordered headings, a skip link, visible focus, keyboard tabs for the quest rail, and every text colour at AA or better on its surface (lowest 4.5:1, disabled buttons only).
 - [x] Best practices: HTTPS-only assets, no console errors, no inline event handlers. The CV link moved to `https://bit.ly/...` (same link, over HTTPS).
 - [ ] Hosting check: GitHub Pages sets a 10-minute cache and you can't change its headers. Lighthouse reports this as an insight. If it ever blocks a 100, Cloudflare Pages (free) lets us set long-lived cache headers.

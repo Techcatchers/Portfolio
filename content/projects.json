@@ -15,7 +15,12 @@
       "youtubeId": "QDVE9UOqQV4",
       "title": "Vaultie Trades: Card Tycoon trailer",
       "duration": "1:00",
-      "poster": "/images/vaultie-trailer.jpg"
+      "poster": "/images/vaultie-trailer.jpg",
+      "uploaded": "2026-11-09"
+    },
+    "game": {
+      "genre": "Card game",
+      "playModes": ["SinglePlayer", "MultiPlayer"]
     },
     "timeline": [
       {
