@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, DM_Mono, DM_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { Analytics } from '@/components/Analytics';
 import { profile, publications } from '@/content';
 import { fillYears } from '@/lib/career';
 import { yearsSince } from '@/lib/dates';
@@ -70,7 +71,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript() }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

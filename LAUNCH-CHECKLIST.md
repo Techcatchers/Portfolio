@@ -19,7 +19,7 @@ The launch gate, `npm run check:launch`, fails while any placeholder key the pag
 | `[DIETPIXELS_WP_URL]`       | Dietpixels SDKs card, optional        | The WordPress plugin (same)                                                                                                        | Optional                                                 |
 | `[DIETPIXELS_SITE_URL]`     | Dietpixels experience entry, optional | The public product site, if it is still live                                                                                       | Optional                                                 |
 | `[CUSTOM_DOMAIN]`           | Site config                           | Only if you move off `techcatchers.github.io/Portfolio`                                                                            | Not now: staying on GitHub Pages (decided 2026-11-28)    |
-| `[ANALYTICS_ID]`            | Site config                           | Only if you want analytics (Plausible, GA4 or Cloudflare)                                                                          | Decide                                                   |
+| ~~`[ANALYTICS_ID]`~~        | Site config                           | Filled 2026-12-21: Cloudflare Web Analytics for `techcatchers.github.io`, token in `src/lib/analytics.ts`, live site only          | Done                                                     |
 
 ## Links confirmed working (checked 2026-11-28)
 

@@ -447,6 +447,19 @@ test.describe('every screen size', () => {
   }
 });
 
+test.describe('analytics', () => {
+  test('sends nothing to Cloudflare from anywhere but the live site', async ({ page }) => {
+    const beacons: string[] = [];
+    page.on('request', (request) => {
+      if (/cloudflareinsights/.test(request.url())) beacons.push(request.url());
+    });
+    await page.goto('./');
+    await page.waitForLoadState('networkidle');
+    expect(beacons).toEqual([]);
+    await expect(page.locator('script[data-cf-beacon]')).toHaveCount(0);
+  });
+});
+
 test.describe('Vaultie Trades trailer', () => {
   test('loads nothing from YouTube until play, then plays on the page', async ({ page }) => {
     const youtube: string[] = [];
