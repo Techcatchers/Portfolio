@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '/Portfolio';
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /** End-to-end tests run against the built static export, served like GitHub Pages. */
 export default defineConfig({

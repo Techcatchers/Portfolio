@@ -1,10 +1,12 @@
 import type { NextConfig } from 'next';
 
 /**
- * Static export for GitHub Pages at https://techcatchers.github.io/Portfolio/.
- * Set NEXT_PUBLIC_BASE_PATH="" when the site moves to a custom domain.
+ * Static export for GitHub Pages at https://techcatchers.github.io/, the owner's user
+ * site (the repo is techcatchers.github.io), so at the root. It was under /Portfolio/
+ * until 2026-12-21; public/Portfolio/index.html forwards the old address.
+ * NEXT_PUBLIC_BASE_PATH serves it under a sub-path instead, if it ever needs one.
  */
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/Portfolio';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 const nextConfig: NextConfig = {
   output: 'export',

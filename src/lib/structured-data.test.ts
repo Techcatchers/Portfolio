@@ -23,7 +23,7 @@ describe('personJsonLd', () => {
       url: SITE_URL,
       worksFor: { '@type': 'Organization', name: 'AuxoAI' },
     });
-    expect(data.image).toBe('https://techcatchers.github.io/Portfolio/images/rishabh.jpg');
+    expect(data.image).toBe('https://techcatchers.github.io/images/rishabh.jpg');
     expect(data.sameAs).toContain('https://github.com/techcatchers');
     expect(data.knowsAbout).toContain('Python');
   });

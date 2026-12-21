@@ -1,5 +1,5 @@
 /**
- * Serves the static export in out/ the way GitHub Pages does: under /Portfolio/, with
+ * Serves the static export in out/ the way GitHub Pages does: at the root, with
  * folder URLs resolving to index.html, compression, and 404.html. Used by `npm start`,
  * the Playwright tests and the Lighthouse audit.
  *
@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const ROOT = resolve('out');
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '/Portfolio';
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',

@@ -59,10 +59,7 @@ describe('VideoFacade', () => {
     expect(
       screen.getByRole('link', { name: 'Play Vaultie Trades: Card Tycoon trailer' }),
     ).toHaveAttribute('href', 'https://youtu.be/QDVE9UOqQV4');
-    expect(container.querySelector('img')).toHaveAttribute(
-      'src',
-      '/Portfolio/images/vaultie-trailer.jpg',
-    );
+    expect(container.querySelector('img')).toHaveAttribute('src', '/images/vaultie-trailer.jpg');
     expect(apiScript()).toBeNull();
     expect(container.querySelector('iframe')).toBeNull();
   });

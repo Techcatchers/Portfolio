@@ -1,10 +1,10 @@
 # Rishabh Agrawal: portfolio
 
-[![CI](https://github.com/Techcatchers/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Techcatchers/Portfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/Techcatchers/techcatchers.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/Techcatchers/techcatchers.github.io/actions/workflows/ci.yml)
 
 Senior Backend & Applied AI Engineer. This repository is my portfolio site, and also an example of how I build software: content as validated data, a static Next.js export, and a quality gate that every change passes, whether I wrote it or an AI agent did.
 
-**Live:** https://techcatchers.github.io/Portfolio/
+**Live:** https://techcatchers.github.io/
 
 ## The quality gate
 
@@ -32,7 +32,7 @@ Requires Node 26 LTS (`nvm use`).
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000/Portfolio/
+npm run dev          # http://localhost:3000/
 npm run verify       # lint, types, format, spelling, unit tests, content
 npm run verify:full  # plus the static build, browser tests and Lighthouse
 ```

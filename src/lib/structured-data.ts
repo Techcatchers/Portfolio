@@ -1,6 +1,6 @@
 import type { Profile, Project, Role } from '@/content';
 
-export const SITE_URL = 'https://techcatchers.github.io/Portfolio/';
+export const SITE_URL = 'https://techcatchers.github.io/';
 
 const PERSON_ID = `${SITE_URL}#person`;
 

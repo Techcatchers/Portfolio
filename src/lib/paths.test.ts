@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { asset, BASE_PATH } from './paths';
 
 describe('asset', () => {
-  it('serves assets under the base path', () => {
-    expect(BASE_PATH).toBe('/Portfolio');
-    expect(asset('/images/vaultie-trailer.jpg')).toBe('/Portfolio/images/vaultie-trailer.jpg');
+  it('serves assets from the root, where the site lives', () => {
+    expect(BASE_PATH).toBe('');
+    expect(asset('/images/vaultie-trailer.jpg')).toBe('/images/vaultie-trailer.jpg');
   });
 
   it('rejects relative paths', () => {

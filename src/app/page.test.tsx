@@ -77,7 +77,7 @@ describe('home page', () => {
     expect(hero.getByRole('link', { name: 'Read the paper' })).toHaveAttribute('href', '#research');
     expect(hero.getByRole('img', { name: profile.name })).toHaveAttribute(
       'src',
-      '/Portfolio/images/rishabh.jpg',
+      '/images/rishabh.jpg',
     );
     for (const stat of profile.stats) {
       expect(hero.getByText(stat.label)).toBeInTheDocument();

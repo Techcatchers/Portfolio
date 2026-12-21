@@ -18,7 +18,7 @@ import { startServer } from './serve.mjs';
 
 const MIN_SCORE = Number(process.env.LH_MIN_SCORE ?? 100);
 const RUNS = Number(process.env.LH_RUNS ?? 3);
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '/Portfolio';
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 // The home page is the site; a 404 page fails Lighthouse's HTTP-status SEO audit by design.
 const PAGES = ['/'];
 const PRESETS = { mobile: undefined, desktop: desktopConfig };
