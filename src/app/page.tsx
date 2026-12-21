@@ -54,7 +54,7 @@ export default function HomePage() {
       <main id="main">
         <Hero profile={profile} buildMonth={buildMonth} />
         <Research papers={publications} intro={site.research} />
-        <Achievements items={achievements} awards={profile.awards} />
+        <Achievements items={achievements} />
         <Experience roles={experience} intro={site.experience} />
         <Skills skills={profile.skills} intro={site.skills} />
         <Projects

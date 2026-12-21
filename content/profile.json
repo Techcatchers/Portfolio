@@ -93,22 +93,5 @@
       "value": "50k+",
       "label": "Reads on my articles"
     }
-  ],
-  "awards": [
-    {
-      "mark": "#2",
-      "title": "Chingu global voyage, 2019",
-      "detail": "Second-best open-source project, for Doodle Live"
-    },
-    {
-      "mark": "SF",
-      "title": "TCS Inframind, 2018",
-      "detail": "Semi-finalist, for the Geeksters Slack AI bot, built with a team of 2"
-    },
-    {
-      "mark": "5★",
-      "title": "HackerRank Gold",
-      "detail": "5 stars in Python"
-    }
   ]
 }

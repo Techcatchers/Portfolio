@@ -42,6 +42,7 @@ Content (each rule is also a test in `src/content/content.test.ts`):
 - No phone number. Email only.
 - No em dashes or en dashes in copy.
 - Credit co-written work as co-written.
+- No awards list (the owner's call, 2026-12-21): a contest shows as a badge on its Earlier projects card ("Chingu: 2nd best", "TCS Inframind 2018"), and coding-challenge stars stay off the site. Inframind 2018 was a semi-final: never call it a final or a win.
 - A card's links run in one order: where to use or see the work first (store, package, demo, video, write-up), its Repository last.
 - The CV link stays `https://bit.ly/rishabh-cv-may19`. The owner updates that Google Drive file in place.
 - A link we don't have yet is a `[PLACEHOLDER_KEY]`, added to `LAUNCH-CHECKLIST.md`. Never invent a URL.

@@ -31,7 +31,6 @@ export const profileSchema = z.object({
   skills: z.array(z.object({ group: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
   /** The three numbers on the hero card. Short labels: the card is narrow. */
   stats: z.array(z.object({ value: nonEmpty.max(8), label: nonEmpty.max(24) })).length(3),
-  awards: z.array(z.object({ mark: nonEmpty.max(3), title: nonEmpty, detail: nonEmpty })).max(6),
 });
 
 export const achievementsSchema = z

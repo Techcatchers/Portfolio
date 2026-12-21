@@ -114,14 +114,13 @@ describe('home page', () => {
     }
   });
 
-  it('shows every achievement and award', () => {
+  it('shows every achievement, and no awards list', () => {
     const section = region('Achievements');
     for (const item of achievements) {
       expect(section.getByText(item.value)).toBeInTheDocument();
     }
-    for (const award of profile.awards) {
-      expect(section.getByText(award.title)).toBeInTheDocument();
-    }
+    expect(screen.queryByRole('heading', { name: 'Awards' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/HackerRank Gold/)).not.toBeInTheDocument();
   });
 
   it('deals every role into one deck, newest first, the current one marked', () => {
