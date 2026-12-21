@@ -28,7 +28,7 @@ I build this with Claude Code as a pair programmer. I set the direction, make th
 
 ## Run it
 
-Requires Node 24 (`nvm use`).
+Requires Node 26 LTS (`nvm use`).
 
 ```bash
 npm install
