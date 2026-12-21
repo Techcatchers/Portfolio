@@ -101,8 +101,14 @@ export const videoSchema = z.object({
   title: nonEmpty,
   duration: z.string().regex(/^\d{1,2}:\d{2}$/, 'Use m:ss'),
   poster: assetPath,
-  /** The upload date YouTube shows, for the structured data. Never a guess. */
-  uploaded: isoDate.optional(),
+  /** When YouTube records the upload, with its timezone, for the structured data. Never a guess. */
+  uploaded: z
+    .string()
+    .regex(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/,
+      'Use YYYY-MM-DDThh:mm:ss+00:00',
+    )
+    .optional(),
 });
 
 export const projectSchema = z.object({
