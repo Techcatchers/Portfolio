@@ -76,6 +76,9 @@
   /*
    * The lamp: a pool of light over the hero, a fainter one further down, falling off
    * to the dark rim. Painted once with the page: nothing about it moves or repaints.
+   * Not repeated: each gradient spans the whole body, and as a repeating background
+   * Chrome paints it as a page-sized image, 20× the paint work (on CI's small runner it
+   * crowds out the page's JavaScript and cost Lighthouse points).
    */
   body {
     position: relative;
@@ -93,6 +96,7 @@
       ),
       radial-gradient(620px 760px at 48% 1300px, var(--color-lamp-low) 0%, transparent 70%),
       var(--color-night);
+    background-repeat: no-repeat;
   }
   @media (min-width: 768px) {
     body {
@@ -106,6 +110,7 @@
         ),
         radial-gradient(1200px 760px at 50% 1500px, var(--color-lamp-low) 0%, transparent 70%),
         var(--color-night);
+      background-repeat: no-repeat;
     }
   }
   /*

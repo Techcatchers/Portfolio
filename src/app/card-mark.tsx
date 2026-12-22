@@ -4,6 +4,7 @@ import { ImageResponse } from 'next/og';
 import { profile } from '@/content';
 import { BRAND } from '@/lib/brand';
 import { iconAt, showsInitials } from '@/lib/icons';
+import { smallerPngResponse } from '@/lib/png';
 import { initialsOf } from '@/lib/preview';
 
 /**
@@ -29,54 +30,56 @@ export async function cardMarkIcon(path: string) {
   const k = (size * (size <= 32 ? 0.86 : 0.7)) / 34;
   const card = { width: 22 * k, height: 30 * k, borderRadius: 5 * k };
 
-  return new ImageResponse(
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: BRAND.felt,
-        borderRadius: kind === 'apple' ? 0 : size * 0.22,
-      }}
-    >
-      <div style={{ display: 'flex', position: 'relative', width: 32 * k, height: 34 * k }}>
-        <div
-          style={{
-            ...card,
-            position: 'absolute',
-            top: 2 * k,
-            right: 0,
-            background: BRAND.card,
-            transform: 'rotate(10deg)',
-          }}
-        />
-        <div
-          style={{
-            ...card,
-            position: 'absolute',
-            top: 2 * k,
-            left: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: BRAND.lime,
-            color: BRAND.onLime,
-            fontFamily: 'Big Shoulders',
-            fontWeight: 900,
-            fontSize: 13 * k,
-            transform: 'rotate(-6deg)',
-          }}
-        >
-          {showsInitials(icon) ? initialsOf(profile.name) : null}
+  return smallerPngResponse(
+    new ImageResponse(
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: BRAND.felt,
+          borderRadius: kind === 'apple' ? 0 : size * 0.22,
+        }}
+      >
+        <div style={{ display: 'flex', position: 'relative', width: 32 * k, height: 34 * k }}>
+          <div
+            style={{
+              ...card,
+              position: 'absolute',
+              top: 2 * k,
+              right: 0,
+              background: BRAND.card,
+              transform: 'rotate(10deg)',
+            }}
+          />
+          <div
+            style={{
+              ...card,
+              position: 'absolute',
+              top: 2 * k,
+              left: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: BRAND.lime,
+              color: BRAND.onLime,
+              fontFamily: 'Big Shoulders',
+              fontWeight: 900,
+              fontSize: 13 * k,
+              transform: 'rotate(-6deg)',
+            }}
+          >
+            {showsInitials(icon) ? initialsOf(profile.name) : null}
+          </div>
         </div>
-      </div>
-    </div>,
-    {
-      width: size,
-      height: size,
-      fonts: [{ name: 'Big Shoulders', data: display900, weight: 900, style: 'normal' }],
-    },
+      </div>,
+      {
+        width: size,
+        height: size,
+        fonts: [{ name: 'Big Shoulders', data: display900, weight: 900, style: 'normal' }],
+      },
+    ),
   );
 }

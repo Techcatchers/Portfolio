@@ -60,7 +60,8 @@ export const metadata: Metadata = {
     images: [image],
   },
   twitter: { card: 'summary_large_image', title, description: profile.headline, images: [image] },
-  robots: { index: true, follow: true },
+  // Lets Google show the link preview large in results and Discover, not as a thumbnail.
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
   icons: siteIcons(),
   // Google Search Console ownership, for the URL-prefix property of SITE_URL (2026-12-21).
   // Keep it: without the tag, Google stops treating the site as verified.

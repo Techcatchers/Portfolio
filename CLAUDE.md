@@ -30,7 +30,7 @@ Rishabh Agrawal's portfolio: a statically exported Next.js site, served by GitHu
 - `src/lib/`: pure functions (dates, placeholders, structured data), each with a test beside it.
 - `src/components/site/`: the page's sections, server components unless they need the browser (`'use client'`: the menu, the deck arrows, the seen counter). `src/components/` holds the shared pieces; `SmartLink` is the only way to render a content link.
 - `src/app/icon-*.png/`, `src/app/apple-touch-icon.png/`: the site's icons, the header's card mark drawn at build time by `src/app/card-mark.tsx` from the same colours and font (sizes in `src/lib/icons.ts`). Never replace them with hand-made files.
-- `src/app/og.png/route.tsx`: the link-preview image (LinkedIn, WhatsApp, X), drawn at build time from the content with the site's colours (`src/lib/brand.ts`, tested against `@theme`) and fonts. Never replace it with a hand-made image: it would go stale.
+- `src/app/og.png/route.tsx`: the link-preview image (LinkedIn, WhatsApp, X), drawn at build time from the content with the site's colours (`src/lib/brand.ts`, tested against `@theme`) and fonts, then made smaller by `src/lib/png.ts` (a palette only where no one could see it; the icons too). Never replace it with a hand-made image: it would go stale.
 - `scripts/`: the content check, the attachment check, the WebP copies of the photos (`src/lib/images.ts` lists their widths), the static server (mirrors GitHub Pages) and the Lighthouse gate.
 - `legacy/`: the old site, kept until launch. Don't edit it.
 

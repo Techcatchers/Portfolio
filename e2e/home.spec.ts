@@ -122,7 +122,9 @@ test.describe('the page', () => {
     expect(hrefs.filter((href) => /\[[A-Z0-9_]+\]/.test(href))).toEqual([]);
   });
 
-  test('gives link previews a 1200×630 PNG with alt text', async ({ page }) => {
+  test('gives link previews a 1200×630 PNG with alt text, shown large on Google', async ({
+    page,
+  }) => {
     const og = page.locator('meta[property="og:image"]');
     const url = new URL((await og.getAttribute('content')) ?? '');
     expect(url.origin + url.pathname).toBe('https://techcatchers.github.io/og.png');
@@ -135,6 +137,11 @@ test.describe('the page', () => {
     const png = await image.body();
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     expect(png.length).toBeLessThan(300 * 1024);
+    // Google may show it large in results, not only as a thumbnail.
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      /\bmax-image-preview:large\b/,
+    );
   });
 
   test('shows the card mark as its icon, in a tab, on Google and on an iPhone', async ({
