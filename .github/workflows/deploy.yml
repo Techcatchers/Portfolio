@@ -23,14 +23,15 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs, as in GitHub's own Pages template. In one job, the publish step looked for the
+# upload under a second after it finished, before GitHub had listed it, and failed twice on
+# 2026-12-23. If publishing fails anyway, "Re-run failed jobs" repeats only that job, with
+# the site already built.
 jobs:
-  deploy:
+  build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,5 +46,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
+
+  deploy:
+    # Skipped along with the build, when CI didn't pass.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v5
