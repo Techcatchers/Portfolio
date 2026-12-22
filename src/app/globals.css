@@ -569,7 +569,7 @@
     }
   }
 
-  /* The paper: the big card, face up, its first number in the corners. */
+  /* The paper: the big card, face up, a diamond in its corners. */
   .paper-card {
     --index-size: 20px;
     --index-x: 13px;

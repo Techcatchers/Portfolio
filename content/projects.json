@@ -2,8 +2,8 @@
   {
     "id": "vaultie-trades",
     "name": "Vaultie Trades: Card Tycoon",
-    "kind": "In development since 2010, early access on Google Play",
-    "summary": "I designed this business card game at 12 and played it on paper for years. In 2026 I rebuilt it as a multiplayer mobile game, with bots and online tables, now live in 178 countries.",
+    "kind": "In development since 2010, now on Google Play",
+    "summary": "I designed this business card game at 12 and played it on paper for years. In 2026 I rebuilt it as a multiplayer mobile game, with bots and online tables.",
     "highlights": [
       "Rules engine in pure Dart, fuzzed with 10,000 games per table size.",
       "Bots at three levels, balanced with 10,000-game simulations."
@@ -25,7 +25,7 @@
     "timeline": [
       {
         "when": "2010",
-        "what": "Card game on paper, designed at 12"
+        "what": "First version, on paper"
       },
       {
         "when": "2012",
@@ -45,7 +45,7 @@
       },
       {
         "when": "Nov 2026",
-        "what": "Live in 178 countries on Google Play"
+        "what": "Live on Google Play"
       }
     ],
     "links": [

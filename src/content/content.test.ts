@@ -36,6 +36,16 @@ describe('content files', () => {
     expect(content.projects.length).toBeGreaterThan(0);
   });
 
+  it('lead a role card with a result, never with the name of a tool', () => {
+    for (const role of content.experience) {
+      if (role.card.stat) expect(role.card.stat, role.id).toMatch(/\d/);
+    }
+  });
+
+  it('spell the city one way everywhere', () => {
+    expect(JSON.stringify(content)).not.toContain('Bangalore');
+  });
+
   it('link every achievement to a role in Experience', () => {
     const roles = new Set(content.experience.map((role) => role.id));
     for (const item of content.achievements) expect(roles, item.id).toContain(item.role);
@@ -237,6 +247,14 @@ describe('schema rules', () => {
   it('rejects a role that ends before it starts', () => {
     const result = experienceSchema.safeParse([{ ...role, end: '2023-01' }]);
     expect(result.error?.issues[0]?.message).toMatch(/Ends before it starts/);
+  });
+
+  it('lets a role card go without a result, but never with half of one', () => {
+    const points = ['One thing.'];
+    const parse = (card: object) => experienceSchema.safeParse([{ ...role, card }]);
+    expect(parse({ points }).success).toBe(true);
+    expect(parse({ stat: '2×', points }).success).toBe(false);
+    expect(parse({ statLabel: 'faster', points }).success).toBe(false);
   });
 
   it('requires articles newest first, each with a full date', () => {

@@ -20,7 +20,8 @@
       "platform": "medium",
       "published": "2023-12-01",
       "summary": "A how-to for shrinking an EC2 root EBS volume, something AWS can't do in place.",
-      "href": "https://mobiux-labs.medium.com/how-to-reduce-ebs-volume-size-the-easiest-way-working-2023-5ab803cb67eb"
+      "href": "https://mobiux-labs.medium.com/how-to-reduce-ebs-volume-size-the-easiest-way-working-2023-5ab803cb67eb",
+      "featured": true
     },
     {
       "title": "My first remote team experience in Chingu Voyage 8",
@@ -36,7 +37,8 @@
       "platform": "hackernoon",
       "published": "2019-02-13",
       "summary": "Geeksters, the AI Slack bot my team of 2 built for TCS Inframind 2018, step by step: live scores, health tips and more.",
-      "href": "https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc"
+      "href": "https://hackernoon.com/a-guide-to-building-a-multi-featured-slackbot-with-python-73ea5394acc",
+      "featured": true
     },
     {
       "title": "Most productive keyboard shortcuts to master",
@@ -52,7 +54,8 @@
       "platform": "hackernoon",
       "published": "2019-01-14",
       "summary": "Why Python runs slower than statically typed languages, and how to make it 7x faster.",
-      "href": "https://hackernoon.com/are-your-python-programs-running-slow-heres-how-you-can-make-them-7x-faster-3d6758cd3305"
+      "href": "https://hackernoon.com/are-your-python-programs-running-slow-heres-how-you-can-make-them-7x-faster-3d6758cd3305",
+      "featured": true
     },
     {
       "title": "How to shorten long URLs using the Bitly API",

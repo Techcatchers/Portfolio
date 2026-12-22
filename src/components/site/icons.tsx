@@ -65,6 +65,7 @@ export {
   ArrowRightIcon,
   ArrowUpIcon,
   ArrowUpRightIcon,
+  CaretDownIcon,
   DiamondIcon,
   ListIcon,
   XIcon,

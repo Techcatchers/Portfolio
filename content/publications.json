@@ -5,7 +5,7 @@
     "subtitle": "Zero Regression at Automated-Test Speed",
     "status": "Under review, 2026",
     "credit": "solo",
-    "summary": "The replay engine behind AuxoAI's multi-agent test suite. It replays the first AI run with no model in the loop, so a replay costs zero LLM tokens and keeps zero regressions.",
+    "summary": "The replay engine behind AuxoAI's multi-agent test suite. An AI agent runs a test once. After that, the engine replays the recording with no LLM calls.",
     "facts": [
       {
         "value": "0",
@@ -37,7 +37,7 @@
       },
       {
         "title": "Every later run is a replay",
-        "text": "No model in the loop: zero LLM tokens, and 2.5× faster at the median."
+        "text": "The same steps and checks run again, 2.5× faster at the median."
       }
     ]
   }

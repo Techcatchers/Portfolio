@@ -25,7 +25,7 @@ export function Research({ papers, intro }: { papers: readonly Publication[]; in
           {papers.map((paper) => (
             <li key={paper.id} className="deal">
               <article className="paper-card pc card-face on-card">
-                {paper.facts?.[0] && <CardIndex value={paper.facts[0].value} suit />}
+                <CardIndex />
                 <p className="text-sm text-ink-muted">
                   {paper.status}
                   {!isPlaceholder(paper.venue ?? '') && paper.venue && ` · ${paper.venue}`}

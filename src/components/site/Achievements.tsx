@@ -1,12 +1,11 @@
 import type { Achievement } from '@/content';
-import { cornerIndex } from '@/lib/cards';
 import { CardIndex } from './CardIndex';
 import { roleAnchor } from './Experience';
 
 /**
  * Results with numbers, dealt as a hand of playing cards, the biggest first: each card
- * carries its number in two corners and a frame for how rare it is (lime, then green,
- * then sage), and links to the role it came from. On phones the hand swipes sideways
+ * says its number once, has a frame for how rare it is (lime, then green, then sage;
+ * decoration, so the page doesn't explain it), and links to the role it came from. On phones the hand swipes sideways
  * (the links are how a keyboard moves through it); from 768px it lies on the table. No
  * awards list: a contest result is a badge on its project card (the owner's call,
  * 2026-12-21).
@@ -28,7 +27,7 @@ export function Achievements({ items, intro }: { items: readonly Achievement[]; 
         {items.map((item) => (
           <li key={item.id} className="deal-hand">
             <article className="hand-card pc card-face on-card" data-rarity={item.rarity}>
-              <CardIndex value={cornerIndex(item.value)} />
+              <CardIndex />
               <p className="font-display text-[26px] leading-[0.95] font-extrabold md:text-[31px]">
                 {item.value}
               </p>
