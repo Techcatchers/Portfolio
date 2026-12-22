@@ -63,6 +63,12 @@ export function Hero({
             {profile.name}
           </p>
           <p className="mt-1.5 text-sm leading-snug text-ink-muted lg:mt-1">{profile.title}</p>
+          {/* Where I am and how I work, here only: the intro above doesn't repeat it. */}
+          <p className="mt-2.5 text-[13px] leading-snug font-semibold text-ink-soft lg:mt-3">
+            {profile.location}
+            <br />
+            {profile.availability}
+          </p>
         </div>
       </div>
 

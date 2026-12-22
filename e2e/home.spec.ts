@@ -425,7 +425,7 @@ test.describe('the visitor', () => {
     await page.clock.setFixedTime(new Date('2028-01-10T12:00:00Z'));
     await page.goto('./');
     await expect(
-      page.getByText('Senior backend and applied AI engineer, 8+ years', { exact: false }),
+      page.getByText("I've built backends for 8+ years", { exact: false }),
     ).toBeVisible();
     await expect(
       page.getByText('doing it professionally for 8+ years', { exact: false }),

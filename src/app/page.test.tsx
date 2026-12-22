@@ -66,9 +66,10 @@ describe('home page', () => {
       'I build AI agents and the backends they run on.',
     );
     const hero = region(profile.headline);
-    expect(
-      hero.getByText(/^Senior backend and applied AI engineer, \d+\+ years, Bengaluru/),
-    ).toBeInTheDocument();
+    const intro = hero.getByText(/^I lead the team behind AuxoAI's web-testing agents/);
+    expect(intro).toHaveTextContent(/I've built backends for \d+\+ years\./);
+    // The card says where I am, so the intro doesn't say it again.
+    expect(intro).not.toHaveTextContent(/Bengaluru|Bangalore|India|remote|hybrid/i);
     expect(screen.queryByText(/\{years\}/)).not.toBeInTheDocument();
     expect(hero.getByRole('link', { name: 'Get CV' })).toHaveAttribute('href', profile.cvUrl);
     expect(hero.getByRole('link', { name: 'Email me' })).toHaveAttribute(
@@ -84,6 +85,9 @@ describe('home page', () => {
     // The photo is a playing card: my name and title on it, no numbers (they're further
     // down, each shown once), and the initials in two corners, hidden from screen readers.
     expect(hero.getByText(profile.title)).toBeInTheDocument();
+    const place = hero.getByText(profile.location, { exact: false });
+    expect(place).toHaveTextContent(`${profile.location}${profile.availability}`);
+    expect(place.closest('.hero-card')).not.toBeNull();
     for (const stat of profile.stats) {
       expect(hero.queryByText(stat.label)).not.toBeInTheDocument();
     }
