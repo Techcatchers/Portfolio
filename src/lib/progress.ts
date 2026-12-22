@@ -1,8 +1,7 @@
 /**
  * The sections a visitor has seen, for the "2 of 6 seen" counter. Kept in their own
  * browser (localStorage) and nowhere else. Every read and write is guarded, because
- * storage can be blocked or full, and the page must work without it. Shaped for React's
- * useSyncExternalStore.
+ * storage can be blocked or full, and the page must work without it.
  */
 export interface Progress {
   seen: readonly string[];
@@ -55,9 +54,6 @@ export function createProgressStore(storage: () => Storage | undefined) {
     getSnapshot(): Progress {
       current ??= read();
       return current;
-    },
-    getServerSnapshot(): Progress {
-      return DEFAULT_PROGRESS;
     },
     subscribe(listener: () => void): () => void {
       listeners.add(listener);

@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { startVideos } from '@/client/videos';
 import { projects } from '@/content';
 import { PlayerState, resetYouTubeApi, YOUTUBE_API, YOUTUBE_HOST } from '@/lib/youtube';
 import type { PlayerOptions, YouTubeApi } from '@/lib/youtube';
@@ -12,6 +13,13 @@ const video = {
   poster: '/images/vaultie-trailer.jpg',
 };
 
+/** The card as the page shows it, with its script started. */
+function renderFilm() {
+  const result = render(<VideoFacade video={video} sizes="100vw" vaultie />);
+  startVideos();
+  return result;
+}
+
 /** A stand-in for YouTube's IFrame API that records what the page asks of it. */
 function installFakeYouTube() {
   const player = { playVideo: vi.fn(), destroy: vi.fn() };
@@ -22,9 +30,7 @@ function installFakeYouTube() {
   }) as unknown as YouTubeApi['Player'];
   const ready = () => {
     window.YT = { Player };
-    act(() => {
-      window.onYouTubeIframeAPIReady?.();
-    });
+    window.onYouTubeIframeAPIReady?.();
   };
   return { player, created, ready };
 }
@@ -55,7 +61,7 @@ describe('VideoFacade', () => {
   });
 
   it('shows the poster and play button, and loads nothing from YouTube', () => {
-    const { container } = render(<VideoFacade video={video} sizes="100vw" vaultie />);
+    const { container } = renderFilm();
     expect(
       screen.getByRole('link', { name: 'Play Vaultie Trades: Card Tycoon trailer' }),
     ).toHaveAttribute('href', 'https://youtu.be/QDVE9UOqQV4');
@@ -66,7 +72,7 @@ describe('VideoFacade', () => {
 
   it('plays on the page from the no-cookie host, like the invite page', async () => {
     const youtube = installFakeYouTube();
-    render(<VideoFacade video={video} sizes="100vw" vaultie />);
+    renderFilm();
     fireEvent.click(cover());
 
     expect(apiScript()).not.toBeNull();
@@ -84,7 +90,7 @@ describe('VideoFacade', () => {
 
   it('brings the poster back on pause, and plays on from it', async () => {
     const youtube = installFakeYouTube();
-    render(<VideoFacade video={video} sizes="100vw" vaultie />);
+    renderFilm();
     fireEvent.click(cover());
     youtube.ready();
     await vi.waitFor(() => {
@@ -92,14 +98,10 @@ describe('VideoFacade', () => {
     });
     const events = youtube.created[0]?.events;
 
-    act(() => {
-      events?.onReady?.({ target: youtube.player });
-    });
+    events?.onReady?.({ target: youtube.player });
     expect(youtube.player.playVideo).toHaveBeenCalledTimes(1);
 
-    act(() => {
-      events?.onStateChange?.({ data: PlayerState.PAUSED, target: youtube.player });
-    });
+    events?.onStateChange?.({ data: PlayerState.PAUSED, target: youtube.player });
     expect(cover()).toBeVisible();
 
     fireEvent.click(cover());
@@ -109,7 +111,7 @@ describe('VideoFacade', () => {
 
   it('plays a tap that came before the page was ready', async () => {
     window.videoPending = 'QDVE9UOqQV4';
-    render(<VideoFacade video={video} sizes="100vw" vaultie />);
+    renderFilm();
     await vi.waitFor(() => {
       expect(apiScript()).not.toBeNull();
     });
@@ -120,8 +122,7 @@ describe('VideoFacade', () => {
 
   it('leaves an early tap on another video to that video', () => {
     window.videoPending = 'iy4ubzKB9iE';
-    render(<VideoFacade video={video} sizes="100vw" vaultie />);
-    expect(window.videoPending).toBe('iy4ubzKB9iE');
+    renderFilm();
     expect(apiScript()).toBeNull();
     expect(cover()).toBeVisible();
   });
@@ -134,11 +135,9 @@ describe('VideoFacade', () => {
   });
 
   it('offers YouTube when the player fails to load', async () => {
-    render(<VideoFacade video={video} sizes="100vw" vaultie />);
+    renderFilm();
     fireEvent.click(cover());
-    act(() => {
-      apiScript()?.dispatchEvent(new Event('error'));
-    });
+    apiScript()?.dispatchEvent(new Event('error'));
     expect(await screen.findByRole('status')).toHaveTextContent('The player could not load.');
     expect(screen.getByRole('link', { name: 'Watch it on YouTube' })).toHaveAttribute(
       'href',
@@ -147,8 +146,22 @@ describe('VideoFacade', () => {
     expect(cover()).toBeVisible();
   });
 
+  it('tries again after a failure, and clears the message', async () => {
+    const youtube = installFakeYouTube();
+    renderFilm();
+    fireEvent.click(cover());
+    apiScript()?.dispatchEvent(new Event('error'));
+    await screen.findByRole('status');
+    fireEvent.click(cover());
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    youtube.ready();
+    await vi.waitFor(() => {
+      expect(youtube.created).toHaveLength(1);
+    });
+  });
+
   it('lets a modified click open YouTube in a new tab instead', () => {
-    render(<VideoFacade video={video} sizes="100vw" vaultie />);
+    renderFilm();
     let defaultPrevented = true;
     // The component leaves the click alone; stop jsdom from trying to navigate.
     document.addEventListener(

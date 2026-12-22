@@ -3,7 +3,6 @@ import { Experience } from '@/components/site/Experience';
 import { Hero } from '@/components/site/Hero';
 import { Projects } from '@/components/site/Projects';
 import { Research } from '@/components/site/Research';
-import { SectionTracker } from '@/components/site/SectionTracker';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { Skills } from '@/components/site/Skills';
@@ -72,7 +71,6 @@ export default function HomePage() {
         contact={site.contact}
         buildMonth={buildMonth}
       />
-      <SectionTracker />
     </>
   );
 }

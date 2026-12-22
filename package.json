@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && tsx scripts/strip-framework.ts",
     "start": "node scripts/serve.mjs",
     "lint": "eslint --max-warnings=0 .",
     "lint:fix": "eslint --fix .",
@@ -74,6 +74,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "chrome-launcher": "1.2.3",
     "cspell": "10.7.0",
+    "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "10.2.0",

@@ -4,8 +4,10 @@ import { afterEach } from 'vitest';
 
 // jsdom has no layout, so it has no element scrolling; browsers do. Tests that check
 // scrolling replace these with spies.
-Element.prototype.scrollTo = function scrollTo() {};
-Element.prototype.scrollIntoView = function scrollIntoView() {};
+if (typeof Element !== 'undefined') {
+  Element.prototype.scrollTo = function scrollTo() {};
+  Element.prototype.scrollIntoView = function scrollIntoView() {};
+}
 
 afterEach(() => {
   cleanup();
