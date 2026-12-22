@@ -32,7 +32,7 @@ export function Hero({
       <div className="flex min-w-0 flex-col gap-5 lg:gap-6.5 lg:self-end">
         <h1
           id="hero-title"
-          className="text-[clamp(2.625rem,12vw,6.5rem)] leading-[0.92] lg:text-[clamp(4.5rem,7.2vw,6.5rem)]"
+          className="text-[clamp(2.625rem,12vw,5.5rem)] leading-[1.02] lg:text-[clamp(4rem,6.2vw,5.5rem)]"
         >
           {profile.headline}
         </h1>
@@ -63,6 +63,12 @@ export function Hero({
             {profile.name}
           </p>
           <p className="mt-1.5 text-sm leading-snug text-ink-muted lg:mt-1">{profile.title}</p>
+          {/* Where I am and how I work, here only: the intro above doesn't repeat it. */}
+          <p className="mt-2.5 text-[13px] leading-snug font-semibold text-ink-soft lg:mt-3">
+            {profile.location}
+            <br />
+            {profile.availability}
+          </p>
         </div>
       </div>
 

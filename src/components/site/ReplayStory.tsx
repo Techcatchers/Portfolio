@@ -29,7 +29,7 @@ export function ReplayStory({ steps }: { steps: readonly Step[] }) {
       <div className="story-stage">
         <div className="wrap story-grid">
           <div className="story-head flex flex-col gap-1.5">
-            <h3 id="story-title" className="text-[clamp(1.625rem,4.5vw,2.5rem)] leading-[0.95]">
+            <h3 id="story-title" className="text-[clamp(1.625rem,4.5vw,2.125rem)] leading-[1.05]">
               How the replay engine works
             </h3>
             <p className="story-hint items-center gap-2 font-semibold text-lime">
@@ -52,7 +52,7 @@ export function ReplayStory({ steps }: { steps: readonly Step[] }) {
           <ol className="story-steps">
             {steps.map((step, index) => (
               <li key={step.title} className={`step-${String(index + 1)} flex flex-col gap-0.5`}>
-                <strong className="font-display text-[1.375rem] leading-none font-extrabold sm:text-[1.625rem]">
+                <strong className="font-display text-[1.375rem] leading-none font-extrabold sm:text-[1.5rem]">
                   {index + 1}. {step.title}
                 </strong>
                 <span className="text-[15px] text-mist">{step.text}</span>

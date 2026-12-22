@@ -24,7 +24,7 @@ export function Writing({ writing }: { writing: WritingContent }) {
                 className="grid content-start gap-1.5 border-t border-rule pt-3"
               >
                 <dt className="row-start-2 text-sm leading-snug text-ink-soft">{stat.label}</dt>
-                <dd className="row-start-1 font-display text-[clamp(2rem,7vw,3rem)] leading-none font-extrabold">
+                <dd className="row-start-1 font-display text-[clamp(2rem,7vw,2.5rem)] leading-none font-extrabold">
                   {stat.value}
                 </dd>
                 {stat.link && (
@@ -53,7 +53,7 @@ export function Writing({ writing }: { writing: WritingContent }) {
                 <span aria-hidden="true">·</span>
                 <time dateTime={article.published}>{formatMonthOf(article.published)}</time>
               </p>
-              <h3 className="col-start-1 text-[1.3125rem] leading-[1.05] sm:text-[1.75rem]">
+              <h3 className="col-start-1 text-[1.3125rem] leading-[1.1] sm:text-[1.5rem]">
                 <SmartLink
                   href={article.href}
                   className="underline-offset-4 group-hover:underline after:absolute after:inset-0"

@@ -32,7 +32,7 @@ export function Achievements({ items, intro }: { items: readonly Achievement[]; 
               <p className="font-display text-[26px] leading-[0.95] font-extrabold md:text-[31px]">
                 {item.value}
               </p>
-              <p className="text-[13px] leading-[1.42] text-ink-soft">{item.text}</p>
+              <p className="text-[13px] leading-[1.42] text-ink-soft md:text-sm">{item.text}</p>
               {/* Where it happened, linked to that role's card in Experience. */}
               <p className="mt-auto -mb-3 text-xs">
                 <a href={`#${roleAnchor(item.role)}`} className="card-link">
