@@ -582,6 +582,34 @@ test.describe('every screen size', () => {
   }
 });
 
+test.describe('more articles', () => {
+  test('open from the keyboard, accessibly, and close again', async ({ page }) => {
+    await page.goto('./');
+    const writing = page.locator('#writing');
+    const hidden = writing.getByRole('link', { name: /Bitly API/ });
+    await expect(writing.getByRole('link', { name: /7x faster/ })).toBeVisible();
+    await expect(hidden).toBeHidden();
+    const toggle = writing.getByText('3 more articles');
+    expect((await toggle.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(hidden).toBeVisible();
+    expect(await sidewaysOverflow(page)).toBe(0);
+    await expectNoAxeViolations(page);
+    await page.keyboard.press('Enter');
+    await expect(hidden).toBeHidden();
+  });
+
+  test('open without JavaScript', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const page = await context.newPage();
+    await page.goto('./');
+    await page.getByText('3 more articles').click();
+    await expect(page.locator('#writing').getByRole('link', { name: /Bitly API/ })).toBeVisible();
+    await context.close();
+  });
+});
+
 test.describe('analytics', () => {
   test('sends nothing to Cloudflare from anywhere but the live site', async ({ page }) => {
     const beacons: string[] = [];

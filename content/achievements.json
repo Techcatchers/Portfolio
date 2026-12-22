@@ -19,7 +19,7 @@
     "id": "video-cost",
     "rarity": "epic",
     "value": "~90× cheaper",
-    "text": "Video processing designed to run at about 90× lower projected cost than AWS managed transcoders.",
+    "text": "Measured cost of the video transcoder I designed, against AWS managed transcoders.",
     "where": "Dietpixels",
     "role": "mobiux-dietpixels"
   },
@@ -34,8 +34,8 @@
   {
     "id": "checkout",
     "rarity": "rare",
-    "value": "2× checkout",
-    "text": "Conversion doubled after a checkout redesign. SSR with Next.js added another 35%.",
+    "value": "2× conversion",
+    "text": "Checkout conversion doubled after a redesign. SSR with Next.js added another 35%.",
     "where": "Mobiux Labs",
     "role": "mobiux-tech-lead"
   },
@@ -43,7 +43,7 @@
     "id": "dietpixels-scale",
     "rarity": "rare",
     "value": "12M+ a month",
-    "text": "Requests served by Dietpixels, which I took from concept to launch as product lead.",
+    "text": "Requests served by Dietpixels, the digital asset management product I took from concept to launch.",
     "where": "Dietpixels",
     "role": "mobiux-dietpixels"
   }

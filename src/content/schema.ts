@@ -64,12 +64,20 @@ export const roleSchema = z.object({
   highlights: z.array(nonEmpty).min(1),
   stack: z.array(nonEmpty),
   links: z.array(linkSchema),
-  /** The role's card in the Experience deck: one number, and up to three short points. */
-  card: z.object({
-    stat: nonEmpty.max(8),
-    statLabel: nonEmpty.max(40),
-    points: z.array(nonEmpty.max(100)).min(1).max(3),
-  }),
+  /**
+   * The role's card in the Experience deck: up to three short points, under one result
+   * when there is a real one (never a filler, such as a tool's name).
+   */
+  card: z
+    .object({
+      stat: nonEmpty.max(8).optional(),
+      statLabel: nonEmpty.max(40).optional(),
+      points: z.array(nonEmpty.max(100)).min(1).max(3),
+    })
+    .refine((card) => (card.stat === undefined) === (card.statLabel === undefined), {
+      message: 'A stat and its label come together',
+      path: ['stat'],
+    }),
 });
 
 export const experienceSchema = z
@@ -173,6 +181,8 @@ export const writingSchema = z.object({
         published: isoDate,
         summary: nonEmpty.max(120),
         href: hrefSchema,
+        /** Shown straight away; the others wait under "more articles". */
+        featured: z.boolean().default(false),
       }),
     )
     .min(1)

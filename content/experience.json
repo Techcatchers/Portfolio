@@ -19,8 +19,8 @@
       "stat": ">90%",
       "statLabel": "verdict accuracy across 10,000+ runs",
       "points": [
-        "I own the multi-agent test suite end to end and lead its 3-4 developers.",
-        "Designed the replay engine in my paper: zero LLM tokens per replay, 100M+ saved.",
+        "I own the multi-agent E2E test suite (UI, database and data checks) and lead its 3-4 developers.",
+        "Designed the replay engine in my paper, which has saved 100M+ tokens so far.",
         "Built Supervisor View, a live dashboard to watch or take over any run."
       ]
     }
@@ -82,7 +82,7 @@
     "summary": "Took Dietpixels from concept to launch, and led it until mid-2025.",
     "highlights": [
       "Scaled to 12M+ requests and 1.5M+ unique media transformations a month.",
-      "Designed video processing infrastructure at about 90× lower projected cost than AWS managed transcoders.",
+      "Designed a video transcoder measured at about 90× cheaper than AWS managed transcoders.",
       "Built a real-time analytics pipeline on Kafka serving ~830 RPS at ~30 ms on a small instance.",
       "Shipped GenAI image and video editing for user content, including Instagram reel import in under 300 ms.",
       "Published TypeScript SDKs on npm: an image SDK and a React reels carousel, plus a web carousel I co-wrote; also built Shopify and WordPress libraries."
@@ -106,8 +106,8 @@
       "stat": "12M+",
       "statLabel": "requests a month",
       "points": [
-        "Took Dietpixels from concept to launch.",
-        "Video processing at about 90× lower projected cost.",
+        "Took Dietpixels, a digital asset management product, from concept to launch.",
+        "Designed a video transcoder about 90× cheaper than AWS managed ones.",
         "Three npm SDKs, one of them co-written."
       ]
     }
@@ -153,11 +153,9 @@
     "stack": ["Django", "GraphQL", "AWS"],
     "links": [],
     "card": {
-      "stat": "Django",
-      "statLabel": "REST and GraphQL APIs",
       "points": [
-        "Asset tracking with QR, RFID and geo-tracking devices.",
-        "WYSIWYG web apps on AWS."
+        "Built Django REST and GraphQL APIs for asset tracking with QR, RFID and geo-tracking devices.",
+        "Built and deployed web apps with custom WYSIWYG editing on AWS."
       ]
     }
   },
@@ -185,8 +183,8 @@
       }
     ],
     "card": {
-      "stat": "#2",
-      "statLabel": "project of a global voyage",
+      "stat": "2nd",
+      "statLabel": "best project in Chingu Voyage 8",
       "points": ["Led a 4-person remote team.", "Built Doodle Live, a real-time collaboration app."]
     }
   }

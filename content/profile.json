@@ -4,8 +4,8 @@
   "location": "Bengaluru, India",
   "availability": "Open to hybrid or remote",
   "headline": "I build AI agents and the backends they run on.",
-  "summary": "{years}+ years shipping Python and TypeScript systems on AWS and GCP.",
-  "lede": "I lead the team behind AuxoAI's web-testing agents, and I've built backends for {years}+ years. At 12, I designed a card game that's now on Google Play.",
+  "summary": "I build AI agents and the backends they run on. {years}+ years shipping Python and TypeScript systems on AWS and GCP.",
+  "lede": "I've built backends for {years}+ years and scaled them to 2M requests a day. Now I lead the team at AuxoAI building AI agents that run E2E\u00a0tests on their own.",
   "careerStart": "2019-07",
   "email": "rishabhBuilds@gmail.com",
   "cvUrl": "https://bit.ly/rishabh-cv-may19",
@@ -38,6 +38,7 @@
         "Multi-agent systems",
         "Computer-use agents",
         "Google ADK",
+        "LangGraph",
         "LiteLLM",
         "AWS Bedrock",
         "RAG",
@@ -51,19 +52,38 @@
     },
     {
       "group": "Backend",
-      "items": ["Django", "Flask", "Node.js", "Express", "GraphQL", "Celery", "Socket.io"]
+      "items": [
+        "Django",
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "Express",
+        "GraphQL",
+        "Celery",
+        "Socket.io",
+        "Firebase"
+      ]
     },
     {
       "group": "Data and messaging",
       "items": ["PostgreSQL", "MySQL", "DynamoDB", "Redis", "QuestDB", "Kafka", "RabbitMQ"]
     },
     {
-      "group": "Frontend",
-      "items": ["React", "Next.js", "Tailwind CSS", "Web Components", "PWAs", "Nx"]
+      "group": "Frontend and mobile",
+      "items": ["React", "Next.js", "Flutter", "Tailwind CSS", "Web Components", "PWAs", "Nx"]
     },
     {
       "group": "Cloud and DevOps",
-      "items": ["AWS", "GCP", "Docker", "Kubernetes", "GitHub Actions", "OpenTelemetry", "Grafana"]
+      "items": [
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "GitHub Actions",
+        "OpenTelemetry",
+        "Grafana"
+      ]
     },
     {
       "group": "Testing",

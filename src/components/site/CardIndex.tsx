@@ -1,15 +1,16 @@
 import { DiamondIcon } from './icons';
 
 /**
- * A playing card's index, printed twice: in the top-left corner, and upside down in
- * the bottom-right. Decoration, so it's hidden from screen readers: the card says the
- * same in words. With `suit`, a diamond sits under the value.
+ * A playing card's corners: a diamond in the top-left, and upside down in the
+ * bottom-right, under a short index when there is one (my initials, on the hero's card).
+ * Decoration, so it's hidden from screen readers. Never a result: the card already says
+ * its number, and a lone "0" in a corner reads as a score.
  */
-export function CardIndex({ value, suit = false }: { value: string; suit?: boolean }) {
+export function CardIndex({ value }: { value?: string }) {
   const face = (
     <>
       {value}
-      {suit && <DiamondIcon size="0.6em" weight="fill" />}
+      <DiamondIcon size={value ? '0.6em' : '0.8em'} weight="fill" />
     </>
   );
   return (

@@ -76,7 +76,7 @@ export function ReplayStory({ steps }: { steps: readonly Step[] }) {
             <div className="meter-replay flex flex-col gap-1.5">
               <span className="font-semibold text-lime">Every replay</span>
               <Meter label="LLM tokens" value="0" />
-              <Meter label="Time" value="2.5×">
+              <Meter label="Time" value="2.5× faster">
                 <i className="half bg-lime" />
               </Meter>
             </div>
@@ -151,7 +151,8 @@ function Meter({
     <div className="flex items-center gap-2">
       <span className="w-21 flex-none text-mist">{label}</span>
       <div className="bar">{children}</div>
-      {value && <span className="w-8 flex-none text-right font-bold">{value}</span>}
+      {/* Kept when empty, so every bar is drawn to the same scale. */}
+      <span className="w-19 flex-none text-right font-bold">{value}</span>
     </div>
   );
 }

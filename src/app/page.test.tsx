@@ -66,8 +66,8 @@ describe('home page', () => {
       'I build AI agents and the backends they run on.',
     );
     const hero = region(profile.headline);
-    const intro = hero.getByText(/^I lead the team behind AuxoAI's web-testing agents/);
-    expect(intro).toHaveTextContent(/I've built backends for \d+\+ years\./);
+    const intro = hero.getByText(/^I've built backends for \d+\+ years and scaled them/);
+    expect(intro).toHaveTextContent(/AI agents that run E2E tests on their own\.$/);
     // The card says where I am, so the intro doesn't say it again.
     expect(intro).not.toHaveTextContent(/Bengaluru|Bangalore|India|remote|hybrid/i);
     expect(screen.queryByText(/\{years\}/)).not.toBeInTheDocument();
@@ -128,6 +128,8 @@ describe('home page', () => {
     for (const drawing of document.querySelectorAll('.mock, .story-meters, .story-rail')) {
       expect(drawing).toHaveAttribute('aria-hidden', 'true');
     }
+    // A bare "2.5×" beside a time bar reads as taking longer.
+    expect(document.querySelector('.meter-replay')).toHaveTextContent('Time2.5× faster');
   });
 
   it('deals every achievement as a card, biggest first, framed by rarity, and no awards list', () => {
@@ -139,10 +141,14 @@ describe('home page', () => {
       const card = cards[index] as HTMLElement;
       expect(within(card).getByText(item.value)).toBeInTheDocument();
       expect(card).toHaveAttribute('data-rarity', item.rarity);
-      // Its number in two corners, as decoration: the card says it in words.
+      // A diamond in two corners, as decoration. The number is said once, in the title.
       const corners = card.querySelectorAll('.pc-index');
       expect(corners).toHaveLength(2);
-      for (const corner of corners) expect(corner).toHaveAttribute('aria-hidden', 'true');
+      for (const corner of corners) {
+        expect(corner).toHaveAttribute('aria-hidden', 'true');
+        expect(corner).toHaveTextContent('');
+        expect(corner.querySelector('svg')).not.toBeNull();
+      }
       // Where it happened links to that role's card in Experience.
       const where = within(card).getByRole('link', { name: `${item.where} (see the role)` });
       expect(where).toHaveAttribute('href', `#role-${item.role}`);
@@ -163,6 +169,11 @@ describe('home page', () => {
         exact: false,
       }),
     ).toBeInTheDocument();
+    // A result leads a card only when the role has one: no empty row, no filler.
+    experience.forEach((role, index) => {
+      const card = cards[index] as HTMLElement;
+      expect(card.querySelector('.font-display')?.textContent).toBe(role.card.stat);
+    });
     expect(region('Experience').getByRole('button', { name: 'Next role' })).toHaveAttribute(
       'aria-controls',
       'roles',
@@ -240,7 +251,7 @@ describe('home page', () => {
     expect(within(bot as HTMLElement).getByText('TCS Inframind 2018')).toBeInTheDocument();
   });
 
-  it('lists the articles from the old site, each linked and dated, newest first', () => {
+  it('keeps every article from the old site in the page, each linked and dated', () => {
     const list = region('Writing');
     for (const old of legacyBlogs) {
       expect(list.getByRole('link', { name: new RegExp(old.match, 'i') })).toHaveAttribute(
@@ -252,8 +263,25 @@ describe('home page', () => {
     const dates = [...document.querySelectorAll('#writing time')].map((node) =>
       node.getAttribute('datetime'),
     );
-    expect(dates).toEqual(writing.articles.map((article) => article.published));
+    // The best ones, then the rest: each group newest first.
+    expect(dates).toEqual([
+      ...writing.articles.filter((a) => a.featured).map((a) => a.published),
+      ...writing.articles.filter((a) => !a.featured).map((a) => a.published),
+    ]);
     expect(list.getByText('Dec 2023')).toBeInTheDocument();
+  });
+
+  it('shows the three best articles, with the rest one tap away', () => {
+    const more = document.querySelector('#writing details');
+    expect(more).not.toHaveAttribute('open');
+    expect(more?.querySelector('summary')).toHaveTextContent(/^3 more articles$/);
+    expect(more?.querySelectorAll('ol > li')).toHaveLength(3);
+    const shown = [...document.querySelectorAll('#writing ol > li h3')]
+      .filter((title) => !more?.contains(title))
+      .map((title) => title.textContent);
+    expect(shown).toEqual(writing.articles.filter((a) => a.featured).map((a) => a.title));
+    // The one behind the "Top 30" number above the list is among them.
+    expect(shown.join()).toMatch(/slow Python programs 7x faster/);
   });
 
   it('sums up the writing in numbers, and gives every article its logo and an arrow', () => {

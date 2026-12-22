@@ -36,13 +36,13 @@ export function Hero({
         >
           {profile.headline}
         </h1>
-        <p className="max-w-[44ch] text-base leading-normal text-mist lg:text-[19px]">
+        <p className="max-w-[44ch] text-base leading-normal text-pretty text-mist lg:text-[19px]">
           <CareerYears text={profile.lede} {...clock} />
         </p>
       </div>
 
       <div className="hero-card pc card-face on-card lg:row-span-2">
-        <CardIndex value={initials} suit />
+        <CardIndex value={initials} />
         {/* The headline is the largest paint, so the photo loads at normal priority. */}
         <picture className="contents">
           <source type="image/webp" srcSet={webpSrcSet(PHOTO)} sizes={PHOTO_SIZES} />
