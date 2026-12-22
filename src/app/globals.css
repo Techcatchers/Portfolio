@@ -197,10 +197,13 @@
     );
   }
 
-  /* A section's heading: big, condensed, tight (smaller on phones). */
+  /*
+   * A section's heading: big and condensed (smaller on phones). Big Shoulders has long
+   * descenders: below 1.05 a "p" or "j" reaches the line under it.
+   */
   .section-title {
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
-    line-height: 0.95;
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    line-height: 1.05;
   }
   @media (min-width: 640px) {
     .eyebrow {

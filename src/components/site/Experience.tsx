@@ -35,16 +35,16 @@ export function Experience({ roles, intro }: { roles: readonly Role[]; intro: st
                 <span>{formatRange(role.start, role.end)}</span>
                 <span className="text-right">{role.org}</span>
               </p>
-              <h3 className="text-[1.5rem] leading-[0.98] sm:text-[1.875rem]">{role.role}</h3>
+              <h3 className="text-[1.5rem] leading-[1.05] sm:text-[1.625rem]">{role.role}</h3>
               <p className="flex items-baseline gap-2.5 border-y border-rule py-2.5">
-                <span className="font-display text-[1.75rem] leading-none font-extrabold sm:text-[2.125rem]">
+                <span className="font-display text-[1.75rem] leading-none font-extrabold sm:text-[1.875rem]">
                   {role.card.stat}
                 </span>
                 <span className="text-[13px] leading-[1.3] text-ink-soft">
                   {role.card.statLabel}
                 </span>
               </p>
-              <ul className="flex list-disc flex-col gap-1.5 pl-4.5 text-sm leading-[1.45] text-ink-soft">
+              <ul className="flex list-disc flex-col gap-1.5 pl-4.5 text-sm leading-[1.45] text-ink-soft lg:text-[15px]">
                 {role.card.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}

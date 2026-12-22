@@ -16,7 +16,7 @@ export function Research({ papers, intro }: { papers: readonly Publication[]; in
     <section id="research" aria-labelledby="research-title">
       <div className="wrap grid items-center gap-6 pt-6 pb-14 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14 lg:pt-12 lg:pb-24">
         <div className="flex flex-col gap-3">
-          <h2 id="research-title" className="text-[clamp(2.375rem,6vw,4rem)] leading-[0.95]">
+          <h2 id="research-title" className="section-title">
             Research
           </h2>
           <p className="text-mist">{intro}</p>
@@ -31,7 +31,7 @@ export function Research({ papers, intro }: { papers: readonly Publication[]; in
                   {!isPlaceholder(paper.venue ?? '') && paper.venue && ` · ${paper.venue}`}
                   {paper.credit === 'solo' ? ' · Solo author' : ' · Co-authored'}
                 </p>
-                <h3 className="text-[clamp(1.75rem,5vw,3.125rem)] leading-[0.98]">{paper.title}</h3>
+                <h3 className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.05]">{paper.title}</h3>
                 {paper.subtitle && <p className="font-semibold text-link">{paper.subtitle}</p>}
                 <p className="max-w-[60ch] text-[15px] text-ink-soft sm:text-base">
                   {paper.summary}
@@ -59,7 +59,7 @@ export function Research({ papers, intro }: { papers: readonly Publication[]; in
                         <dt className="text-[13px] leading-snug text-ink-muted first-letter:uppercase sm:text-sm">
                           {fact.label}
                         </dt>
-                        <dd className="font-display text-[clamp(1.75rem,6vw,3.25rem)] leading-none font-extrabold tabular-nums">
+                        <dd className="font-display text-[clamp(1.75rem,6vw,2.75rem)] leading-none font-extrabold tabular-nums">
                           {fact.value}
                         </dd>
                       </div>

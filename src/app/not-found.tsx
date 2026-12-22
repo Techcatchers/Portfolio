@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <main className="wrap flex min-h-svh flex-col justify-center gap-4 py-24">
       <p className="eyebrow text-lime">404</p>
-      <h1 className="text-[clamp(2.625rem,10vw,5rem)] leading-[0.92]">Page not found</h1>
+      <h1 className="text-[clamp(2.625rem,10vw,5rem)] leading-[1.02]">Page not found</h1>
       <p className="max-w-[46ch] text-mist">
         This page does not exist, or it moved when the portfolio was rebuilt.
       </p>

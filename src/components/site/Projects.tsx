@@ -65,7 +65,7 @@ export function Projects({
           <li key={project.id}>
             <article className="on-card card-face flex flex-col gap-2 rounded-[18px] p-5.5 shadow-[0_14px_28px_rgb(3_20_14/0.45)]">
               <p className="text-[13px] font-semibold text-ink-muted">{project.kind}</p>
-              <h3 className="text-[1.625rem] leading-[0.98] sm:text-[2rem]">{project.name}</h3>
+              <h3 className="text-[1.625rem] leading-[1.05] sm:text-[1.75rem]">{project.name}</h3>
               <p className="text-[15px] text-ink-soft">{project.summary}</p>
               <Highlights points={project.highlights} />
               <CardLinks links={project.links} />
@@ -76,7 +76,7 @@ export function Projects({
 
       <div className="wrap mt-6 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[0.95]">
+          <h3 className="text-[clamp(1.75rem,5vw,2.125rem)] leading-[1.05]">
             Earlier projects, {span}
           </h3>
           <p className="text-[15px] text-mist">{earlierIntro}</p>
@@ -110,7 +110,7 @@ export function Projects({
                   </span>
                 )}
               </p>
-              <h4 className="text-[1.5rem] leading-[0.98] sm:text-[1.875rem]">{item.name}</h4>
+              <h4 className="text-[1.5rem] leading-[1.05] sm:text-[1.625rem]">{item.name}</h4>
               <p className="text-[15px] text-ink-soft">{item.summary}</p>
               <Highlights points={item.highlights} />
               <p className="text-[13px] text-ink-muted">{item.stack.join(' · ')}</p>
@@ -143,7 +143,7 @@ function FeaturedProject({ project }: { project: Project }) {
         </p>
         <h3
           id={`${project.id}-title`}
-          className="text-[clamp(1.875rem,4.5vw,2.75rem)] leading-[0.95]"
+          className="text-[clamp(1.875rem,4.5vw,2.25rem)] leading-[1.05]"
         >
           {project.name}
         </h3>
@@ -193,7 +193,7 @@ function CardLinks({ links }: { links: Project['links'] }) {
 function Highlights({ points }: { points: readonly string[] }) {
   if (points.length === 0) return null;
   return (
-    <ul className="flex list-disc flex-col gap-1 pl-4.5 text-sm text-ink-soft">
+    <ul className="flex list-disc flex-col gap-1 pl-4.5 text-sm text-ink-soft lg:text-[15px]">
       {points.map((point) => (
         <li key={point}>{point}</li>
       ))}

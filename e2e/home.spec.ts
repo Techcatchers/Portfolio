@@ -72,6 +72,55 @@ const deckPeeks = (page: Page) =>
     }),
   );
 
+/**
+ * Headings in the display face whose lines touch: for each line break, the space between
+ * the line's lowest ink (a "g", "p" or "y") and the next line's highest (an "l" or a
+ * capital), measured from the glyphs themselves. Big Shoulders has long descenders, so a
+ * tight line height lets them reach the line below.
+ */
+const touchingHeadingLines = (page: Page) =>
+  page.evaluate(async () => {
+    await document.fonts.ready;
+    const ctx = document.createElement('canvas').getContext('2d');
+    if (!ctx) throw new Error('no canvas');
+    const touching: string[] = [];
+    for (const heading of document.querySelectorAll<HTMLElement>('h1, h2, h3, h4')) {
+      const style = getComputedStyle(heading);
+      if (!/^"?display\b/.test(style.fontFamily) || heading.offsetParent === null) continue;
+      const size = parseFloat(style.fontSize);
+      const leading = parseFloat(style.lineHeight) || size;
+      // The words in reading order, a new line wherever the text drops by half a line
+      // (cards are tilted, so the words of one line don't share an exact top).
+      const lines: string[] = [];
+      let lineTop: number | null = null;
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? '';
+        for (const word of text.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const top = range.getClientRects()[0]?.top;
+          if (top === undefined) continue;
+          if (lineTop === null || top - lineTop > leading / 2) {
+            lineTop = top;
+            lines.push(word[0]);
+          } else {
+            lines[lines.length - 1] += ` ${word[0]}`;
+          }
+        }
+      }
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      for (let i = 0; i + 1 < lines.length; i++) {
+        const above = ctx.measureText(lines[i] ?? '');
+        const below = ctx.measureText(lines[i + 1] ?? '');
+        const gap = leading - above.actualBoundingBoxDescent - below.actualBoundingBoxAscent;
+        if (gap < 0) touching.push(`${lines[i] ?? ''} / ${lines[i + 1] ?? ''}`);
+      }
+    }
+    return touching;
+  });
+
 test.describe('the page', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('./');
@@ -505,6 +554,9 @@ test.describe('every screen size', () => {
           );
         expect(new Set(offsets).size, `${label}: ${offsets.join(', ')}`).toBe(1);
       }
+
+      // No heading's lines touch, however its words wrap at this width.
+      expect(await touchingHeadingLines(page)).toEqual([]);
 
       // The pinned stage of the replay story fits on screen under the header.
       const stage = await page.locator('.story-grid').evaluate((node) => node.scrollHeight);

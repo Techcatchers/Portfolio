@@ -30,7 +30,7 @@ export function SiteFooter({
           <h2 id="about-title" className="eyebrow text-lime lg:pt-1.5">
             About me
           </h2>
-          <div className="flex max-w-[56ch] flex-col gap-4 text-[clamp(1rem,2.4vw,1.25rem)] leading-normal text-white">
+          <div className="flex max-w-[56ch] flex-col gap-4 text-[clamp(1rem,2.4vw,1.125rem)] leading-normal text-white">
             {about.map((paragraph) => (
               <p key={paragraph} className="text-pretty">
                 {paragraph.includes('{years}') ? (
@@ -53,7 +53,7 @@ export function SiteFooter({
         >
           <div className="flex min-w-0 flex-col gap-4">
             <p className="eyebrow text-lime">Contact</p>
-            <h2 id="contact-title" className="text-[clamp(2.25rem,7vw,4rem)] leading-[0.95]">
+            <h2 id="contact-title" className="text-[clamp(2.25rem,7vw,3.5rem)] leading-[1.05]">
               {contact.heading}
             </h2>
             <p className="max-w-[46ch] text-mist">{contact.text}</p>
