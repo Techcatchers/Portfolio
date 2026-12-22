@@ -110,11 +110,14 @@ const touchingHeadingLines = (page: Page) =>
           }
         }
       }
-      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      // Measured at 1000px and scaled: at the heading's own size, Linux rounds each letter's
+      // bounds up to a whole pixel, more than the gap itself.
+      ctx.font = `${style.fontWeight} 1000px ${style.fontFamily}`;
       for (let i = 0; i + 1 < lines.length; i++) {
         const above = ctx.measureText(lines[i] ?? '');
         const below = ctx.measureText(lines[i + 1] ?? '');
-        const gap = leading - above.actualBoundingBoxDescent - below.actualBoundingBoxAscent;
+        const ink = above.actualBoundingBoxDescent + below.actualBoundingBoxAscent;
+        const gap = leading - (ink / 1000) * size;
         if (gap < 0) touching.push(`${lines[i] ?? ''} / ${lines[i + 1] ?? ''}`);
       }
     }
