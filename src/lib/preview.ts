@@ -5,6 +5,12 @@ import { yearsSince } from './dates';
 /** The link-preview image, drawn by src/app/og.png/route.tsx at build time. */
 export const PREVIEW_IMAGE = { path: 'og.png', width: 1200, height: 630, type: 'image/png' };
 
+/**
+ * The image's design. Change it when the drawing changes, so the URL does too and
+ * LinkedIn, X and WhatsApp fetch the new one (2026-12-22: the dealt hand).
+ */
+export const PREVIEW_LOOK = 'dealt-hand';
+
 /** Initials from a name: "Rishabh Agrawal" is "RA". */
 export function initialsOf(name: string): string {
   return name
@@ -45,7 +51,10 @@ export function previewFacts(profile: Profile, papers: readonly Publication[], n
  */
 export function previewImage(profile: Profile, papers: readonly Publication[], now: Date) {
   const facts = previewFacts(profile, papers, now);
-  const version = createHash('sha256').update(JSON.stringify(facts)).digest('hex').slice(0, 10);
+  const version = createHash('sha256')
+    .update(JSON.stringify({ look: PREVIEW_LOOK, facts }))
+    .digest('hex')
+    .slice(0, 10);
   return {
     url: `${PREVIEW_IMAGE.path}?v=${version}`,
     width: PREVIEW_IMAGE.width,

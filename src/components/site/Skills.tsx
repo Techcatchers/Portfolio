@@ -13,7 +13,7 @@ export function Skills({ skills, intro }: { skills: Profile['skills']; intro: st
       className="wrap flex flex-col gap-5 py-12 lg:py-16"
     >
       <div className="flex flex-col gap-2">
-        <h2 id="skills-title" className="text-[clamp(1.875rem,4.5vw,2.25rem)] tracking-[-0.03em]">
+        <h2 id="skills-title" className="section-title">
           Skills
         </h2>
         <p className="text-mist">{intro}</p>
@@ -24,7 +24,7 @@ export function Skills({ skills, intro }: { skills: Profile['skills']; intro: st
             key={area.group}
             className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 border-t border-line py-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-4 sm:py-3.5"
           >
-            <dt className="pt-0.5 font-mono text-xs leading-snug text-lime sm:text-[13px]">
+            <dt className="font-display text-lg leading-tight font-extrabold text-lime sm:text-xl">
               {area.group}
             </dt>
             <dd>

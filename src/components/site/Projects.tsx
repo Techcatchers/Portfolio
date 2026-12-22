@@ -40,10 +40,10 @@ export function Projects({
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="flex flex-col gap-5 pt-10 pb-14"
+      className="lamp-pool flex flex-col gap-5 pt-10 pb-14"
     >
       <div className="wrap flex flex-wrap items-center justify-between gap-4">
-        <h2 id="projects-title" className="text-[clamp(1.875rem,4.5vw,2.25rem)] tracking-[-0.03em]">
+        <h2 id="projects-title" className="section-title">
           Projects
         </h2>
         <a href={github} className="btn btn-white min-h-12 px-5">
@@ -63,9 +63,9 @@ export function Projects({
       <ul className="deck deck-grid" aria-label="More projects">
         {others.map((project) => (
           <li key={project.id}>
-            <article className="on-card flex flex-col gap-2 rounded-[18px] bg-card p-5.5 text-ink">
-              <p className="font-mono text-xs text-ink-muted">{project.kind}</p>
-              <h3 className="text-[1.4375rem] leading-tight tracking-[-0.02em]">{project.name}</h3>
+            <article className="on-card card-face flex flex-col gap-2 rounded-[18px] p-5.5 shadow-[0_14px_28px_rgb(3_20_14/0.45)]">
+              <p className="text-[13px] font-semibold text-ink-muted">{project.kind}</p>
+              <h3 className="text-[1.625rem] leading-[0.98] sm:text-[2rem]">{project.name}</h3>
               <p className="text-[15px] text-ink-soft">{project.summary}</p>
               <Highlights points={project.highlights} />
               <CardLinks links={project.links} />
@@ -76,7 +76,9 @@ export function Projects({
 
       <div className="wrap mt-6 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-[1.625rem] tracking-[-0.02em]">Earlier projects, {span}</h3>
+          <h3 className="text-[clamp(1.75rem,5vw,2.5rem)] leading-[0.95]">
+            Earlier projects, {span}
+          </h3>
           <p className="text-[15px] text-mist">{earlierIntro}</p>
         </div>
         <DeckButtons deckId="earlier" prevLabel="Previous project" nextLabel="Next project" />
@@ -100,18 +102,18 @@ export function Projects({
                   />
                 </div>
               )}
-              <p className="flex min-h-5 items-center justify-between gap-2 font-mono text-xs text-ink-muted">
+              <p className="flex min-h-5 items-center justify-between gap-2 text-[13px] font-semibold text-ink-muted">
                 <span>{item.when ?? item.year}</span>
                 {item.badge && (
-                  <span className="rounded-full bg-ink px-2.5 py-0.5 font-sans text-xs font-semibold text-white">
+                  <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">
                     {item.badge}
                   </span>
                 )}
               </p>
-              <h4 className="text-[1.3125rem] tracking-[-0.01em]">{item.name}</h4>
+              <h4 className="text-[1.5rem] leading-[0.98] sm:text-[1.875rem]">{item.name}</h4>
               <p className="text-[15px] text-ink-soft">{item.summary}</p>
               <Highlights points={item.highlights} />
-              <p className="font-mono text-xs text-ink-muted">{item.stack.join(' · ')}</p>
+              <p className="text-[13px] text-ink-muted">{item.stack.join(' · ')}</p>
               {item.links.length > 0 && <CardLinks links={item.links} />}
             </article>
           </li>
@@ -127,7 +129,7 @@ function FeaturedProject({ project }: { project: Project }) {
   return (
     <article
       aria-labelledby={`${project.id}-title`}
-      className="deal on-card grid overflow-hidden rounded-[22px] bg-card text-ink lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+      className="deal on-card card-face grid overflow-hidden rounded-[22px] shadow-[0_30px_50px_-16px_rgb(3_20_14/0.8)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
     >
       {project.video && (
         <div className="grid content-center bg-card-sage p-3 sm:p-4">
@@ -135,13 +137,13 @@ function FeaturedProject({ project }: { project: Project }) {
         </div>
       )}
       <div className="flex min-w-0 flex-col gap-3 p-5 sm:p-8">
-        <p className="font-mono text-[13px] text-ink-muted">
+        <p className="text-sm font-semibold text-ink-muted">
           {project.kind}
           {project.credit === 'solo' && ' · Solo'}
         </p>
         <h3
           id={`${project.id}-title`}
-          className="text-[clamp(1.625rem,3vw,2rem)] leading-[1.1] tracking-[-0.02em]"
+          className="text-[clamp(1.875rem,4.5vw,2.75rem)] leading-[0.95]"
         >
           {project.name}
         </h3>
@@ -165,7 +167,7 @@ function FeaturedProject({ project }: { project: Project }) {
             })}
           </ol>
         )}
-        <p className="font-mono text-xs text-ink-muted">{project.stack.join(' · ')}</p>
+        <p className="text-[13px] text-ink-muted">{project.stack.join(' · ')}</p>
         {otherLinks.length > 0 && <CardLinks links={otherLinks} />}
         {store && <PlayBadge href={store.href} />}
       </div>

@@ -1,19 +1,28 @@
 @import 'tailwindcss';
 
 /*
- * H, the Plain Table (board H on the design canvas): plain words on a card table. Deep
- * felt green, white cards, and one bright accent, lime, which only ever sits on green
- * (on white it washes out). Shapes: cards are rounded (14 to 24px), every control is a
- * pill or a circle. A primary action is filled lime; a secondary one is outlined.
+ * H, the Plain Table, dealt as a hand (direction II on the design canvas, the owner's
+ * pick, 2026-12-22): plain words on a card table under a lamp. Felt green lit from above,
+ * falling off to a dark rim, with a fine grain; white cards that look like playing
+ * cards; and one bright accent, lime, which only ever sits on green (on white it washes
+ * out). Type: Big Shoulders, a condensed face from old signage, for headings and card
+ * indices; Hanken Grotesk for text. Shapes: cards are rounded (14 to 28px), every control
+ * is a pill or a circle. A primary action is filled lime; a secondary one is outlined.
  * Motion: only transform and opacity, and none at all with prefers-reduced-motion.
  */
 @theme {
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-display: var(--font-big-shoulders), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  /* Only for code-like text inside the replay story's drawing: no web font for it. */
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --color-felt: #0f3d2e;
   --color-felt-deep: #0b3125;
+  /* The table under the lamp: the dark rim, then the lit felt at the centre. */
+  --color-night: #072419;
+  --color-lamp: #236c50;
+  --color-lamp-mid: #175741;
+  --color-lamp-low: #14503c;
   --color-line: #23573f;
   --color-edge: #3d7a5f;
   --color-pip: #5b8a73;
@@ -21,6 +30,8 @@
   --color-card: #ffffff;
   --color-card-soft: #f1f6f2;
   --color-card-sage: #e7efe9;
+  /* A card face shades to this at its lower edge, as a card does under a lamp. */
+  --color-card-shade: #edf3ef;
   --color-rule: #e1e8e3;
   --color-ink: #17201b;
   --color-ink-soft: #3b4a41;
@@ -43,7 +54,7 @@
     /* The side gutter, and the sticky header's height (anchors land below it). */
     --pad: 1rem;
     --header-h: 60px;
-    background: var(--color-felt);
+    background: var(--color-night);
     color: #ffffff;
     color-scheme: dark;
     scroll-padding-top: calc(var(--header-h) + 12px);
@@ -62,10 +73,60 @@
     }
   }
 
+  /*
+   * The lamp: a pool of light over the hero, a fainter one further down, falling off
+   * to the dark rim. Painted once with the page: nothing about it moves or repaints.
+   * Not repeated: each gradient spans the whole body, and as a repeating background
+   * Chrome paints it as a page-sized image, 20× the paint work (on CI's small runner it
+   * crowds out the page's JavaScript and cost Lighthouse points).
+   */
   body {
+    position: relative;
+    isolation: isolate;
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.55;
+    background:
+      radial-gradient(420px 380px at 55% 300px, rgb(214 247 122 / 0.1), transparent 70%),
+      radial-gradient(
+        640px 800px at 52% 280px,
+        var(--color-lamp) 0%,
+        var(--color-lamp-mid) 32%,
+        transparent 74%
+      ),
+      radial-gradient(620px 760px at 48% 1300px, var(--color-lamp-low) 0%, transparent 70%),
+      var(--color-night);
+    background-repeat: no-repeat;
+  }
+  @media (min-width: 768px) {
+    body {
+      background:
+        radial-gradient(760px 560px at 50% 360px, rgb(214 247 122 / 0.1), transparent 70%),
+        radial-gradient(
+          1250px 980px at 50% 380px,
+          var(--color-lamp) 0%,
+          var(--color-lamp-mid) 30%,
+          transparent 72%
+        ),
+        radial-gradient(1200px 760px at 50% 1500px, var(--color-lamp-low) 0%, transparent 70%),
+        var(--color-night);
+      background-repeat: no-repeat;
+    }
+  }
+  /*
+   * The felt's grain: fine noise over the lamp light (and the pools further down),
+   * under everything else. The body is its own stacking context, so it blends with the
+   * table only; it comes last, so it lies over the pools.
+   */
+  body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.24;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1,
@@ -73,6 +134,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1;
     text-wrap: balance;
   }
 
@@ -106,11 +169,91 @@
     padding-right: max(var(--pad), env(safe-area-inset-right));
   }
 
+  /* A small label, lettered like a sign over a card table. */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.06em;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  /* A pool of lamp light on the table behind a section, under the grain. */
+  .lamp-pool {
+    position: relative;
+  }
+  .lamp-pool::before {
+    content: '';
+    position: absolute;
+    inset: -80px 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      rgb(35 108 80 / 0.75),
+      rgb(23 87 65 / 0.35) 50%,
+      transparent
+    );
+  }
+
+  /* A section's heading: big, condensed, tight (smaller on phones). */
+  .section-title {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    line-height: 0.95;
+  }
+  @media (min-width: 640px) {
+    .eyebrow {
+      font-size: 1.25rem;
+    }
+  }
+
+  /*
+   * A card face: white, shading at its lower edge as a card does under a lamp. A
+   * playing card (.pc) adds its index in two corners and a frame; a card in the hand
+   * (.pc-sm) is the small one.
+   */
+  .card-face {
+    background: linear-gradient(
+      170deg,
+      var(--color-card) 0%,
+      var(--color-card) 65%,
+      var(--color-card-shade) 100%
+    );
+    color: var(--color-ink);
+  }
+  .pc {
+    --frame: var(--color-lime);
+    position: relative;
+    box-shadow:
+      0 0 0 var(--ring, 4px) var(--frame),
+      0 2px 0 var(--ring, 4px) rgb(3 20 14 / 0.25),
+      var(--lift, 0 30px 50px -16px rgb(3 20 14 / 0.8));
+  }
+  .pc-index {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--font-display);
+    font-size: var(--index-size, 1.125rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-on-lime);
+    white-space: nowrap;
+  }
+  .pc-index svg {
+    color: var(--color-epic-deep);
+  }
+  .pc-index-top {
+    left: var(--index-x, 12px);
+    top: var(--index-y, 11px);
+  }
+  .pc-index-bottom {
+    right: var(--index-x, 12px);
+    bottom: var(--index-y, 11px);
+    transform: rotate(180deg);
   }
 
   /* Buttons: pills, at least 48px tall, one line. */
@@ -122,7 +265,7 @@
     min-height: 3rem;
     padding: 0 1.5rem;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
     text-decoration: none;
@@ -246,9 +389,8 @@
     background: var(--color-lime);
     color: var(--color-on-lime);
     font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-size: 13px;
+    font-weight: 900;
     transform: rotate(-6deg);
   }
   @media (min-width: 1024px) {
@@ -262,7 +404,7 @@
       height: 34px;
     }
     .mark span {
-      font-size: 13px;
+      font-size: 14px;
     }
   }
 
@@ -296,7 +438,7 @@
     max-height: calc(100dvh - var(--header-h));
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--color-felt-deep);
+    background: var(--color-night);
     border-bottom: 1px solid var(--color-line);
     box-shadow: 0 24px 48px rgb(4 24 17 / 0.5);
   }
@@ -368,92 +510,180 @@
   }
 
   /*
-   * The hero's card stack: on phones one wide card over a lime one; from 1024px a tall
-   * card with my photo, over lime and sage cards fanned out behind it.
+   * The hero's card: a playing card with my photo, my initials in two corners and a
+   * lime frame. On phones it lies across the column, the photo beside my name; from
+   * 1024px it stands up beside the headline, turned a little, as if just dealt.
    */
-  .stack {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    max-width: 30rem;
-    padding: 0 10px 8px 0;
-  }
-  .stack::before,
-  .stack::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    border-radius: 16px;
-  }
-  .stack::before {
-    display: none;
-    background: var(--color-card-sage);
-  }
-  .stack::after {
-    inset: 8px 0 0 10px;
-    background: var(--color-lime);
-    transform: rotate(2.5deg);
-  }
-  .stack-card {
-    display: grid;
-    grid-template-columns: 100px minmax(0, 1fr);
-    gap: 14px;
+  .hero-card {
+    --index-size: 17px;
+    display: flex;
     align-items: center;
-    padding: 10px;
+    gap: 16px;
+    margin: 6px 4px;
+    padding: 14px 40px;
     border-radius: 16px;
-    background: var(--color-card);
-    color: var(--color-ink);
-    box-shadow: 0 12px 24px rgb(4 24 17 / 0.4);
+    transform: rotate(-1.5deg);
   }
-  .stack-photo {
+  .hero-photo {
     display: block;
-    width: 100px;
-    height: 112px;
-    border-radius: 10px;
+    flex: none;
+    width: 104px;
+    height: 136px;
+    border-radius: 8px;
     object-fit: cover;
   }
+  @media (max-width: 359px) {
+    .hero-card {
+      gap: 12px;
+      padding-inline: 34px;
+    }
+    .hero-photo {
+      width: 84px;
+      height: 112px;
+    }
+  }
   @media (min-width: 1024px) {
-    .stack {
-      justify-self: center;
-      width: 350px;
-      max-width: none;
-      height: 450px;
-      padding: 20px 0 0 30px;
-    }
-    .stack::before,
-    .stack::after {
-      inset: auto;
-      width: 280px;
-      height: 400px;
-      border-radius: 18px;
-    }
-    .stack::before {
-      display: block;
-      z-index: -2;
-      left: 70px;
-      top: 30px;
-      transform: rotate(9deg);
-    }
-    .stack::after {
-      left: 50px;
-      top: 24px;
-      transform: rotate(4deg);
-    }
-    .stack-card {
-      display: flex;
+    .hero-card {
+      --index-size: 22px;
+      --index-x: 14px;
+      --index-y: 12px;
+      --lift: 0 40px 70px -18px rgb(3 20 14 / 0.8);
       flex-direction: column;
       align-items: stretch;
-      gap: 10px;
-      width: 290px;
-      height: 410px;
-      padding: 14px;
-      border: 3px solid var(--color-lime);
+      gap: 0;
+      justify-self: center;
+      width: 300px;
+      height: 420px;
+      margin: 10px 0 20px;
+      padding: 52px 30px 0;
       border-radius: 18px;
-      box-shadow: 0 24px 48px rgb(4 24 17 / 0.45);
+      transform: rotate(3deg);
     }
-    .stack-photo {
+    .hero-photo {
       width: 100%;
-      height: 180px;
+      height: 250px;
+      border-radius: 10px;
+    }
+  }
+
+  /* The paper: the big card, face up, its first number in the corners. */
+  .paper-card {
+    --index-size: 20px;
+    --index-x: 13px;
+    --index-y: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 58px 24px 52px;
+    border-radius: 18px;
+    transform: rotate(-0.8deg);
+  }
+  @media (min-width: 640px) {
+    .paper-card {
+      padding: 54px 64px 48px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .paper-card {
+      --index-size: 30px;
+      --index-x: 18px;
+      --index-y: 16px;
+      --lift: 0 44px 80px -24px rgb(3 20 14 / 0.8);
+      gap: 14px;
+      border-radius: 22px;
+      transform: rotate(-1deg);
+    }
+  }
+
+  /*
+   * The achievements, dealt as a hand: small playing cards, each turned a little, framed
+   * by how rare it is. On phones the hand is a deck to swipe; from 768px it lies on the
+   * table in rows of three, and from 1280px as one row of six.
+   */
+  .hand {
+    gap: 12px;
+    padding-block: 26px 36px;
+  }
+  /* About 1.6 cards show at any phone width, so the next one always peeks out. */
+  .hand > li {
+    flex-basis: min(240px, calc((100% + var(--pad) - 12px) / 1.6));
+  }
+  .hand-card {
+    --ring: 3px;
+    --index-size: 18px;
+    --lift: 0 18px 30px -12px rgb(3 20 14 / 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 240px;
+    padding: 40px 18px 36px;
+    border-radius: 14px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hand-card[data-rarity='epic'] {
+    --frame: var(--color-epic);
+  }
+  .hand-card[data-rarity='rare'] {
+    --frame: var(--color-rare);
+  }
+  .hand > li:nth-child(6n + 1) > .hand-card {
+    transform: translateY(6px) rotate(-3deg);
+  }
+  .hand > li:nth-child(6n + 2) > .hand-card {
+    transform: translateY(-4px) rotate(2deg);
+  }
+  .hand > li:nth-child(6n + 3) > .hand-card {
+    transform: translateY(8px) rotate(-1.5deg);
+  }
+  .hand > li:nth-child(6n + 4) > .hand-card {
+    transform: rotate(2.5deg);
+  }
+  .hand > li:nth-child(6n + 5) > .hand-card {
+    transform: translateY(6px) rotate(-2deg);
+  }
+  .hand > li:nth-child(6n) > .hand-card {
+    transform: translateY(-2px) rotate(1.5deg);
+  }
+  /* A card picked up: it straightens and lifts. */
+  @media (hover: hover) {
+    .hand > li > .hand-card:hover {
+      transform: translateY(-12px);
+    }
+  }
+  @media (min-width: 768px) {
+    .hand {
+      display: grid;
+      grid-template-columns: repeat(3, 180px);
+      justify-content: center;
+      gap: 30px 7px;
+      padding: 30px var(--pad) 16px;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+    .hand-card {
+      --index-size: 20px;
+      --lift: 0 26px 44px -14px rgb(3 20 14 / 0.75);
+      min-height: 304px;
+      padding: 46px 17px 40px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .hand {
+      grid-template-columns: repeat(6, 180px);
+    }
+  }
+  /* Without the script, a phone shows the hand as a grid, like the other decks. */
+  :root:not(.js) .hand {
+    grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+  }
+  @media (min-width: 768px) {
+    :root:not(.js) .hand {
+      grid-template-columns: repeat(3, 180px);
+    }
+  }
+  @media (min-width: 1280px) {
+    :root:not(.js) .hand {
+      grid-template-columns: repeat(6, 180px);
     }
   }
 
@@ -773,6 +1003,41 @@
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+    /*
+     * The hand: on phones it is a sideways deck, and nothing inside a deck moves on a
+     * vertical scroll, so the hand slides in as one. From 768px it lies on the table,
+     * and each card is dealt in turn, flicked in from below with a twist.
+     */
+    .hand {
+      animation: deal-row linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @media (min-width: 768px) {
+      .hand {
+        animation: none;
+      }
+      .deal-hand {
+        animation: deal-hand linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+      .deal-hand:nth-child(2) {
+        animation-range: entry 8% entry 68%;
+      }
+      .deal-hand:nth-child(3) {
+        animation-range: entry 16% entry 76%;
+      }
+      .deal-hand:nth-child(4) {
+        animation-range: entry 24% entry 84%;
+      }
+      .deal-hand:nth-child(5) {
+        animation-range: entry 32% entry 92%;
+      }
+      .deal-hand:nth-child(6) {
+        animation-range: entry 40% entry 100%;
+      }
+    }
 
     .story {
       height: 300svh;
@@ -930,6 +1195,23 @@
 @keyframes deal {
   from {
     transform: translateY(28px) rotate(-1.5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+/* A whole row slides up without turning: turned, a full-width row would poke out sideways. */
+@keyframes deal-row {
+  from {
+    transform: translateY(28px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes deal-hand {
+  from {
+    transform: translateY(64px) rotate(-7deg);
   }
   to {
     transform: none;

@@ -65,9 +65,11 @@ describe('home page', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'I build AI agents and the backends they run on.',
     );
-    expect(screen.getByText(/\d+\+ years shipping Python and TypeScript/)).toBeInTheDocument();
-    expect(screen.queryByText(/\{years\}/)).not.toBeInTheDocument();
     const hero = region(profile.headline);
+    expect(
+      hero.getByText(/^Senior backend and applied AI engineer, \d+\+ years, Bengaluru/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\{years\}/)).not.toBeInTheDocument();
     expect(hero.getByRole('link', { name: 'Get CV' })).toHaveAttribute('href', profile.cvUrl);
     expect(hero.getByRole('link', { name: 'Email me' })).toHaveAttribute(
       'href',
@@ -79,9 +81,15 @@ describe('home page', () => {
       'src',
       '/images/rishabh.jpg',
     );
+    // The photo is a playing card: my name and title on it, no numbers (they're further
+    // down, each shown once), and the initials in two corners, hidden from screen readers.
+    expect(hero.getByText(profile.title)).toBeInTheDocument();
     for (const stat of profile.stats) {
-      expect(hero.getByText(stat.label)).toBeInTheDocument();
+      expect(hero.queryByText(stat.label)).not.toBeInTheDocument();
     }
+    const corners = document.querySelectorAll('#top .pc-index');
+    expect([...corners].map((corner) => corner.textContent)).toEqual(['RA', 'RA']);
+    for (const corner of corners) expect(corner).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('keeps GitHub in the header, and the CV out of it', () => {
@@ -91,7 +99,7 @@ describe('home page', () => {
     expect(header.getByRole('link', { name: profile.name })).toHaveAttribute('href', '#top');
   });
 
-  it('leads with the paper, with no venue yet and its arXiv link hidden until known', () => {
+  it('leads with the paper, with no venue yet and its arXiv button dashed until known', () => {
     const research = region('Research');
     expect(
       research.getByRole('heading', { level: 3, name: /Deterministic Replay/ }),
@@ -100,7 +108,11 @@ describe('home page', () => {
     expect(research.getByText('Under review, 2026 · Solo author')).toBeInTheDocument();
     expect(research.getByText('tokens saved so far')).toBeInTheDocument();
     expect(screen.queryByText(/venue/i)).not.toBeInTheDocument();
-    expect(research.queryByText('Read on arXiv')).not.toBeInTheDocument();
+    // The button is there, dashed, and goes nowhere until the link exists.
+    const arxiv = research.getByText('Read on arXiv');
+    expect(arxiv.closest('[data-placeholder]')).toHaveAttribute('data-placeholder', 'ARXIV_URL');
+    expect(arxiv.closest('a')).toBeNull();
+    expect(research.queryByRole('link', { name: /arXiv/ })).not.toBeInTheDocument();
   });
 
   it('tells how the replay engine works in three steps, in words as well as the drawing', () => {
@@ -114,11 +126,24 @@ describe('home page', () => {
     }
   });
 
-  it('shows every achievement, and no awards list', () => {
+  it('deals every achievement as a card, biggest first, framed by rarity, and no awards list', () => {
     const section = region('Achievements');
-    for (const item of achievements) {
-      expect(section.getByText(item.value)).toBeInTheDocument();
-    }
+    const hand = section.getByRole('list', { name: 'Achievements, biggest first' });
+    const cards = within(hand).getAllByRole('article');
+    expect(cards).toHaveLength(achievements.length);
+    achievements.forEach((item, index) => {
+      const card = cards[index] as HTMLElement;
+      expect(within(card).getByText(item.value)).toBeInTheDocument();
+      expect(card).toHaveAttribute('data-rarity', item.rarity);
+      // Its number in two corners, as decoration: the card says it in words.
+      const corners = card.querySelectorAll('.pc-index');
+      expect(corners).toHaveLength(2);
+      for (const corner of corners) expect(corner).toHaveAttribute('aria-hidden', 'true');
+      // Where it happened links to that role's card in Experience.
+      const where = within(card).getByRole('link', { name: `${item.where} (see the role)` });
+      expect(where).toHaveAttribute('href', `#role-${item.role}`);
+      expect(document.getElementById(`role-${item.role}`)?.closest('#work')).not.toBeNull();
+    });
     expect(screen.queryByRole('heading', { name: 'Awards' })).not.toBeInTheDocument();
     expect(screen.queryByText(/HackerRank Gold/)).not.toBeInTheDocument();
   });

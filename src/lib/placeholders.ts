@@ -2,14 +2,14 @@
  * Placeholders mark content we don't have yet, such as `[ARXIV_URL]`.
  * They are allowed while building, render as plain text (never as a dead link),
  * and block the launch: `npm run check:launch` fails while any remain, except the
- * ones the page hides until they're filled. Every key is in LAUNCH-CHECKLIST.md.
+ * ones the owner chose to go live with. Every key is in LAUNCH-CHECKLIST.md.
  */
 
 /**
- * Keys the page leaves out until they're filled, so the site went live without them
- * (the owner's call, 2026-12-21): the paper's arXiv link arrives later.
+ * Keys the site may go live with (the owner's calls): the paper's arXiv link arrives
+ * later, and until then its button shows dashed and does nothing (2026-12-22).
  */
-export const HIDDEN_UNTIL_FILLED: ReadonlySet<string> = new Set(['ARXIV_URL']);
+export const PENDING_AT_LAUNCH: ReadonlySet<string> = new Set(['ARXIV_URL']);
 
 const PLACEHOLDER_EXACT = /^\[([A-Z][A-Z0-9_]*)\]$/;
 const PLACEHOLDER_ANYWHERE = /\[([A-Z][A-Z0-9_]*)\]/g;
@@ -46,7 +46,7 @@ export function findPlaceholders(value: unknown, path = '$'): PlaceholderHit[] {
   return [];
 }
 
-/** The placeholders that block the launch: every one the page would show. */
+/** The placeholders that block the launch: every one but those the owner chose to go live with. */
 export function launchBlockers(hits: readonly PlaceholderHit[]): PlaceholderHit[] {
-  return hits.filter((hit) => !HIDDEN_UNTIL_FILLED.has(hit.key));
+  return hits.filter((hit) => !PENDING_AT_LAUNCH.has(hit.key));
 }

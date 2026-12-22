@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, DM_Mono, DM_Sans } from 'next/font/google';
+import { Hanken_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Analytics } from '@/components/Analytics';
 import { profile, publications } from '@/content';
@@ -11,22 +12,31 @@ import { bootScript } from '@/lib/progress';
 import { SITE_URL } from '@/lib/structured-data';
 import './globals.css';
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-bricolage',
+// Big Shoulders for headings and card indices (800, and 900 for the indices); Hanken
+// Grotesk for text. No mono web font: the replay story's drawing uses the system's.
+// Big Shoulders comes from the @fontsource files the link preview draws with: Next has
+// no stored metrics for it, but it measures a local file, so the fallback shown until
+// it loads is sized to match and the headline doesn't jump when it swaps in.
+const display = localFont({
+  src: [
+    {
+      path: '../../node_modules/@fontsource/big-shoulders/files/big-shoulders-latin-800-normal.woff2',
+      weight: '800',
+      style: 'normal',
+    },
+    {
+      path: '../../node_modules/@fontsource/big-shoulders/files/big-shoulders-latin-900-normal.woff2',
+      weight: '900',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-big-shoulders',
   display: 'swap',
 });
-const sans = DM_Sans({
+const sans = Hanken_Grotesk({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-const mono = DM_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-dm-mono',
+  variable: '--font-hanken',
   display: 'swap',
 });
 
@@ -50,7 +60,8 @@ export const metadata: Metadata = {
     images: [image],
   },
   twitter: { card: 'summary_large_image', title, description: profile.headline, images: [image] },
-  robots: { index: true, follow: true },
+  // Lets Google show the link preview large in results and Discover, not as a thumbnail.
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
   icons: siteIcons(),
   // Google Search Console ownership, for the URL-prefix property of SITE_URL (2026-12-21).
   // Keep it: without the tag, Google stops treating the site as verified.
@@ -61,7 +72,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0f3d2e',
+  // The header's colour, the table's dark rim (--color-night).
+  themeColor: '#072419',
   colorScheme: 'dark',
 };
 
@@ -71,7 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       lang="en"
       // The boot script adds `js` to <html> before React hydrates.
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript() }} />

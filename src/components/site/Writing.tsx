@@ -4,29 +4,27 @@ import { formatMonthOf } from '@/lib/dates';
 import { ArrowUpRightIcon, PlatformLogo } from './icons';
 
 /**
- * Every article, newest first, with the date its publisher shows. A white section: the
- * numbers first, then one row per article with its site's logo, its date and a line on
- * what it covers. The whole row is the link, and the arrow says so on touch screens too.
+ * Every article, newest first, with the date its publisher shows. One big card on the
+ * table: the numbers first, then one row per article with its site's logo, its date and
+ * a line on what it covers. The whole row is the link, and the arrow says so on touch
+ * screens too.
  */
 export function Writing({ writing }: { writing: WritingContent }) {
   return (
-    <section id="writing" aria-labelledby="writing-title" className="on-card bg-card text-ink">
-      <div className="wrap grid gap-7 py-12 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-14 lg:py-16">
+    <section id="writing" aria-labelledby="writing-title" className="wrap pt-6 pb-14 lg:pb-20">
+      <div className="on-card card-face grid gap-7 rounded-[24px] px-5 py-8 shadow-[0_30px_50px_-16px_rgb(3_20_14/0.8)] sm:rounded-[28px] sm:p-10 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-14 lg:p-14">
         <div className="flex flex-col gap-5 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-          <h2
-            id="writing-title"
-            className="text-[clamp(1.875rem,4.5vw,2.25rem)] tracking-[-0.03em]"
-          >
+          <h2 id="writing-title" className="section-title">
             Writing
           </h2>
           <dl className="grid grid-cols-2 gap-3">
             {writing.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="grid content-start gap-1.5 rounded-2xl bg-card-soft px-4 pt-4 pb-3"
+                className="grid content-start gap-1.5 border-t border-rule pt-3"
               >
                 <dt className="row-start-2 text-sm leading-snug text-ink-soft">{stat.label}</dt>
-                <dd className="row-start-1 font-display text-[clamp(1.75rem,6vw,2.125rem)] leading-none font-extrabold tracking-[-0.03em]">
+                <dd className="row-start-1 font-display text-[clamp(2rem,7vw,3rem)] leading-none font-extrabold">
                   {stat.value}
                 </dd>
                 {stat.link && (
@@ -55,7 +53,7 @@ export function Writing({ writing }: { writing: WritingContent }) {
                 <span aria-hidden="true">·</span>
                 <time dateTime={article.published}>{formatMonthOf(article.published)}</time>
               </p>
-              <h3 className="col-start-1 text-[1.0625rem] leading-snug font-bold tracking-[-0.01em] sm:text-lg">
+              <h3 className="col-start-1 text-[1.3125rem] leading-[1.05] sm:text-[1.75rem]">
                 <SmartLink
                   href={article.href}
                   className="underline-offset-4 group-hover:underline after:absolute after:inset-0"

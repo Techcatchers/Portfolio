@@ -50,7 +50,7 @@ describe('findPlaceholders', () => {
 });
 
 describe('launchBlockers', () => {
-  it('lets through only the arXiv link, which the page hides until filled', () => {
+  it('lets through only the arXiv link, which the page shows dashed until filled', () => {
     const hits = [
       { key: 'ARXIV_URL', path: '$.links[0].href' },
       { key: 'PAPER_VENUE', path: '$.venue' },
