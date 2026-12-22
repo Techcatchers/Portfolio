@@ -346,7 +346,7 @@ describe('home page', () => {
     const paragraphs = site.about.map((text) =>
       footer.getByText(fillYears(text, years).replace(/\s+/g, ' ')),
     );
-    for (const paragraph of paragraphs) expect(paragraph.tagName).toBe('P');
+    for (const paragraph of paragraphs) expect(paragraph.closest('p')).not.toBeNull();
     expect(
       footer.getByText(`doing it professionally for ${String(years)}+ years`, { exact: false }),
     ).toBeInTheDocument();

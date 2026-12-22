@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
   typedRoutes: true,
+  // Bundles the page's own script at build time (src/lib/site-script.ts).
+  serverExternalPackages: ['esbuild'],
 };
 
 export default nextConfig;

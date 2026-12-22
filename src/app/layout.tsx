@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import { Hanken_Grotesk } from 'next/font/google';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
-import { Analytics } from '@/components/Analytics';
 import { profile, publications } from '@/content';
 import { fillYears } from '@/lib/career';
 import { yearsSince } from '@/lib/dates';
 import { siteIcons } from '@/lib/icons';
 import { previewImage } from '@/lib/preview';
 import { bootScript } from '@/lib/progress';
+import { siteScript } from '@/lib/site-script';
 import { SITE_URL } from '@/lib/structured-data';
 import './globals.css';
 
@@ -77,7 +77,11 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+/**
+ * `data-site` marks our own two scripts: the build takes every other one, Next.js's, out
+ * of the finished page (src/lib/static-html.ts).
+ */
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang="en"
@@ -86,11 +90,15 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       className={`${display.variable} ${sans.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript() }} />
+        <script data-site="boot" dangerouslySetInnerHTML={{ __html: bootScript() }} />
       </head>
       <body className="antialiased">
         {children}
-        <Analytics />
+        <script
+          type="module"
+          data-site="main"
+          dangerouslySetInnerHTML={{ __html: await siteScript() }}
+        />
       </body>
     </html>
   );

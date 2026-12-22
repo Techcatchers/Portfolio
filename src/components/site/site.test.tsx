@@ -1,17 +1,19 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_PROGRESS, progressStore } from '@/lib/progress';
+import { startDecks } from '@/client/decks';
+import { startMenu } from '@/client/menu';
+import { startSeen } from '@/client/seen';
+import { fillCareerYears } from '@/client/years';
+import { progressStore } from '@/lib/progress';
 import { CareerYears } from './CareerYears';
 import { DeckButtons } from './DeckButtons';
 import { Menu } from './Menu';
-import { SectionTracker } from './SectionTracker';
 import { SeenCounter, SeenMark } from './SeenCounter';
 import { SECTION_IDS } from './sections';
 
-function resetProgress() {
-  act(() => {
-    progressStore.update(() => DEFAULT_PROGRESS);
-  });
+/** The visitor's progress, as if they had seen these sections. */
+function setSeen(seen: string[]) {
+  progressStore.update(() => ({ seen }));
 }
 
 /** jsdom has no matchMedia; this one answers `matches` and records listeners. */
@@ -49,6 +51,7 @@ describe('DeckButtons', () => {
     deck.scrollBy = scrollBy;
     document.body.append(deck);
     render(<DeckButtons deckId="roles" prevLabel="Previous role" nextLabel="Next role" />);
+    startDecks();
     return { deck, scrollBy };
   }
 
@@ -98,6 +101,7 @@ describe('DeckButtons', () => {
 
   it('does nothing without its deck', () => {
     render(<DeckButtons deckId="missing" prevLabel="Previous" nextLabel="Next" />);
+    startDecks();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByRole('button', { name: 'Next' })).toHaveAttribute('aria-disabled', 'false');
   });
@@ -114,6 +118,7 @@ describe('Menu', () => {
         <p>Outside</p>
       </>,
     );
+    startMenu();
     const details = document.querySelector('details') as HTMLDetailsElement;
     const open = () => {
       details.open = true;
@@ -123,6 +128,7 @@ describe('Menu', () => {
 
   it('is a disclosure with a named button, so it works without the script', () => {
     const { details } = renderMenu();
+    expect(details.tagName).toBe('DETAILS');
     expect(details.querySelector('summary')).toHaveTextContent(/Open menu/);
     expect(details.querySelector('summary')).toHaveTextContent(/Close menu/);
     expect(details.open).toBe(false);
@@ -174,23 +180,29 @@ describe('Menu on a wide window', () => {
         <a href="#top">Top</a>
       </Menu>,
     );
+    startMenu();
     const details = document.querySelector('details') as HTMLDetailsElement;
     details.open = true;
     wide = true;
-    act(() => listeners.get('(min-width: 1024px)')?.());
+    listeners.get('(min-width: 1024px)')?.();
     expect(details.open).toBe(false);
+  });
+
+  it('does nothing on a page without a menu, such as the 404 page', () => {
+    expect(startMenu).not.toThrow();
   });
 });
 
 describe('seen sections', () => {
-  beforeEach(resetProgress);
+  beforeEach(() => {
+    setSeen([]);
+  });
 
   it('counts the sections seen, with a pip for each', () => {
     render(<SeenCounter />);
+    startSeen();
     expect(screen.getByText(`0 of ${String(SECTION_IDS.length)} seen`)).toBeInTheDocument();
-    act(() => {
-      progressStore.update(() => ({ seen: ['research', 'work', 'retired-id'] }));
-    });
+    setSeen(['research', 'work', 'retired-id']);
     expect(screen.getByText(`2 of ${String(SECTION_IDS.length)} seen`)).toBeInTheDocument();
     expect(document.querySelectorAll('.pip[data-on]')).toHaveLength(2);
   });
@@ -202,12 +214,11 @@ describe('seen sections', () => {
         <SeenMark id="work" />
       </>,
     );
-    expect(screen.queryByText('Seen')).not.toBeInTheDocument();
-    act(() => {
-      progressStore.update(() => ({ seen: ['work'] }));
-    });
+    startSeen();
+    expect(screen.getByText('Seen')).not.toBeVisible();
+    setSeen(['work']);
     expect(screen.getByText(/1 of \d sections seen/)).toBeInTheDocument();
-    expect(screen.getByText('Seen')).toBeInTheDocument();
+    expect(screen.getByText('Seen')).toBeVisible();
   });
 
   it('marks a section seen once enough of it has been on screen', () => {
@@ -232,10 +243,8 @@ describe('seen sections', () => {
       section.id = id;
       document.body.append(section);
     }
-    act(() => {
-      progressStore.update(() => ({ seen: ['work'] }));
-    });
-    const { unmount } = render(<SectionTracker />);
+    setSeen(['work']);
+    startSeen();
     expect(observed.map((element) => element.id)).toEqual(['research']);
 
     const entry = (ratio: number, height: number) =>
@@ -244,39 +253,31 @@ describe('seen sections', () => {
         intersectionRatio: ratio,
         intersectionRect: { height },
       }) as unknown as IntersectionObserverEntry;
-    act(() => {
-      report([entry(0.1, 50)], {} as IntersectionObserver);
-    });
+    report([entry(0.1, 50)], {} as IntersectionObserver);
     expect(progressStore.getSnapshot().seen).toEqual(['work']);
-    act(() => {
-      report([entry(0.7, 500)], {} as IntersectionObserver);
-    });
+    report([entry(0.7, 500)], {} as IntersectionObserver);
     expect(progressStore.getSnapshot().seen).toEqual(['work', 'research']);
     expect(unobserved.map((element) => element.id)).toEqual(['research']);
-    unmount();
     document.getElementById('research')?.remove();
     document.getElementById('work')?.remove();
   });
 
   it('does nothing where IntersectionObserver is missing', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
-    expect(() => render(<SectionTracker />)).not.toThrow();
+    expect(startSeen).not.toThrow();
   });
 });
 
 describe('CareerYears', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("fills {years} from today's month, so the count climbs by itself", () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2027-08-15T00:00:00Z'));
+  it("fills {years} from the visitor's own month, so the count climbs by itself", () => {
     render(
       <p>
         <CareerYears text="{years}+ years" start="2019-07" buildMonth="2026-12" />
       </p>,
     );
+    // From the build, for search engines and visitors without JavaScript.
+    expect(screen.getByText('7+ years')).toBeInTheDocument();
+    fillCareerYears(new Date('2027-08-15T00:00:00Z'));
     expect(screen.getByText('8+ years')).toBeInTheDocument();
   });
 });

@@ -1,15 +1,9 @@
-'use client';
-
-import { useSyncExternalStore } from 'react';
-import { careerProgress, fillYears, monthKey, monthStart } from '@/lib/career';
-
-const subscribe = () => () => undefined;
+import { careerProgress, fillYears, monthStart } from '@/lib/career';
 
 /**
- * Text with `{years}` filled in from today's month in the visitor's browser, so the
- * count climbs by itself. The static HTML carries the build month, so search engines and
- * visitors without JavaScript still read a sensible number, and hydration moves it to
- * the real month without a mismatch.
+ * Text with `{years}` filled in from the month of the build, so search engines and
+ * visitors without JavaScript read a sensible number. `src/client/years.ts` then fills it
+ * in from the visitor's own date, so the count climbs by itself.
  */
 export function CareerYears({
   text,
@@ -22,10 +16,9 @@ export function CareerYears({
   /** The month the page was built, `YYYY-MM`. */
   buildMonth: string;
 }) {
-  const month = useSyncExternalStore(
-    subscribe,
-    () => monthKey(new Date()),
-    () => buildMonth,
+  return (
+    <span data-career-start={start} data-career-text={text} suppressHydrationWarning>
+      {fillYears(text, careerProgress(start, monthStart(buildMonth)).years)}
+    </span>
   );
-  return <>{fillYears(text, careerProgress(start, monthStart(month)).years)}</>;
 }

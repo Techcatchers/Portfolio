@@ -610,6 +610,21 @@ test.describe('more articles', () => {
   });
 });
 
+test.describe('weight', () => {
+  // Next.js builds the page and stays out of it (scripts/strip-framework.ts). If its
+  // scripts come back, a phone runs 190 KB of JavaScript for a menu and some arrows.
+  test('loads no script file: the page carries its own small one', async ({ page }) => {
+    const scripts: string[] = [];
+    page.on('request', (request) => {
+      if (request.resourceType() === 'script') scripts.push(request.url());
+    });
+    await page.goto('./');
+    await page.waitForLoadState('networkidle');
+    expect(scripts).toEqual([]);
+    await expect(page.locator('script[data-site="main"]')).toHaveCount(1);
+  });
+});
+
 test.describe('analytics', () => {
   test('sends nothing to Cloudflare from anywhere but the live site', async ({ page }) => {
     const beacons: string[] = [];

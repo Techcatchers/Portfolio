@@ -87,7 +87,6 @@ describe('createProgressStore', () => {
     store.subscribe(listener)();
     store.update(() => ({ seen: ['x'] }));
     expect(listener).not.toHaveBeenCalled();
-    expect(store.getServerSnapshot()).toBe(DEFAULT_PROGRESS);
   });
 });
 
