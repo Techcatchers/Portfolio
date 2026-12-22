@@ -33,3 +33,22 @@ export function runAtMedian(results, id, scores) {
   if (!run) throw new Error(`No run scored the median ${String(scores[id])} in ${id}`);
   return run;
 }
+
+/**
+ * The rating of a typical CI machine: the median Lighthouse `benchmarkIndex` over 15 CI
+ * runs (2026-12-21 and 22), which ranged from 2,305 to 4,049.
+ */
+export const TYPICAL_RATING = 2900;
+
+/**
+ * How much to slow the CPU down on a machine with this rating, so that every machine tests
+ * the same imaginary device. Lighthouse multiplies the machine's own times by a fixed
+ * number (4 for its phone), whatever the machine, so a slow runner tests a slower phone:
+ * of those 15 runs, five of the seven slowest scored 99 and seven of the eight fastest
+ * scored 100. Its guide says to calibrate (docs/throttling.md). In proportion, both ways:
+ * a slow machine is slowed less, and a fast one more. The bar itself never moves.
+ */
+export function cpuSlowdown(standard, rating) {
+  if (!(rating > 0)) throw new Error(`Not a machine rating: ${String(rating)}`);
+  return Math.round(((standard * rating) / TYPICAL_RATING) * 100) / 100;
+}

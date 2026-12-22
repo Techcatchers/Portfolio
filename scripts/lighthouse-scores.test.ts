@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { medianScores, middle, runAtMedian, scoreOf } from './lighthouse-scores.mjs';
+import {
+  cpuSlowdown,
+  medianScores,
+  middle,
+  runAtMedian,
+  scoreOf,
+  TYPICAL_RATING,
+} from './lighthouse-scores.mjs';
 
 const run = (performance: number, seo = 1) => ({
   categories: { performance: { score: performance }, seo: { score: seo } },
@@ -34,5 +41,23 @@ describe('the Lighthouse gate scores', () => {
     expect(() => runAtMedian(runs, 'performance', { performance: 50 })).toThrow(
       'No run scored the median 50 in performance',
     );
+  });
+});
+
+describe('the CPU slowdown', () => {
+  it("is Lighthouse's own on a typical machine", () => {
+    expect(cpuSlowdown(4, TYPICAL_RATING)).toBe(4);
+    expect(cpuSlowdown(1, TYPICAL_RATING)).toBe(1);
+  });
+
+  it('is less on a slow machine and more on a fast one, in the same proportion', () => {
+    expect(cpuSlowdown(4, TYPICAL_RATING / 2)).toBe(2);
+    expect(cpuSlowdown(4, TYPICAL_RATING * 2)).toBe(8);
+  });
+
+  it('needs a real rating', () => {
+    for (const rating of [0, -1, Number.NaN]) {
+      expect(() => cpuSlowdown(4, rating)).toThrow('Not a machine rating');
+    }
   });
 });

@@ -14,13 +14,20 @@
  * (2026-11-28 to 2026-12-21) the first mobile run scored 74 to 96 and the next two 99 or
  * 100: the cold run took one of the three places, so one 99 could fail the build.
  *
+ * The slowdown is set to the machine: its rating is measured after the warm-up, and the
+ * preset's CPU slowdown scaled to it (cpuSlowdown), so a slow runner and a fast one test
+ * the same phone.
+ *
  *   npm run build && npm run lighthouse
  */
 import { mkdir, writeFile } from 'node:fs/promises';
+import { chromium } from '@playwright/test';
 import * as chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
+import { throttling } from 'lighthouse/core/config/constants.js';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
-import { medianScores, runAtMedian, scoreOf } from './lighthouse-scores.mjs';
+import { pageFunctions } from 'lighthouse/core/lib/page-functions.js';
+import { cpuSlowdown, medianScores, middle, runAtMedian, scoreOf } from './lighthouse-scores.mjs';
 import { startServer } from './serve.mjs';
 
 const MIN_SCORE = Number(process.env.LH_MIN_SCORE ?? 100);
@@ -28,7 +35,10 @@ const RUNS = Number(process.env.LH_RUNS ?? 3);
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 // The home page is the site; a 404 page fails Lighthouse's HTTP-status SEO audit by design.
 const PAGES = ['/'];
-const PRESETS = { mobile: undefined, desktop: desktopConfig };
+const PRESETS = {
+  mobile: { config: undefined, throttling: throttling.mobileSlow4G },
+  desktop: { config: desktopConfig, throttling: desktopConfig.settings.throttling },
+};
 // Every category, including Agentic Browsing (new in Lighthouse 13).
 const GATED = ['performance', 'accessibility', 'best-practices', 'seo', 'agentic-browsing'];
 const OUT_DIR = 'reports/lighthouse';
@@ -44,12 +54,15 @@ const rows = [];
 try {
   await mkdir(OUT_DIR, { recursive: true });
   for (const page of PAGES) {
-    for (const [preset, config] of Object.entries(PRESETS)) {
+    for (const [preset, { config, throttling: standard }] of Object.entries(PRESETS)) {
       const url = `http://localhost:${port}${BASE}${page}`;
-      const warmUp = await runLighthouse(url, config);
+      const warmUp = await runLighthouse(url, config, standard);
+      const rating = await machineRating();
+      const slowdown = cpuSlowdown(standard.cpuSlowdownMultiplier, rating);
+      const calibrated = { ...standard, cpuSlowdownMultiplier: slowdown };
       const runs = [];
       for (let run = 0; run < RUNS; run += 1) {
-        runs.push(await runLighthouse(url, config));
+        runs.push(await runLighthouse(url, config, calibrated));
       }
       const results = runs.map((run) => run.lhr);
       const scores = medianScores(results);
@@ -62,6 +75,8 @@ try {
       rows.push({
         page,
         preset,
+        machine: rating,
+        slowdown,
         'warm-up': scoreOf(warmUp.lhr, 'performance'),
         runs: results.map((lhr) => scoreOf(lhr, 'performance')).join(' / '),
         ...scores,
@@ -86,10 +101,26 @@ try {
   server.close();
 }
 
-async function runLighthouse(url, config) {
+/** The machine's speed as Lighthouse rates it (its benchmarkIndex): the median of five. */
+async function machineRating() {
+  const browser = await chromium.connectOverCDP(`http://localhost:${String(chrome.port)}`);
+  try {
+    const page = await browser.contexts()[0].newPage();
+    const ratings = [];
+    for (let i = 0; i < 5; i += 1) {
+      ratings.push(await page.evaluate(pageFunctions.computeBenchmarkIndex));
+    }
+    await page.close();
+    return Math.round(middle(ratings));
+  } finally {
+    await browser.close();
+  }
+}
+
+async function runLighthouse(url, config, cpu) {
   const result = await lighthouse(
     url,
-    { port: chrome.port, output: ['html', 'json'], logLevel: 'error' },
+    { port: chrome.port, output: ['html', 'json'], logLevel: 'error', throttling: cpu },
     config,
   );
   if (!result) throw new Error(`Lighthouse returned nothing for ${url}`);
