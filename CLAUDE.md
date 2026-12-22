@@ -57,6 +57,7 @@ Attachments (the owner's call, 2026-12-21):
 Code:
 
 - Never lower a threshold (coverage, Lighthouse, `--max-warnings=0`) or disable a lint rule to get a change through. Fix the cause, or ask.
+- The Lighthouse gate sets its CPU slowdown to the machine's own speed, in proportion both ways, so every run tests the same phone (the owner's call, 2026-12-22). The bar stays 100. Never tune `TYPICAL_RATING` to get a change through: it is the median of real CI machines.
 - Pin every dependency to an exact version, and use the latest stable release (the owner's call, 2026-11-28). Hold one back only when a peer dependency blocks it, and list it here:
   - `typescript` 6.0.x, not 7: typescript-eslint supports TypeScript below 6.1.
   - `eslint` 9.x, not 10: eslint-config-next's bundled react, import and jsx-a11y plugins support ESLint up to 9.
