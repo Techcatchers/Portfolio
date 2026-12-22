@@ -67,7 +67,7 @@ describe('home page', () => {
     );
     const hero = region(profile.headline);
     const intro = hero.getByText(/^I've built backends for \d+\+ years and scaled them/);
-    expect(intro).toHaveTextContent(/AI agents that run E2E tests on their own\.$/);
+    expect(intro).toHaveTextContent(/run end-to-end tests with zero LLM cost on replays in CI\.$/);
     // The card says where I am, so the intro doesn't say it again.
     expect(intro).not.toHaveTextContent(/Bengaluru|Bangalore|India|remote|hybrid/i);
     expect(screen.queryByText(/\{years\}/)).not.toBeInTheDocument();
