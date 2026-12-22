@@ -2,13 +2,13 @@
 
 Everything here must be settled **before the new portfolio goes live**. Each placeholder key below appears on the design boards (and later in the content files) exactly as written, in square brackets, so a search for `[` + key finds every spot.
 
-The launch gate, `npm run check:launch`, fails while any placeholder key the page would show is still in `content/`, and the deploy workflow runs it first. `[ARXIV_URL]` doesn't block it: the page hides the paper's arXiv button until it's filled (the owner's call, 2026-12-21).
+The launch gate, `npm run check:launch`, fails while any placeholder key the page would show is still in `content/`, and the deploy workflow runs it first. `[ARXIV_URL]` doesn't block it: until it's filled, the paper's arXiv button shows dashed and does nothing (`PENDING_AT_LAUNCH`, the owner's call, 2026-12-22; it was hidden from 2026-12-21).
 
 ## Placeholders (links we don't have yet)
 
 | Key                         | Where it shows                        | What's needed                                                                                                                      | Status                                                                                       |
 | --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `[ARXIV_URL]`               | Research, after the hero              | arXiv (or publisher) link for _A Deterministic Replay Engine for LLM-Generated Web Tests: Zero Regression at Automated-Test Speed_ | Waiting: arXiv link due late December; hidden until then                                     |
+| `[ARXIV_URL]`               | Research, after the hero              | arXiv (or publisher) link for _A Deterministic Replay Engine for LLM-Generated Web Tests: Zero Regression at Automated-Test Speed_ | Waiting: arXiv link due late December; the button shows dashed until then                    |
 | ~~`[PAPER_VENUE]`~~         | Research, beside the status           | Removed 2026-12-21: unknown until the company decides. Add `venue` to the paper in `content/publications.json` then                | Removed                                                                                      |
 | `[PAPER_PDF_URL]`           | Research, optional                    | Preprint PDF, if you post one before acceptance                                                                                    | Optional                                                                                     |
 | ~~`[VAULTIE_TRAILER_URL]`~~ | Vaultie Trades card                   | Filled 2026-11-28: `https://youtu.be/QDVE9UOqQV4`, played through a facade (`VideoFacade`)                                         | Done                                                                                         |
@@ -117,7 +117,7 @@ Failing audits today, all of which the rebuild must clear:
 
 Today `master` serves the old site straight from the repo root (Pages source: "Deploy from a branch"). The rebuild lives on `feat/nextjs-rebuild`, with the old site moved to `legacy/`.
 
-1. [x] Every placeholder the page shows filled, so `npm run check:launch` passes (the paper's arXiv link stays hidden until filled; the venue is left out).
+1. [x] Every placeholder the page shows filled, so `npm run check:launch` passes (the paper's arXiv button shows dashed until filled; the venue is left out).
 2. [x] `npm run verify:full` passes, and CI is green on the pull request.
 3. [ ] Settings > Pages > Source switched to **GitHub Actions**. Do this right before merging: if the branch merges while Pages still serves the repo root, the live site shows no `index.html`.
 4. [ ] Merge the pull request. The Deploy workflow builds and publishes `out/`.

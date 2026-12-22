@@ -52,9 +52,9 @@ export default function HomePage() {
       <SiteHeader name={profile.name} initials={initials} github={github} />
 
       <main id="main">
-        <Hero profile={profile} buildMonth={buildMonth} />
+        <Hero profile={profile} initials={initials} buildMonth={buildMonth} />
         <Research papers={publications} intro={site.research} />
-        <Achievements items={achievements} />
+        <Achievements items={achievements} intro={site.achievements} />
         <Experience roles={experience} intro={site.experience} />
         <Skills skills={profile.skills} intro={site.skills} />
         <Projects

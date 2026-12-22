@@ -1,42 +1,48 @@
 import type { Achievement } from '@/content';
-
-const TIER: Record<Achievement['rarity'], string> = {
-  legendary: 'border-t-lime',
-  epic: 'border-t-epic',
-  rare: 'border-t-rare',
-};
+import { cornerIndex } from '@/lib/cards';
+import { CardIndex } from './CardIndex';
+import { roleAnchor } from './Experience';
 
 /**
- * Results with numbers, the biggest first. No awards list: a contest result is a
- * badge on its project card (the owner's call, 2026-12-21).
+ * Results with numbers, dealt as a hand of playing cards, the biggest first: each card
+ * carries its number in two corners and a frame for how rare it is (lime, then green,
+ * then sage), and links to the role it came from. On phones the hand swipes sideways
+ * (the links are how a keyboard moves through it); from 768px it lies on the table. No
+ * awards list: a contest result is a badge on its project card (the owner's call,
+ * 2026-12-21).
  */
-export function Achievements({ items }: { items: readonly Achievement[] }) {
+export function Achievements({ items, intro }: { items: readonly Achievement[]; intro: string }) {
   return (
     <section
       id="achievements"
       aria-labelledby="achievements-title"
-      className="wrap flex flex-col gap-5 pt-12 pb-6 lg:pt-16"
+      className="lamp-pool flex flex-col gap-2 pb-12 lg:pb-20"
     >
-      <h2
-        id="achievements-title"
-        className="text-[clamp(1.875rem,4.5vw,2.25rem)] tracking-[-0.03em]"
-      >
-        Achievements
-      </h2>
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(150px,100%),1fr))] gap-3 md:grid-cols-3">
+      <div className="wrap flex flex-wrap items-baseline gap-x-5 gap-y-2">
+        <h2 id="achievements-title" className="section-title">
+          Achievements
+        </h2>
+        <p className="text-mist">{intro}</p>
+      </div>
+      <ol className="deck hand" aria-label="Achievements, biggest first">
         {items.map((item) => (
-          <li
-            key={item.id}
-            className={`deal on-card flex flex-col gap-1.5 rounded-[14px] border-t-[6px] bg-card p-4 text-ink ${TIER[item.rarity]}`}
-          >
-            <span className="font-display text-2xl leading-[1.1] font-extrabold tracking-[-0.02em]">
-              {item.value}
-            </span>
-            <span className="text-sm leading-[1.4] text-ink-soft">{item.text}</span>
-            <span className="mt-auto pt-1 font-mono text-xs text-ink-muted">{item.where}</span>
+          <li key={item.id} className="deal-hand">
+            <article className="hand-card pc card-face on-card" data-rarity={item.rarity}>
+              <CardIndex value={cornerIndex(item.value)} />
+              <p className="font-display text-[26px] leading-[0.95] font-extrabold md:text-[31px]">
+                {item.value}
+              </p>
+              <p className="text-[13px] leading-[1.42] text-ink-soft">{item.text}</p>
+              {/* Where it happened, linked to that role's card in Experience. */}
+              <p className="mt-auto -mb-3 text-xs">
+                <a href={`#${roleAnchor(item.role)}`} className="card-link">
+                  {item.where} <span className="sr-only">(see the role)</span>
+                </a>
+              </p>
+            </article>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }

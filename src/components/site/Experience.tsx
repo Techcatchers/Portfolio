@@ -3,6 +3,9 @@ import type { Role } from '@/content';
 import { formatRange } from '@/lib/dates';
 import { DeckButtons } from './DeckButtons';
 
+/** A role card's id, so an achievement can link to the role it came from. */
+export const roleAnchor = (id: string) => `role-${id}`;
+
 /**
  * Every role as a card in one row that swipes sideways, newest first. Part of the next
  * card always shows, so it reads as something to swipe. The arrow buttons move it a card
@@ -14,7 +17,7 @@ export function Experience({ roles, intro }: { roles: readonly Role[]; intro: st
     <section id="work" aria-labelledby="work-title" className="flex flex-col gap-5 py-12">
       <div className="wrap flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h2 id="work-title" className="text-[clamp(1.875rem,4.5vw,2.25rem)] tracking-[-0.03em]">
+          <h2 id="work-title" className="section-title">
             Experience
           </h2>
           <p className="text-[15px] text-mist">{intro.replace('{count}', String(roles.length))}</p>
@@ -25,17 +28,16 @@ export function Experience({ roles, intro }: { roles: readonly Role[]; intro: st
         {roles.map((role) => (
           <li key={role.id}>
             <article
-              className={`on-card flex flex-col gap-2.5 rounded-[18px] border-[3px] bg-card p-5 text-ink shadow-[0_14px_28px_rgb(4_24_17/0.35)] ${role.end === null ? 'border-lime' : 'border-card'}`}
+              id={roleAnchor(role.id)}
+              className={`on-card card-face flex flex-col gap-2.5 rounded-[18px] border-[3px] p-5 shadow-[0_14px_28px_rgb(3_20_14/0.45)] ${role.end === null ? 'border-lime' : 'border-transparent'}`}
             >
-              <p className="flex justify-between gap-2 font-mono text-xs text-ink-muted">
+              <p className="flex justify-between gap-2 text-[13px] font-semibold text-ink-muted">
                 <span>{formatRange(role.start, role.end)}</span>
                 <span className="text-right">{role.org}</span>
               </p>
-              <h3 className="text-[1.375rem] leading-[1.15] font-extrabold tracking-[-0.01em]">
-                {role.role}
-              </h3>
-              <p className="flex items-baseline gap-2.5 rounded-xl bg-card-soft px-3 py-2.5">
-                <span className="font-display text-[1.75rem] leading-none font-extrabold tracking-[-0.03em]">
+              <h3 className="text-[1.5rem] leading-[0.98] sm:text-[1.875rem]">{role.role}</h3>
+              <p className="flex items-baseline gap-2.5 border-y border-rule py-2.5">
+                <span className="font-display text-[1.75rem] leading-none font-extrabold sm:text-[2.125rem]">
                   {role.card.stat}
                 </span>
                 <span className="text-[13px] leading-[1.3] text-ink-soft">

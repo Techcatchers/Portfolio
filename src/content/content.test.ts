@@ -36,6 +36,11 @@ describe('content files', () => {
     expect(content.projects.length).toBeGreaterThan(0);
   });
 
+  it('link every achievement to a role in Experience', () => {
+    const roles = new Set(content.experience.map((role) => role.id));
+    for (const item of content.achievements) expect(roles, item.id).toContain(item.role);
+  });
+
   it('keep the CV link that the owner updates in Google Drive', () => {
     expect(content.profile.cvUrl).toBe('https://bit.ly/rishabh-cv-may19');
   });

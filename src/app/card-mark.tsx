@@ -18,10 +18,10 @@ import { initialsOf } from '@/lib/preview';
 export async function cardMarkIcon(path: string) {
   const icon = iconAt(path);
   const { size, kind } = icon;
-  const display800 = await readFile(
+  const display900 = await readFile(
     join(
       process.cwd(),
-      'node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff',
+      'node_modules/@fontsource/big-shoulders/files/big-shoulders-latin-900-normal.woff',
     ),
   );
   // The mark fills 70% of the tile's height, as the header's fills its row; in a tab
@@ -63,10 +63,9 @@ export async function cardMarkIcon(path: string) {
             justifyContent: 'center',
             background: BRAND.lime,
             color: BRAND.onLime,
-            fontFamily: 'Bricolage Grotesque',
-            fontWeight: 800,
-            fontSize: 12 * k,
-            letterSpacing: -0.04 * 12 * k,
+            fontFamily: 'Big Shoulders',
+            fontWeight: 900,
+            fontSize: 13 * k,
             transform: 'rotate(-6deg)',
           }}
         >
@@ -77,7 +76,7 @@ export async function cardMarkIcon(path: string) {
     {
       width: size,
       height: size,
-      fonts: [{ name: 'Bricolage Grotesque', data: display800, weight: 800, style: 'normal' }],
+      fonts: [{ name: 'Big Shoulders', data: display900, weight: 900, style: 'normal' }],
     },
   );
 }

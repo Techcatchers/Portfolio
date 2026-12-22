@@ -24,12 +24,16 @@ export const profileSchema = z.object({
   summary: nonEmpty
     .max(200)
     .refine((text) => text.includes('{years}'), 'Write the years as {years}, never a number'),
+  /** The line under the hero's headline. `{years}` is filled in like the summary's. */
+  lede: nonEmpty
+    .max(200)
+    .refine((text) => text.includes('{years}'), 'Write the years as {years}, never a number'),
   careerStart: yearMonth,
   email: z.email(),
   cvUrl: z.url({ protocol: /^https$/ }),
   socials: z.array(linkSchema).min(1),
   skills: z.array(z.object({ group: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
-  /** The three numbers on the hero card. Short labels: the card is narrow. */
+  /** The three numbers on the link-preview image's card. Short labels: the card is narrow. */
   stats: z.array(z.object({ value: nonEmpty.max(8), label: nonEmpty.max(24) })).length(3),
 });
 
@@ -41,6 +45,8 @@ export const achievementsSchema = z
       value: nonEmpty.max(16),
       text: nonEmpty.max(140),
       where: nonEmpty,
+      /** The Experience role it came from (its id): the card's "where" links to it. */
+      role: slug,
     }),
   )
   .refine((items) => items.filter((a) => a.rarity === 'legendary').length === 2, {
@@ -237,6 +243,7 @@ export const archiveSchema = z.array(
 /** Section intros and the contact pitch: copy that belongs to the page, not to one item. */
 export const siteSchema = z.object({
   research: nonEmpty.max(120),
+  achievements: nonEmpty.max(120),
   experience: nonEmpty.max(80),
   earlier: nonEmpty.max(120),
   skills: nonEmpty.max(80),

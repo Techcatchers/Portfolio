@@ -65,6 +65,7 @@ export {
   ArrowRightIcon,
   ArrowUpIcon,
   ArrowUpRightIcon,
+  DiamondIcon,
   ListIcon,
   XIcon,
 } from '@phosphor-icons/react/dist/ssr';

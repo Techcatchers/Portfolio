@@ -6,6 +6,9 @@
 export const BRAND = {
   felt: '#0f3d2e',
   feltDeep: '#0b3125',
+  night: '#072419',
+  lamp: '#236c50',
+  lampMid: '#175741',
   line: '#23573f',
   mist: '#d7e8de',
   card: '#ffffff',

@@ -322,6 +322,29 @@ test.describe('decks', () => {
     expect(inside).toBe(true);
   });
 
+  test('an achievement links to its role, brought into view in the Experience deck', async ({
+    page,
+  }) => {
+    await page.goto('./');
+    const hand = page.getByRole('list', { name: 'Achievements, biggest first' });
+    const link = hand.getByRole('link', { name: 'Dietpixels (see the role)' }).first();
+    await link.scrollIntoViewIfNeeded();
+    await link.click();
+    await expect(page).toHaveURL(/#role-mobiux-dietpixels$/);
+    const card = page.locator('#role-mobiux-dietpixels');
+    await expect(card).toBeInViewport();
+    // Fully inside the deck, not cut off at its edge.
+    await expect
+      .poll(() =>
+        card.evaluate((node) => {
+          const deck = node.closest('.deck')?.getBoundingClientRect();
+          const box = node.getBoundingClientRect();
+          return deck ? box.left >= deck.left - 1 && box.right <= deck.right + 1 : false;
+        }),
+      )
+      .toBe(true);
+  });
+
   test('lay out as grids with every card shown when JavaScript is off', async ({
     browser,
     baseURL,
@@ -394,7 +417,9 @@ test.describe('the visitor', () => {
   test('sees years of experience worked out from their own date', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2028-01-10T12:00:00Z'));
     await page.goto('./');
-    await expect(page.getByText('8+ years shipping', { exact: false })).toBeVisible();
+    await expect(
+      page.getByText('Senior backend and applied AI engineer, 8+ years', { exact: false }),
+    ).toBeVisible();
     await expect(
       page.getByText('doing it professionally for 8+ years', { exact: false }),
     ).toBeVisible();
