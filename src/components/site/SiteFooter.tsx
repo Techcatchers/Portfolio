@@ -66,7 +66,7 @@ export function SiteFooter({
               </a>
             </div>
             <p className="text-sm text-mist">
-              Or write to{' '}
+              Or write me at{' '}
               <span className="font-semibold [overflow-wrap:anywhere] text-white select-all">
                 {profile.email}
               </span>

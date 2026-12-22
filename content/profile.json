@@ -5,7 +5,7 @@
   "availability": "Open to hybrid or remote",
   "headline": "I build AI agents and the backends they run on.",
   "summary": "I build AI agents and the backends they run on. {years}+ years shipping Python and TypeScript systems on AWS and GCP.",
-  "lede": "I've built backends for {years}+ years and scaled them to 2M requests a day. Now I lead the team at AuxoAI building AI agents that run E2E\u00a0tests on their own.",
+  "lede": "I've built backends for {years}+ years and scaled them to 2M requests a day. Now I lead the team at AuxoAI building AI agents that run end-to-end tests with zero LLM cost on replays in CI.",
   "careerStart": "2019-07",
   "email": "rishabhBuilds@gmail.com",
   "cvUrl": "https://bit.ly/rishabh-cv-may19",
