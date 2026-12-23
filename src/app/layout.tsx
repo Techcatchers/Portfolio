@@ -6,6 +6,7 @@ import { profile, publications } from '@/content';
 import { fillYears } from '@/lib/career';
 import { yearsSince } from '@/lib/dates';
 import { siteIcons } from '@/lib/icons';
+import { NEW_TAB_NOTE_ID } from '@/lib/links';
 import { previewImage } from '@/lib/preview';
 import { bootScript } from '@/lib/progress';
 import { siteScript } from '@/lib/site-script';
@@ -94,6 +95,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body className="antialiased">
         {children}
+        {/* Read out with every link that leaves the site (src/lib/links.ts). */}
+        <span id={NEW_TAB_NOTE_ID} hidden>
+          Opens in a new tab
+        </span>
         <script
           type="module"
           data-site="main"

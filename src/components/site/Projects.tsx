@@ -46,12 +46,12 @@ export function Projects({
         <h2 id="projects-title" className="section-title">
           Projects
         </h2>
-        <a href={github} className="btn btn-white min-h-12 px-5">
+        <SmartLink href={github} className="btn btn-white min-h-12 px-5">
           <GitHubLogo />
           <span className="sm:hidden">All on GitHub</span>
           <span className="max-sm:hidden">All my code on GitHub</span>
           <ArrowUpRightIcon size={16} weight="bold" aria-hidden="true" />
-        </a>
+        </SmartLink>
       </div>
 
       {featured && (

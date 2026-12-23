@@ -174,6 +174,37 @@ test.describe('the page', () => {
     expect(hrefs.filter((href) => /\[[A-Z0-9_]+\]/.test(href))).toEqual([]);
   });
 
+  test('opens every link to another site in a new tab, and says so', async ({ page }) => {
+    const links = await page.locator('a[href]').evaluateAll((all) =>
+      (all as HTMLAnchorElement[]).map((link) => ({
+        href: link.getAttribute('href') ?? '',
+        // A video's poster plays on the page; it isn't a way out.
+        leaves: link.origin !== location.origin && /^http/.test(link.href) && !link.dataset.video,
+        newTab: link.target === '_blank' && link.relList.contains('noopener'),
+        note: document.getElementById(link.getAttribute('aria-describedby') ?? '')?.textContent,
+      })),
+    );
+    const out = links.filter((link) => link.leaves);
+    expect(out.length).toBeGreaterThan(25);
+    expect(out.filter((link) => !link.newTab || link.note !== 'Opens in a new tab')).toEqual([]);
+    // Sections, the email address and the videos stay in this tab.
+    expect(links.filter((link) => !link.leaves && link.newTab)).toEqual([]);
+  });
+
+  test('keeps the page open, where it was, behind a link to another site', async ({
+    page,
+    context,
+  }) => {
+    await context.route('https://pypi.org/**', (route) => route.fulfill({ body: 'PyPI' }));
+    const link = page.locator('#projects a[href^="https://pypi.org/"]').first();
+    await link.scrollIntoViewIfNeeded();
+    const address = page.url();
+    const [opened] = await Promise.all([context.waitForEvent('page'), link.click()]);
+    await expect(opened).toHaveURL(/^https:\/\/pypi\.org\//);
+    expect(page.url()).toBe(address);
+    await expect(link).toBeInViewport();
+  });
+
   test('gives link previews a 1200×630 PNG with alt text, shown large on Google', async ({
     page,
   }) => {

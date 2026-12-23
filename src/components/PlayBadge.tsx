@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { asset } from '@/lib/paths';
+import { SmartLink } from './SmartLink';
 
 /**
  * Google Play's official badge, as on the Vaultie Trades invite page. Google asks for
@@ -12,7 +13,7 @@ import { asset } from '@/lib/paths';
  */
 export function PlayBadge({ href }: { href: string }) {
   return (
-    <a href={href} className="press -mb-3.5 -ml-3.5 inline-block self-start p-3.5">
+    <SmartLink href={href} className="press -mb-3.5 -ml-3.5 inline-block self-start p-3.5">
       <Image
         src={asset('/images/google-play-badge.png')}
         alt="Get it on Google Play"
@@ -21,6 +22,6 @@ export function PlayBadge({ href }: { href: string }) {
         loading="lazy"
         unoptimized
       />
-    </a>
+    </SmartLink>
   );
 }

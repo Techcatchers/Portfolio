@@ -1,17 +1,22 @@
 import type { ReactNode } from 'react';
+import { isOutside, NEW_TAB } from '@/lib/links';
 import { placeholderKey } from '@/lib/placeholders';
 
 interface SmartLinkProps {
   href: string;
   children: ReactNode;
   className?: string;
+  /** Names a link that shows only a logo. */
+  'aria-label'?: string;
+  title?: string;
 }
 
 /**
- * A link that never ships dead. A `[PLACEHOLDER]` href renders as plain text,
- * showing its key outside production so it is easy to spot and fill.
+ * Every link to another site goes through here, and opens in a new tab. It never ships
+ * dead: a `[PLACEHOLDER]` href renders as plain text, showing its key outside production
+ * so it is easy to spot and fill.
  */
-export function SmartLink({ href, children, className }: SmartLinkProps) {
+export function SmartLink({ href, children, className, ...names }: SmartLinkProps) {
   const key = placeholderKey(href);
   if (key !== null) {
     return (
@@ -24,7 +29,7 @@ export function SmartLink({ href, children, className }: SmartLinkProps) {
     );
   }
   return (
-    <a href={href} className={className}>
+    <a href={href} className={className} {...names} {...(isOutside(href) ? NEW_TAB : {})}>
       {children}
     </a>
   );
