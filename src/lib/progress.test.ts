@@ -100,8 +100,8 @@ describe('bootScript', () => {
   it('keeps an early tap on a video on the page, and lets go once the page is ready', () => {
     new Function(bootScript())();
     const trailer = document.createElement('a');
-    trailer.href = 'https://youtu.be/QDVE9UOqQV4';
-    trailer.dataset.video = 'QDVE9UOqQV4';
+    trailer.href = 'https://youtu.be/-lkOjXBaiF8';
+    trailer.dataset.video = '-lkOjXBaiF8';
     document.body.append(trailer);
     window.videoReady = false;
     window.videoPending = undefined;
@@ -109,7 +109,7 @@ describe('bootScript', () => {
     const early = new MouseEvent('click', { bubbles: true, cancelable: true });
     trailer.dispatchEvent(early);
     expect(early.defaultPrevented).toBe(true);
-    expect(window.videoPending).toBe('QDVE9UOqQV4');
+    expect(window.videoPending).toBe('-lkOjXBaiF8');
 
     window.videoReady = true;
     const later = new MouseEvent('click', { bubbles: true, cancelable: true });
