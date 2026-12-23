@@ -7,7 +7,7 @@ import type { PlayerOptions, YouTubeApi } from '@/lib/youtube';
 import { VideoFacade, watchUrl } from './VideoFacade';
 
 const video = {
-  youtubeId: 'QDVE9UOqQV4',
+  youtubeId: '-lkOjXBaiF8',
   title: 'Vaultie Trades: Card Tycoon trailer',
   duration: '1:00',
   poster: '/images/vaultie-trailer.jpg',
@@ -64,7 +64,7 @@ describe('VideoFacade', () => {
     const { container } = renderFilm();
     expect(
       screen.getByRole('link', { name: 'Play Vaultie Trades: Card Tycoon trailer' }),
-    ).toHaveAttribute('href', 'https://youtu.be/QDVE9UOqQV4');
+    ).toHaveAttribute('href', 'https://youtu.be/-lkOjXBaiF8');
     expect(container.querySelector('img')).toHaveAttribute('src', '/images/vaultie-trailer.jpg');
     expect(apiScript()).toBeNull();
     expect(container.querySelector('iframe')).toBeNull();
@@ -83,7 +83,7 @@ describe('VideoFacade', () => {
     });
     expect(youtube.created[0]?.options).toMatchObject({
       host: YOUTUBE_HOST,
-      videoId: 'QDVE9UOqQV4',
+      videoId: '-lkOjXBaiF8',
       playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
     });
   });
@@ -110,7 +110,7 @@ describe('VideoFacade', () => {
   });
 
   it('plays a tap that came before the page was ready', async () => {
-    window.videoPending = 'QDVE9UOqQV4';
+    window.videoPending = '-lkOjXBaiF8';
     renderFilm();
     await vi.waitFor(() => {
       expect(apiScript()).not.toBeNull();
@@ -141,7 +141,7 @@ describe('VideoFacade', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('The player could not load.');
     expect(screen.getByRole('link', { name: 'Watch it on YouTube' })).toHaveAttribute(
       'href',
-      watchUrl('QDVE9UOqQV4'),
+      watchUrl('-lkOjXBaiF8'),
     );
     expect(cover()).toBeVisible();
   });
@@ -178,6 +178,6 @@ describe('VideoFacade', () => {
   });
 
   it('is wired to the Vaultie Trades trailer in the content', () => {
-    expect(projects.find((p) => p.featured)?.video?.youtubeId).toBe('QDVE9UOqQV4');
+    expect(projects.find((p) => p.featured)?.video?.youtubeId).toBe('-lkOjXBaiF8');
   });
 });

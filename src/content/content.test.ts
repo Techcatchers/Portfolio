@@ -94,7 +94,7 @@ describe('editorial rules', () => {
 
   it('show the trailer through the facade, not a bare link', () => {
     const vaultie = content.projects.find((p) => p.featured);
-    expect(vaultie?.video?.youtubeId).toBe('QDVE9UOqQV4');
+    expect(vaultie?.video?.youtubeId).toBe('-lkOjXBaiF8');
     expect(vaultie?.links.some((l) => l.href.includes('youtu'))).toBe(false);
   });
 

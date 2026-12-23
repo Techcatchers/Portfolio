@@ -55,9 +55,9 @@ describe('gameJsonLd', () => {
         name: 'Vaultie Trades: Card Tycoon trailer',
         description: vaultie.summary,
         thumbnailUrl: `${SITE_URL}images/vaultie-trailer.jpg`,
-        uploadDate: '2026-11-09T12:19:03+00:00',
+        uploadDate: '2026-12-23T07:43:05+00:00',
         duration: 'PT1M0S',
-        embedUrl: 'https://www.youtube-nocookie.com/embed/QDVE9UOqQV4',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/-lkOjXBaiF8',
       },
     });
   });
