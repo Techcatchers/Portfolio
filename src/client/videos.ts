@@ -1,3 +1,4 @@
+import { NEW_TAB } from '@/lib/links';
 import { loadYouTubeApi, PlayerState, YOUTUBE_HOST } from '@/lib/youtube';
 import type { YouTubePlayer } from '@/lib/youtube';
 
@@ -80,6 +81,7 @@ function couldNotLoad(url: string): HTMLElement {
   note.className = 'text-sm';
   const link = document.createElement('a');
   link.href = url;
+  for (const [name, value] of Object.entries(NEW_TAB)) link.setAttribute(name, value);
   link.textContent = 'Watch it on YouTube';
   note.append('The player could not load. ', link, '.');
   return note;

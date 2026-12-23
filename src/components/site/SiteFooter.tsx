@@ -1,3 +1,4 @@
+import { SmartLink } from '@/components/SmartLink';
 import type { Profile, Site } from '@/content';
 import { CareerYears } from './CareerYears';
 import { ArrowUpIcon, ProfileLogo, profileName } from './icons';
@@ -61,9 +62,9 @@ export function SiteFooter({
               <a href={`mailto:${profile.email}`} className="btn btn-lime max-sm:flex-1">
                 Email me
               </a>
-              <a href={profile.cvUrl} className="btn btn-ghost max-sm:flex-1">
+              <SmartLink href={profile.cvUrl} className="btn btn-ghost max-sm:flex-1">
                 Get CV
-              </a>
+              </SmartLink>
             </div>
             <p className="text-sm text-mist">
               Or write me at{' '}
@@ -79,14 +80,14 @@ export function SiteFooter({
             <ul className="flex gap-1.5 min-[400px]:gap-2.5 sm:gap-3">
               {profile.socials.map((social) => (
                 <li key={social.href}>
-                  <a
+                  <SmartLink
                     href={social.href}
                     aria-label={profileName(social.label)}
                     title={profileName(social.label)}
                     className="icon-btn size-11 shadow-[inset_0_0_0_2px_var(--color-edge)] min-[400px]:size-12 sm:size-13"
                   >
                     <ProfileLogo label={social.label} />
-                  </a>
+                  </SmartLink>
                 </li>
               ))}
             </ul>

@@ -1,3 +1,4 @@
+import { SmartLink } from '@/components/SmartLink';
 import { GitHubLogo, ListIcon, XIcon } from './icons';
 import { Menu } from './Menu';
 import { NAV_SECTIONS, SECTIONS } from './sections';
@@ -49,17 +50,17 @@ export function SiteHeader({
 
         <SeenCounter className="hidden xl:inline-flex" />
 
-        <a href={github} className="btn btn-ghost hidden min-h-11 px-4 lg:inline-flex">
+        <SmartLink href={github} className="btn btn-ghost hidden min-h-11 px-4 lg:inline-flex">
           <GitHubLogo size={18} />
           GitHub
-        </a>
-        <a
+        </SmartLink>
+        <SmartLink
           href={github}
           aria-label="GitHub profile"
           className="icon-btn max-[359px]:hidden lg:hidden"
         >
           <GitHubLogo size={20} />
-        </a>
+        </SmartLink>
 
         <Menu
           openIcon={<ListIcon size={22} weight="bold" aria-hidden="true" />}
@@ -81,10 +82,10 @@ export function SiteHeader({
               ))}
             </ul>
             {/* Only where the header's GitHub button is hidden to fit the name. */}
-            <a href={github} className="btn btn-white mt-3.5 min-h-13 min-[360px]:hidden">
+            <SmartLink href={github} className="btn btn-white mt-3.5 min-h-13 min-[360px]:hidden">
               <GitHubLogo size={20} />
               My GitHub
-            </a>
+            </SmartLink>
           </nav>
         </Menu>
       </div>

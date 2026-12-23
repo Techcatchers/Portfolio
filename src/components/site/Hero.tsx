@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { SmartLink } from '@/components/SmartLink';
 import type { Profile } from '@/content';
 import { webpSrcSet } from '@/lib/images';
 import { asset } from '@/lib/paths';
@@ -73,9 +74,9 @@ export function Hero({
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 lg:self-start">
-        <a href={profile.cvUrl} className="btn btn-lime min-h-13 px-7">
+        <SmartLink href={profile.cvUrl} className="btn btn-lime min-h-13 px-7">
           Get CV
-        </a>
+        </SmartLink>
         <a href={`mailto:${profile.email}`} className="btn btn-ghost min-h-13 px-6.5">
           Email me
         </a>

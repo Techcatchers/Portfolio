@@ -139,10 +139,9 @@ describe('VideoFacade', () => {
     fireEvent.click(cover());
     apiScript()?.dispatchEvent(new Event('error'));
     expect(await screen.findByRole('status')).toHaveTextContent('The player could not load.');
-    expect(screen.getByRole('link', { name: 'Watch it on YouTube' })).toHaveAttribute(
-      'href',
-      watchUrl('-lkOjXBaiF8'),
-    );
+    const link = screen.getByRole('link', { name: 'Watch it on YouTube' });
+    expect(link).toHaveAttribute('href', watchUrl('-lkOjXBaiF8'));
+    expect(link).toHaveAttribute('target', '_blank');
     expect(cover()).toBeVisible();
   });
 
