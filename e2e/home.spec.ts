@@ -268,12 +268,26 @@ test.describe('the page', () => {
     );
   });
 
+  test('tells search engines the words people search with my name', async ({ page }) => {
+    await expect(page).toHaveTitle(/^Rishabh Agrawal Portfolio \| .*Engineer, Bangalore$/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /^Portfolio of Rishabh Agrawal, .*Bangalore \(Bengaluru\), India\. \d+\+ years /,
+    );
+    // A shared link keeps its own title, with my full job title.
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      'Rishabh Agrawal, Senior Backend & Applied AI Engineer',
+    );
+  });
+
   test('publishes structured data for search engines and agents', async ({ page }) => {
     const json = await page.locator('script[type="application/ld+json"]').textContent();
     expect(JSON.parse(json ?? '{}')).toMatchObject({
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'ProfilePage', mainEntity: { '@id': expect.stringContaining('#person') } },
+        { '@type': 'WebSite', name: 'Rishabh Agrawal' },
         { '@type': 'Person', name: 'Rishabh Agrawal' },
         { '@type': 'VideoGame', name: 'Vaultie Trades: Card Tycoon' },
       ],

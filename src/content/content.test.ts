@@ -42,8 +42,10 @@ describe('content files', () => {
     }
   });
 
-  it('spell the city one way everywhere', () => {
-    expect(JSON.stringify(content)).not.toContain('Bangalore');
+  it('spell the city one way everywhere on the page', () => {
+    // The search tags, which the page never shows, carry the older spelling too.
+    const onThePage = { ...content, site: { ...content.site, search: undefined } };
+    expect(JSON.stringify(onThePage)).not.toContain('Bangalore');
   });
 
   it('link every achievement to a role in Experience', () => {
@@ -82,9 +84,24 @@ describe('editorial rules', () => {
   });
 
   it('never hard-code years of experience: they are filled from careerStart', () => {
-    expect(content.profile.summary).toContain('{years}');
+    expect(content.site.search.description).toContain('{years}');
     expect(content.site.about.join(' ')).toMatch(/\{years\}\+\s+years/);
     expect(allText).not.toMatch(/\b\d+\+? years (shipping|of experience|in production)/i);
+  });
+
+  it('tell search engines the words people search with my name', () => {
+    const { title, description } = content.site.search;
+    for (const text of [title, description]) {
+      expect(text).toContain(content.profile.name);
+      expect(text).toMatch(/portfolio/i);
+      expect(text).toMatch(/backend/i);
+      expect(text).toMatch(/\bAI engineer/i);
+      // The page says Bengaluru, and many people still search for Bangalore.
+      expect(text).toContain('Bangalore');
+    }
+    expect(description).toContain('Bengaluru');
+    // Once each: repeating a word for search engines counts as spam.
+    expect(description.match(/portfolio/gi)).toHaveLength(1);
   });
 
   it('keep the 2016 app flow in the Vaultie Trades story, in order', () => {

@@ -20,11 +20,10 @@ export const profileSchema = z.object({
   location: nonEmpty,
   availability: nonEmpty,
   headline: nonEmpty.max(80),
-  /** `{years}` is filled from careerStart in the visitor's browser, so it never goes stale. */
-  summary: nonEmpty
-    .max(200)
-    .refine((text) => text.includes('{years}'), 'Write the years as {years}, never a number'),
-  /** The line under the hero's headline. `{years}` is filled in like the summary's. */
+  /**
+   * The line under the hero's headline. `{years}` is filled from careerStart in the
+   * visitor's browser, so it never goes stale.
+   */
   lede: nonEmpty
     .max(200)
     .refine((text) => text.includes('{years}'), 'Write the years as {years}, never a number'),
@@ -252,6 +251,17 @@ export const archiveSchema = z.array(
 
 /** Section intros and the contact pitch: copy that belongs to the page, not to one item. */
 export const siteSchema = z.object({
+  /**
+   * What search results show and match, never the page itself: the browser tab's title and
+   * the meta description. They say the words people search with my name that the page
+   * doesn't, such as "portfolio" and "Bangalore" (the page says Bengaluru).
+   */
+  search: z.object({
+    title: nonEmpty.max(70),
+    description: nonEmpty
+      .max(180)
+      .refine((text) => text.includes('{years}'), 'Write the years as {years}, never a number'),
+  }),
   research: nonEmpty.max(120),
   achievements: nonEmpty.max(120),
   experience: nonEmpty.max(80),

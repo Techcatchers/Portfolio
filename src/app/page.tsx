@@ -17,7 +17,8 @@ import {
   site,
   writing,
 } from '@/content';
-import { monthKey } from '@/lib/career';
+import { fillYears, monthKey } from '@/lib/career';
+import { yearsSince } from '@/lib/dates';
 import { serializeJsonLd, siteJsonLd } from '@/lib/structured-data';
 
 /** The Plain Table: plain words on a card table. Every section reads without JavaScript. */
@@ -27,6 +28,10 @@ export default function HomePage() {
   const github = profile.socials.find((social) => social.label === 'GitHub')?.href;
   if (!github)
     throw new Error('profile.json needs a GitHub link: the header shows it on every screen');
+  const search = {
+    title: site.search.title,
+    description: fillYears(site.search.description, yearsSince(profile.careerStart)),
+  };
   const initials = profile.name
     .split(' ')
     .map((part) => part[0])
@@ -38,7 +43,7 @@ export default function HomePage() {
         type="application/ld+json"
         // Escaped by serializeJsonLd, so content can't break out of the tag.
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(siteJsonLd({ profile, roles: experience, projects })),
+          __html: serializeJsonLd(siteJsonLd({ profile, roles: experience, projects, search })),
         }}
       />
       <a

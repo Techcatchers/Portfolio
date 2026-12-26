@@ -3,6 +3,7 @@ import type { Profile, Project, Role } from '@/content';
 export const SITE_URL = 'https://techcatchers.github.io/';
 
 const PERSON_ID = `${SITE_URL}#person`;
+const WEBSITE_ID = `${SITE_URL}#website`;
 
 /** An absolute URL for a site asset path such as `/images/x.jpg`. */
 const absolute = (path: string) => `${SITE_URL}${path.replace(/^\//, '')}`;
@@ -79,17 +80,36 @@ export function gameJsonLd(project: Project) {
 }
 
 /**
+ * schema.org WebSite, whose name Google shows above the page's address in its results.
+ * Without it, a github.io site is labelled "GitHub". The other names are ones Google may
+ * use instead: what people search for, then the address.
+ */
+export function websiteJsonLd(profile: Profile) {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: SITE_URL,
+    name: profile.name,
+    alternateName: [`${profile.name} Portfolio`, new URL(SITE_URL).hostname],
+    publisher: { '@id': PERSON_ID },
+  };
+}
+
+/**
  * The page's structured data, one linked graph: a ProfilePage (Google's type for a
- * person's own page) whose main entity is me, and each game I made, credited to me.
+ * person's own page) whose main entity is me, the site it's on, and each game I made,
+ * credited to me. `search` is the page's title and description, as in its meta tags.
  */
 export function siteJsonLd({
   profile,
   roles,
   projects,
+  search,
 }: {
   profile: Profile;
   roles: readonly Role[];
   projects: readonly Project[];
+  search: { title: string; description: string };
 }) {
   return {
     '@context': 'https://schema.org',
@@ -98,9 +118,12 @@ export function siteJsonLd({
         '@type': 'ProfilePage',
         '@id': `${SITE_URL}#page`,
         url: SITE_URL,
-        name: `${profile.name}, ${profile.title}`,
+        name: search.title,
+        description: search.description,
+        isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': PERSON_ID },
       },
+      websiteJsonLd(profile),
       personJsonLd(profile, roles),
       ...projects.filter((project) => project.game).map(gameJsonLd),
     ],

@@ -7,6 +7,7 @@ import {
   serializeJsonLd,
   SITE_URL,
   siteJsonLd,
+  websiteJsonLd,
 } from './structured-data';
 
 const vaultie = projects.find((project) => project.id === 'vaultie-trades');
@@ -82,19 +83,36 @@ describe('gameJsonLd', () => {
   });
 });
 
+describe('websiteJsonLd', () => {
+  it('gives Google my name for the site, so its results never say "GitHub"', () => {
+    expect(websiteJsonLd(profile)).toEqual({
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}#website`,
+      url: SITE_URL,
+      name: 'Rishabh Agrawal',
+      alternateName: ['Rishabh Agrawal Portfolio', 'techcatchers.github.io'],
+      publisher: { '@id': `${SITE_URL}#person` },
+    });
+  });
+});
+
 describe('siteJsonLd', () => {
-  it('links a ProfilePage, me and my game in one graph', () => {
-    const data = siteJsonLd({ profile, roles: experience, projects });
+  it('links a ProfilePage, its site, me and my game in one graph', () => {
+    const search = { title: 'My portfolio', description: 'What I do.' };
+    const data = siteJsonLd({ profile, roles: experience, projects, search });
     expect(data['@context']).toBe('https://schema.org');
     expect(data['@graph'][0]).toEqual({
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}#page`,
       url: SITE_URL,
-      name: `${profile.name}, ${profile.title}`,
+      name: 'My portfolio',
+      description: 'What I do.',
+      isPartOf: { '@id': `${SITE_URL}#website` },
       mainEntity: { '@id': `${SITE_URL}#person` },
     });
     expect(data['@graph'].map((node) => node['@type'])).toEqual([
       'ProfilePage',
+      'WebSite',
       'Person',
       'VideoGame',
     ]);
