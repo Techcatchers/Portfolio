@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Hanken_Grotesk } from 'next/font/google';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
-import { profile, publications } from '@/content';
+import { profile, publications, site } from '@/content';
 import { fillYears } from '@/lib/career';
 import { yearsSince } from '@/lib/dates';
 import { siteIcons } from '@/lib/icons';
@@ -41,14 +41,15 @@ const sans = Hanken_Grotesk({
   display: 'swap',
 });
 
+// What a shared link shows. Search results have their own title and description, in site.json.
 const title = `${profile.name}, ${profile.title}`;
 const image = previewImage(profile, publications, new Date());
 // Filled at build time; the monthly rebuild keeps it current (see deploy.yml).
-const description = `${fillYears(profile.summary, yearsSince(profile.careerStart))} ${profile.location}, ${profile.availability.toLowerCase()}.`;
+const description = fillYears(site.search.description, yearsSince(profile.careerStart));
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: title, template: `%s | ${profile.name}` },
+  title: { default: site.search.title, template: `%s | ${profile.name}` },
   description,
   alternates: { canonical: './' },
   authors: [{ name: profile.name, url: SITE_URL }],

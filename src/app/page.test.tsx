@@ -357,11 +357,16 @@ describe('home page', () => {
     for (const paragraph of paragraphs) expect(contact?.contains(paragraph)).toBe(false);
   });
 
-  it('publishes a ProfilePage about me, and my game, for search engines and agents', () => {
+  it('publishes a ProfilePage about me, my site and my game, for search engines and agents', () => {
     const json = document.querySelector('script[type="application/ld+json"]')?.textContent;
     const graph = (JSON.parse(json ?? '{}') as { '@graph': { '@type': string }[] })['@graph'];
-    expect(graph.map((node) => node['@type'])).toEqual(['ProfilePage', 'Person', 'VideoGame']);
-    expect(graph[1]).toMatchObject({ name: 'Rishabh Agrawal' });
+    expect(graph.map((node) => node['@type'])).toEqual([
+      'ProfilePage',
+      'WebSite',
+      'Person',
+      'VideoGame',
+    ]);
+    expect(graph[2]).toMatchObject({ name: 'Rishabh Agrawal' });
   });
 });
 
